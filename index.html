@@ -280,6 +280,44 @@ textarea.ans.big{min-height:170px}
 @media(min-width:600px){.cats.n5,.cats.n6,.cats.n7,.cats.n8{grid-template-columns:1fr 1fr}}
 .check{background:#fff;border-radius:16px;padding:12px 16px;border:1.5px solid var(--line);margin:10px 0}
 .check summary{font-weight:800;cursor:pointer}
+
+/* Lernfunktionen */
+.spk{background:#fff;border:2px solid var(--line);border-radius:99px;width:38px;height:38px;font-size:17px;line-height:1;padding:0;margin-left:8px;vertical-align:middle;flex:0 0 auto}
+.spk.on{background:var(--c);border-color:var(--c);animation:pulse 1s infinite}
+.spk.fl{float:right;margin:0 0 6px 10px}
+.learn h3 .spk{width:34px;height:34px;font-size:15px}
+.qtext{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.fcwrap .row .spk{width:46px;height:46px;margin-top:10px}
+.dict{font-size:13px;color:var(--muted);margin:4px 2px 0}
+.toprow{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.who{color:#fff;text-decoration:none;font-weight:800;font-size:14px;background:rgba(255,255,255,.18);padding:5px 12px;border-radius:99px}
+.daycard{display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,#137a8c,#1f9e8f);color:#fff;border-radius:20px;padding:16px;text-decoration:none;box-shadow:0 8px 24px rgba(10,60,60,.18)}
+.daycard .chemoji{background:rgba(255,255,255,.18)}.daycard .chtxt span,.daycard .exc{color:#e3f5f2}
+.daycard.red{background:linear-gradient(135deg,#c0453c,#e0793a)}.daycard.red .chtxt span{color:#fde9e1}
+.daycard.done{background:linear-gradient(135deg,#4e8f7f,#6fae9d)}
+.trstats,.pcards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 4px}
+.pcards{grid-template-columns:repeat(2,1fr)}@media(min-width:640px){.pcards{grid-template-columns:repeat(4,1fr)}}
+.trstats div,.pcards div{background:#f3f8f7;border-radius:14px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.trstats b,.pcards b{font-family:Fredoka;font-size:28px;font-weight:600}.trstats span,.pcards span{font-size:13px;color:var(--muted);font-weight:700}
+.qch{display:inline-block;font-size:13px;font-weight:800;color:var(--c);background:color-mix(in srgb,var(--c) 12%,#fff);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+.mistlist{text-align:left;margin:12px 0;max-height:300px;overflow:auto;border:1.5px solid var(--line);border-radius:14px}
+.mistlist div{display:flex;justify-content:space-between;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line);font-size:15px}
+.mistlist i{font-style:normal;color:var(--ok);white-space:nowrap;letter-spacing:2px}
+.proflist{display:grid;gap:10px;grid-template-columns:1fr 1fr;margin:-30px 0 14px}
+.profbtn{display:flex;flex-direction:column;align-items:center;gap:8px;background:#fff;border:2px solid var(--line);border-radius:20px;padding:20px 10px;box-shadow:0 8px 24px rgba(10,40,40,.08)}
+.profbtn.cur{border-color:#137a8c}.profbtn b{font-family:Fredoka;font-size:22px;font-weight:600}
+.pav{width:64px;height:64px;border-radius:50%;background:#137a8c;color:#fff;display:grid;place-items:center;font-family:Fredoka;font-size:32px}
+.addp{flex-wrap:nowrap;align-items:center}.addp input{flex:1;font:inherit;font-size:18px;border:2px solid var(--line);border-radius:14px;padding:11px;min-width:0}.addp .btn{margin-top:0}
+.parentlink{display:inline-block;font-weight:800;color:var(--ink);margin-bottom:6px;text-decoration:none;background:#fff;border:1.5px solid var(--line);border-radius:99px;padding:6px 14px}
+.ptabs{margin:0 0 12px}.ptabs .segb{font-size:16px;padding:9px 16px}
+.days{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;align-items:end;height:130px;background:#fff;border-radius:14px;padding:10px 8px 6px;border:1.5px solid var(--line)}
+.days div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;position:relative}
+.days i{display:block;width:100%;background:#2f6fd0;border-radius:4px 4px 0 0;min-height:2px}
+.days b{font-size:11px;position:absolute;top:0}.days span{font-size:10px;color:var(--muted);margin-top:3px;white-space:nowrap}
+.ptbl td{vertical-align:top;white-space:normal!important}.ptbl .star{font-size:14px}
+.examcard.locked{background:#6e6a77}
+.ready{list-style:none;padding:0;margin:12px 0}.ready li{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:10px 12px;border:1.5px solid var(--line);border-radius:14px;margin:6px 0;background:#fff}
+.ready li a{flex:1 1 100%;text-decoration:none}.ready li span{font-size:14px;font-weight:700;color:var(--muted)}.ready li.ok{border-color:var(--ok);background:#effaf4}
 </style>
 </head>
 <body>
@@ -995,14 +1033,6 @@ const FINAL_EXAM = {
 </script>
 <script>(function(){
 "use strict";
-// ================= Speicher =================
-const KEY = "nawi-fische-v1";
-let P = {};
-try { P = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch(e) { P = {}; }
-function save(){ try { localStorage.setItem(KEY, JSON.stringify(P)); } catch(e) {} }
-function chP(id){ if(!P[id]) P[id] = { ex:{}, stars:0, notes:{} }; if(!P[id].notes) P[id].notes={}; return P[id]; }
-function markEx(ch, ex){ const p = chP(ch); if(!p.ex[ex]){ p.ex[ex] = true; save(); } }
-
 // ================= Hilfen =================
 const $ = (s, r=document) => r.querySelector(s);
 const el = (tag, attrs={}, html) => { const e = document.createElement(tag); for(const k in attrs){ if(k==="class") e.className=attrs[k]; else if(k.startsWith("on")) e.addEventListener(k.slice(2), attrs[k]); else e.setAttribute(k, attrs[k]); } if(html!=null) e.innerHTML = html; return e; };
@@ -1050,14 +1080,239 @@ function checkOpen(q, answer){
   return true;
 }
 
+// ================= Speicher (pro Kind ein Profil) =================
+const KEY = "nawi-fische-v1";
+const PKEY = "nawi-profile-v1";
+let PROF = { list:[], cur:null };
+try { PROF = JSON.parse(localStorage.getItem(PKEY) || "null") || PROF; } catch(e) {}
+function saveProf(){ try { localStorage.setItem(PKEY, JSON.stringify(PROF)); } catch(e) {} }
+function progKey(id){ return KEY + ":" + (id || PROF.cur); }
+function loadProg(id){ try { return JSON.parse(localStorage.getItem(progKey(id)) || "{}") || {}; } catch(e) { return {}; } }
+let P = PROF.cur ? loadProg() : {};
+function save(){ if(!PROF.cur) return; try { localStorage.setItem(progKey(), JSON.stringify(P)); } catch(e) {} }
+function chP(id){ if(!P[id]) P[id] = { ex:{}, stars:0, notes:{} }; if(!P[id].notes) P[id].notes={}; return P[id]; }
+function markEx(ch, ex){ const p = chP(ch); if(!p.ex[ex]){ p.ex[ex] = true; save(); } }
+function curName(){ const p = PROF.list.find(x => x.id === PROF.cur); return p ? p.name : ""; }
+function addProfile(name){
+  const id = "k" + Date.now().toString(36);
+  PROF.list.push({ id, name });
+  if(PROF.list.length === 1){ // alten Fortschritt (vor den Profilen) übernehmen
+    try { const old = localStorage.getItem(KEY); if(old){ localStorage.setItem(progKey(id), old); localStorage.removeItem(KEY); }
+          const oe = localStorage.getItem("nawi-fische-abschlusstest-v1"); if(oe){ localStorage.setItem("nawi-fische-abschlusstest-v1:" + id, oe); localStorage.removeItem("nawi-fische-abschlusstest-v1"); } } catch(e) {}
+  }
+  switchProfile(id);
+}
+function switchProfile(id){ PROF.cur = id; saveProf(); P = loadProg(); window.__examMem = null; }
+
+// ================= Fragenpool & Wiederholung =================
+function hash(s){ let h = 0; for(const c of String(s)) h = (h*31 + c.charCodeAt(0)) | 0; return (h >>> 0).toString(36); }
+const QBANK = [], QMAP = {};
+function qidOf(chId, q){ return chId + ":" + hash(q.q); }
+CHAPTERS.forEach((ch, ci) => {
+  const add = q => { if(q.t !== "mc" && q.t !== "open") return; const id = qidOf(ch.id, q); if(QMAP[id]) return; QMAP[id] = { id, ch:ch.id, q }; QBANK.push(QMAP[id]); };
+  ch.practice.forEach(ex => { if(ex.type === "quiz") ex.questions.forEach(add); });
+  ch.test.forEach(add);
+  const sec = FINAL_EXAM.sections.find(s => s.ch === ch.id) || FINAL_EXAM.sections[ci];
+  if(sec) sec.tasks.forEach(add);
+});
+const IV = [0, 1, 3, 7, 14, 30]; // Tage bis zur nächsten Wiederholung je Kasten
+function today(){ const d = new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset()*60000) / 86400000); }
+function dayLabel(n){ const d = new Date(n*86400000); return d.toLocaleDateString("de-DE", { weekday:"short", day:"numeric", month:"numeric", timeZone:"UTC" }); }
+function record(id, ok){
+  if(!QMAP[id] || !PROF.cur) return;
+  if(!P.qs) P.qs = {}; if(!P.mist) P.mist = {}; if(!P.days) P.days = {};
+  const s = P.qs[id] || (P.qs[id] = { box:0, due:0, r:0, w:0 });
+  const t = today();
+  if(ok){ s.r++; s.box = Math.min(5, (s.box||0) + 1); s.due = t + IV[s.box]; if(id in P.mist){ P.mist[id]++; if(P.mist[id] >= 2) delete P.mist[id]; } }
+  else { s.w++; s.box = 1; s.due = t + 1; P.mist[id] = 0; }
+  s.last = t; P.days[t] = (P.days[t]||0) + 1; P.lastAt = Date.now();
+  save();
+}
+function streak(prog){ const td = (prog || P).train || {}; let t = today(); if(!td[t]) t--; let n = 0; while(td[t]){ n++; t--; } return n; }
+function dueCount(){ const t = today(), qs = P.qs || {}; return QBANK.filter(x => qs[x.id] && qs[x.id].due <= t).length; }
+function mistList(){ return Object.keys(P.mist || {}).filter(id => QMAP[id]); }
+
+// ================= Vorlesen =================
+const TTS = { ok: typeof window.speechSynthesis !== "undefined" && typeof window.SpeechSynthesisUtterance !== "undefined", voice:null };
+function pickVoice(){ try { const vs = speechSynthesis.getVoices(); TTS.voice = vs.find(v => /^de/i.test(v.lang) && /anna|helena|petra|google/i.test(v.name)) || vs.find(v => /^de/i.test(v.lang)) || null; } catch(e) {} }
+if(TTS.ok){ pickVoice(); try { speechSynthesis.onvoiceschanged = pickVoice; } catch(e) {} }
+let spkBtn = null;
+function stopSpeak(){ if(!TTS.ok) return; try { speechSynthesis.cancel(); } catch(e) {} if(spkBtn) spkBtn.classList.remove("on"); spkBtn = null; }
+function speak(text, btn){
+  if(!TTS.ok) return;
+  const again = spkBtn === btn;
+  stopSpeak(); if(again) return;
+  const clean = String(text).replace(/\p{Extended_Pictographic}|️/gu, "").replace(/[→←⬆⬇↔]/g, " ").replace(/\s*\n+\s*/g, ". ").replace(/\.\s*\./g, ".").replace(/\s+/g, " ").trim();
+  const u = new SpeechSynthesisUtterance(clean); u.lang = "de-DE"; if(TTS.voice) u.voice = TTS.voice; u.rate = 0.92;
+  u.onend = u.onerror = () => { if(btn) btn.classList.remove("on"); if(spkBtn === btn) spkBtn = null; };
+  if(btn) btn.classList.add("on"); spkBtn = btn;
+  speechSynthesis.speak(u);
+}
+function spk(getText, extra){ const b = el("button", { class:"spk" + (extra ? " " + extra : ""), "aria-label":"Vorlesen", title:"Vorlesen", type:"button" }, "🔊"); if(!TTS.ok) b.classList.add("hidden"); b.onclick = e => { e.preventDefault(); e.stopPropagation(); speak(typeof getText === "function" ? getText() : getText, b); }; return b; }
+function textOf(n){ if(n.matches && n.matches(".dg,[data-w],.spk")) return ""; const c = n.cloneNode(true); c.querySelectorAll(".spk,.dg,[data-w],svg").forEach(x => x.remove()); return c.innerText || c.textContent || ""; }
+function addLearnSpeakers(art){
+  const groups = []; let cur = { head:null, nodes:[] };
+  [...art.children].forEach(n => { if(n.tagName === "H3"){ groups.push(cur); cur = { head:n, nodes:[] }; } else cur.nodes.push(n); });
+  groups.push(cur);
+  groups.forEach(g => {
+    const txt = () => [g.head ? textOf(g.head) : "", ...g.nodes.map(textOf)].filter(x => x.trim()).join(". ");
+    if(!txt().trim()) return;
+    if(g.head) g.head.appendChild(spk(txt));
+    else { const first = g.nodes.find(n => !n.matches(".dg,[data-w]")); if(first) first.prepend(spk(txt, "fl")); }
+  });
+}
+const DICT_HINT = "🎤 Tipp: Du kannst deine Antwort auch einsprechen – tippe auf das Mikrofon der iPad-Tastatur.";
+
+// ================= Profile =================
+function renderProfiles(){
+  stopSpeak();
+  app.innerHTML = `<header class="hero"><div class="hero-in"><div class="pill">NaWi-Lernwelt</div><h1>Wer übt gerade?</h1><p>Jedes Kind hat seinen eigenen Fortschritt, sein eigenes Fehlerheft und sein eigenes Tagestraining.</p></div></header>
+  <main class="content"><div class="proflist" id="pl"></div>
+  <div class="q"><div class="qtext">Neues Kind anlegen</div><div class="row addp"><input id="pname" type="text" maxlength="24" autocomplete="off" autocapitalize="words" placeholder="Vorname"><button class="btn" id="padd">Anlegen</button></div></div></main>`;
+  const pl = $("#pl");
+  PROF.list.forEach(p => { const b = el("button", { class:"profbtn" + (p.id===PROF.cur?" cur":"") }, `<span class="pav">${esc(p.name.slice(0,1).toUpperCase())}</span><b>${esc(p.name)}</b>`); b.onclick = () => { switchProfile(p.id); location.hash = ""; route(); }; pl.appendChild(b); });
+  const add = () => { const n = $("#pname").value.trim(); if(n.length < 1){ $("#pname").focus(); return; } addProfile(n); location.hash = ""; route(); };
+  $("#padd").onclick = add; $("#pname").onkeydown = e => { if(e.key === "Enter") add(); };
+}
+
+// ================= Übungsrunde (Tagestraining / Fehlerheft) =================
+function runRound(c, items, opts){
+  c.innerHTML = "";
+  const prog = el("div", { class:"prog" }); const holder = el("div"); c.append(prog, holder);
+  const queue = items.slice(); const total = items.length; const retried = new Set(); let done = 0, firstRight = 0;
+  const next = () => {
+    if(!queue.length){ opts.onEnd({ total, firstRight }); return; }
+    const it = queue.shift(); const isRetry = retried.has(it.id);
+    const ch = CHAPTERS.find(x => x.id === it.ch);
+    prog.innerHTML = isRetry ? `🔁 Noch einmal: diese Frage war vorhin falsch` : `Frage ${done+1} von ${total}`;
+    const w = questionWidget(it.q, ok => {
+      if(!isRetry){ record(it.id, ok); done++; if(ok) firstRight++; if(!ok){ retried.add(it.id); queue.push(it); } }
+      const b = el("button", { class:"btn" }, queue.length ? "Weiter →" : "Fertig");
+      b.onclick = () => { b.remove(); next(); };
+      w.appendChild(b);
+    });
+    w.prepend(el("div", { class:"qch", style:`--c:${ch.color}` }, `${ch.emoji} ${esc(ch.title)}`));
+    holder.appendChild(w); w.scrollIntoView({ behavior:"smooth", block:"start" });
+  };
+  next();
+}
+function pageHead(title, emoji, color, sub){
+  return `<div class="chhead" style="--c:${color};padding-bottom:12px"><a class="back" href="#">← Übersicht</a><div class="chtitle"><span class="chemoji">${emoji}</span><div><small>${esc(sub)}</small><h1>${title}</h1></div></div></div>`;
+}
+function trainingSet(n){
+  const t = today(), qs = P.qs || {};
+  let pick = QBANK.filter(x => qs[x.id] && qs[x.id].due <= t).sort((a,b) => qs[a.id].due - qs[b.id].due || qs[a.id].box - qs[b.id].box).slice(0, n);
+  if(pick.length < n){
+    const active = new Set(CHAPTERS.filter(c => { const p = chP(c.id); return p.stars || Object.keys(p.ex).length || QBANK.some(x => x.ch === c.id && qs[x.id]); }).map(c => c.id));
+    if(!active.size) active.add(CHAPTERS[0].id);
+    // je Kapitel abwechselnd neue Fragen (gemischtes Üben)
+    const fresh = {}; shuffle(QBANK.filter(x => !qs[x.id] && active.has(x.ch))).forEach(x => (fresh[x.ch] = fresh[x.ch] || []).push(x));
+    const keys = Object.keys(fresh); let k = 0;
+    while(pick.length < n && keys.some(c => fresh[c].length)){ const c = keys[k++ % keys.length]; if(fresh[c].length) pick.push(fresh[c].shift()); }
+  }
+  if(pick.length < n){
+    const rest = QBANK.filter(x => !pick.includes(x) && qs[x.id]).sort((a,b) => qs[a.id].box - qs[b.id].box || qs[a.id].due - qs[b.id].due);
+    pick = pick.concat(rest.slice(0, n - pick.length));
+  }
+  return shuffle(pick);
+}
+function renderTraining(){
+  const t = today(); const doneToday = !!(P.train || {})[t]; const due = dueCount(); const st = streak();
+  app.innerHTML = pageHead("Tagestraining", "🗓️", "#137a8c", curName()) + `<main class="content" id="trc" style="--c:#137a8c"></main>`;
+  const c = $("#trc");
+  c.innerHTML = `<div class="testintro"><div class="big">🗓️</div><h2>${doneToday ? "Heute schon geschafft! ✅" : "Dein Training für heute"}</h2>
+    <p>10 gemischte Fragen aus allen Kapiteln, die du schon angefangen hast. Was du falsch beantwortest, kommt morgen wieder. Was du richtig weißt, kommt erst nach ein paar Tagen wieder – dann nach einer Woche, dann nach zwei.</p>
+    <div class="trstats"><div><b>${st}</b><span>🔥 Tage am Stück</span></div><div><b>${due}</b><span>heute fällig</span></div><div><b>${mistList().length}</b><span>im Fehlerheft</span></div></div></div>`;
+  const b = el("button", { class:"btn" }, doneToday ? "Extrarunde starten" : "Training starten"); c.querySelector(".testintro").appendChild(b);
+  b.onclick = () => runRound(c, trainingSet(10), { onEnd: r => {
+    if(!P.train) P.train = {}; P.train[t] = true; save();
+    c.innerHTML = `<div class="finish"><div class="big">${r.firstRight === r.total ? "🏆" : "🎉"}</div><b>Training geschafft! ${r.firstRight} von ${r.total} auf Anhieb richtig.</b><p>🔥 ${streak()} ${streak()===1?"Tag":"Tage"} am Stück. Komm morgen wieder!</p>${mistList().length?`<p>Im Fehlerheft warten ${mistList().length} Fragen auf dich.</p>`:""}<div class="row"><a class="btn ghost" href="#fehlerheft">📕 Fehlerheft</a><a class="btn" href="#">Zur Übersicht</a></div></div>`;
+  }});
+}
+function renderMistakes(){
+  const ids = mistList();
+  app.innerHTML = pageHead("Mein Fehlerheft", "📕", "#c0453c", curName()) + `<main class="content" id="mc" style="--c:#c0453c"></main>`;
+  const c = $("#mc");
+  if(!ids.length){ c.innerHTML = `<div class="finish"><div class="big">🌟</div><b>Dein Fehlerheft ist leer!</b><p>Fragen, die du irgendwo falsch beantwortest, landen automatisch hier. Sie verschwinden erst, wenn du sie zweimal hintereinander richtig beantwortet hast.</p><a class="btn" href="#">Zur Übersicht</a></div>`; return; }
+  c.innerHTML = `<div class="testintro"><div class="big">📕</div><h2>${ids.length} ${ids.length===1?"Frage wartet":"Fragen warten"} auf dich</h2><p>Hier sammeln sich alle Fragen, die du falsch beantwortet hast. Jede Frage verschwindet erst, wenn du sie <b>zweimal hintereinander richtig</b> beantwortet hast.</p>
+    <div class="mistlist">${ids.slice(0,30).map(id => { const n = P.mist[id]; return `<div><span>${esc(QMAP[id].q.q)}</span><i>${"●".repeat(n)}${"○".repeat(2-n)}</i></div>`; }).join("")}</div></div>`;
+  const b = el("button", { class:"btn" }, `Fehler üben (${Math.min(10, ids.length)} Fragen)`); c.querySelector(".testintro").appendChild(b);
+  b.onclick = () => runRound(c, shuffle(ids).slice(0,10).map(id => QMAP[id]), { onEnd: r => {
+    const left = mistList().length;
+    c.innerHTML = `<div class="finish"><div class="big">💪</div><b>${r.firstRight} von ${r.total} richtig.</b><p>${left ? `Noch ${left} ${left===1?"Frage":"Fragen"} im Fehlerheft.` : "Dein Fehlerheft ist jetzt leer! 🌟"}</p><div class="row">${left?`<button class="btn ghost" id="mAgain">Nochmal üben</button>`:""}<a class="btn" href="#">Zur Übersicht</a></div></div>`;
+    if(left) $("#mAgain").onclick = renderMistakes;
+  }});
+}
+
+// ================= Elternansicht =================
+function renderParents(){
+  stopSpeak();
+  app.innerHTML = pageHead("Elternansicht", "👪", "#25232b", "Lernstand der Kinder") + `<main class="content" id="pc" style="--c:#2f6fd0"></main>`;
+  const c = $("#pc");
+  if(!PROF.list.length){ c.innerHTML = `<p>Noch kein Kind angelegt.</p>`; return; }
+  const tabs = el("div", { class:"seg ptabs" }); c.appendChild(tabs); const box = el("div"); c.appendChild(box);
+  let sel = PROF.cur || PROF.list[0].id;
+  const draw = () => {
+    tabs.innerHTML = ""; PROF.list.forEach(p => { const b = el("button", { class:"segb" + (p.id===sel?" on":"") }, esc(p.name)); b.onclick = () => { sel = p.id; draw(); }; tabs.appendChild(b); });
+    const D = sel === PROF.cur ? P : loadProg(sel); const qs = D.qs || {}, mist = D.mist || {}, days = D.days || {};
+    const t = today(); const name = PROF.list.find(p => p.id === sel).name;
+    const last = D.lastAt ? new Date(D.lastAt) : null;
+    const lastTxt = last ? last.toLocaleDateString("de-DE", { weekday:"long", day:"numeric", month:"long" }) + ", " + last.toLocaleTimeString("de-DE", { hour:"2-digit", minute:"2-digit" }) + " Uhr" : "noch nie";
+    const d14 = []; for(let k = 13; k >= 0; k--) d14.push([t-k, days[t-k] || 0]);
+    const mx = Math.max(10, ...d14.map(x => x[1]));
+    const sumR = Object.values(qs).reduce((s,x)=>s+x.r,0), sumW = Object.values(qs).reduce((s,x)=>s+x.w,0);
+    const rows = CHAPTERS.map(ch => {
+      const bank = QBANK.filter(x => x.ch === ch.id); const seen = bank.filter(x => qs[x.id]);
+      const r = seen.reduce((s,x)=>s+qs[x.id].r,0), w = seen.reduce((s,x)=>s+qs[x.id].w,0);
+      const firm = bank.filter(x => qs[x.id] && qs[x.id].box >= 3).length;
+      const p = D[ch.id] || { ex:{}, stars:0 };
+      return `<tr><td>${ch.emoji} ${esc(ch.title)}</td><td>${starsHtml(p.stars||0)}<br><span class="small">${Object.keys(p.ex||{}).length}/${ch.practice.length} Übungen · Test ${p.testDone||p.stars?"✅":"–"}</span></td>
+        <td>${r+w ? Math.round(r/(r+w)*100) + " %" : "–"}<br><span class="small">${r+w} Antworten</span></td>
+        <td><div class="minibar" title="${firm} von ${bank.length}"><i style="width:${Math.round(firm/bank.length*100)}%"></i></div><span class="small">${firm} von ${bank.length} Fragen sicher</span></td></tr>`;
+    }).join("");
+    const worst = Object.entries(qs).filter(([id,x]) => x.w > 0 && QMAP[id]).sort((a,b) => (b[1].w - b[1].r*0.5) - (a[1].w - a[1].r*0.5)).slice(0, 10);
+    const hist = D.examHist || [];
+    box.innerHTML = `
+      <div class="pcards">
+        <div><b>${streak(D)}</b><span>🔥 Tage Training am Stück</span></div>
+        <div><b>${sumR+sumW ? Math.round(sumR/(sumR+sumW)*100) + " %" : "–"}</b><span>richtig (alle Antworten)</span></div>
+        <div><b>${Object.keys(mist).filter(id=>QMAP[id]).length}</b><span>Fragen im Fehlerheft</span></div>
+        <div><b>${QBANK.filter(x => qs[x.id] && qs[x.id].due <= t).length}</b><span>heute zur Wiederholung fällig</span></div>
+      </div>
+      <p><b>Zuletzt geübt:</b> ${lastTxt}</p>
+      <h3>Beantwortete Fragen – letzte 14 Tage</h3>
+      <div class="days">${d14.map(([d,n]) => `<div title="${n}"><i style="height:${Math.round(n/mx*100)}%"></i><b>${n||""}</b><span>${dayLabel(d).split(",")[0]}</span></div>`).join("")}</div>
+      <h3>Kapitel</h3>
+      <table class="tbl ptbl"><tr><th>Kapitel</th><th>Test & Übungen</th><th>Trefferquote</th><th>Gefestigt</th></tr>${rows}</table>
+      <p class="small">„Sicher“ heißt: Die Frage wurde mindestens dreimal in Folge richtig beantwortet, mit Abständen von Tagen.</p>
+      <h3>Häufigste Fehler</h3>
+      ${worst.length ? `<div class="worst">${worst.map(([id,x]) => `<div class="revitem bad"><div class="revh"><span>${esc(CHAPTERS.find(c=>c.id===QMAP[id].ch).title)}</span><b>${x.w}× falsch · ${x.r}× richtig</b></div><div class="revq">${esc(QMAP[id].q.q)}</div><div class="revs"><small>Richtig ist:</small>${esc(QMAP[id].q.t==="mc" ? QMAP[id].q.opts[QMAP[id].q.a] : QMAP[id].q.muster)}</div></div>`).join("")}</div>` : `<p class="small">Noch keine Fehler gespeichert.</p>`}
+      <h3>Großer Abschlusstest</h3>
+      <p>${examUnlocked(D) ? "✅ Freigeschaltet – alle Übungen und Kapiteltests sind erledigt." : "🔒 Noch gesperrt. Dafür fehlen noch: " + CHAPTERS.filter(ch => !chapterReady(ch, D).ok).map(ch => { const r = chapterReady(ch, D); return esc(ch.title) + " (" + [r.exDone < r.exAll ? (r.exAll - r.exDone) + " Übungen" : "", r.test ? "" : "Kapiteltest"].filter(Boolean).join(", ") + ")"; }).join("; ")}</p>
+      ${hist.length ? `<table class="tbl"><tr><th>Datum</th><th>Punkte</th><th>Note</th></tr>${hist.slice().reverse().map(h => `<tr><td>${new Date(h.at).toLocaleDateString("de-DE")}</td><td>${h.points} / ${h.max}</td><td><b>${h.grade}</b> (${h.word})</td></tr>`).join("")}</table>` : `<p class="small">Noch nicht geschrieben.</p>`}
+      <details class="check"><summary>Profil verwalten</summary><div class="row"><button class="btn ghost small" id="pren">Umbenennen</button><button class="btn ghost small" id="pdel">Profil von ${esc(name)} löschen</button></div></details>`;
+    $("#pren").onclick = () => { const n = prompt("Neuer Name:", name); if(n && n.trim()){ PROF.list.find(p => p.id === sel).name = n.trim(); saveProf(); draw(); } };
+    $("#pdel").onclick = () => { const b = $("#pdel"); if(!b.dataset.sure){ b.dataset.sure = "1"; b.textContent = "Wirklich löschen? Alles von " + name + " geht verloren. Nochmal tippen."; return; }
+      try { localStorage.removeItem(progKey(sel)); localStorage.removeItem(EXAM_KEY + ":" + sel); } catch(e) {}
+      PROF.list = PROF.list.filter(p => p.id !== sel); if(PROF.cur === sel){ PROF.cur = PROF.list[0] ? PROF.list[0].id : null; P = PROF.cur ? loadProg() : {}; } saveProf();
+      if(!PROF.list.length){ location.hash = ""; route(); return; } sel = PROF.list[0].id; draw(); };
+  };
+  draw();
+}
+
+
 // ================= Navigation =================
 const app = $("#app");
 let current = null;
 function route(){
   const h = (location.hash || "").replace("#","");
   const ch = CHAPTERS.find(c => c.id === h);
-  window.scrollTo(0,0);
+  window.scrollTo(0,0); stopSpeak();
   if(examTimer){ clearInterval(examTimer); examTimer = null; }
+  if(h === "eltern" && PROF.list.length) return renderParents();
+  if(!PROF.cur || h === "profil") return renderProfiles();
+  if(h === "training") return renderTraining();
+  if(h === "fehlerheft") return renderMistakes();
   if(h === "abschlusstest") renderExam();
   else if(ch) renderChapter(ch); else renderHome();
 }
@@ -1072,15 +1327,18 @@ function renderHome(){
   app.innerHTML = `
   <header class="hero">
     <div class="hero-in">
-      <div class="pill">Klasse 5 · Naturwissenschaften</div>
+      <div class="toprow"><div class="pill">Klasse 5 · Naturwissenschaften</div><a class="who" href="#profil">👤 ${esc(curName())} · wechseln</a></div>
       <h1>NaWi-Lernwelt</h1><div class="topic">🐟 Thema: Die Fische</div>
       <p>Lerne, übe und teste dich in ${CHAPTERS.length} Kapiteln. Für jeden Test bekommst du bis zu drei Sterne.</p>
       <div class="total"><span>${got} von ${total} Sternen</span><div class="bar"><i style="width:${Math.round(got/total*100)}%"></i></div></div>
     </div>
   </header>
   <main class="grid" id="chapters"></main>
-  <footer class="foot">Dein Fortschritt wird nur in diesem Browser gespeichert. <button class="link" id="reset">Fortschritt löschen</button></footer>`;
+  <footer class="foot"><a class="parentlink" href="#eltern">👪 Elternansicht</a><br>Der Fortschritt wird nur in diesem Browser gespeichert. <button class="link" id="reset">Fortschritt von ${esc(curName())} löschen</button></footer>`;
   const g = $("#chapters");
+  const doneT = !!(P.train || {})[today()], due = dueCount(), ml = mistList().length, stk = streak();
+  g.appendChild(el("a", { class:"daycard" + (doneT ? " done" : ""), href:"#training" }, `<div class="chemoji">🗓️</div><div class="chtxt"><b>Tagestraining</b><span>${doneT ? "Heute geschafft ✅ – morgen geht's weiter" : "10 Fragen · ca. 5 Minuten"}</span><div class="chmeta"><span class="exc">🔥 ${stk} ${stk===1?"Tag":"Tage"} am Stück</span>${due?`<span class="exc">· ${due} fällig</span>`:""}</div></div>`));
+  g.appendChild(el("a", { class:"daycard red", href:"#fehlerheft" }, `<div class="chemoji">📕</div><div class="chtxt"><b>Mein Fehlerheft</b><span>${ml ? `${ml} ${ml===1?"Frage wartet":"Fragen warten"} auf dich` : "Leer – super! 🌟"}</span></div>`));
   CHAPTERS.forEach((c, i) => {
     const p = chP(c.id); const exDone = Object.keys(p.ex).length; const exAll = c.practice.length;
     const a = el("a", { class:"chcard", href:"#"+c.id, style:`--c:${c.color}` }, `
@@ -1090,9 +1348,10 @@ function renderHome(){
     g.appendChild(a);
   });
   const ex = examState(); const last = ex && ex.result;
-  const card = el("a", { class:"examcard", href:"#abschlusstest" }, `<div class="chemoji">🎓</div><div class="chtxt"><b>Großer Abschlusstest</b><span>${EXAM_TASKS.length} Aufgaben · ${FINAL_EXAM.minutes} Minuten · mit Note</span>${last?`<div class="chmeta"><span class="exc">Letztes Ergebnis: ${esc(last.name)} – Note ${last.grade} (${last.points}/${last.max} Punkte)</span></div>`:(ex&&ex.start&&!ex.done?`<div class="chmeta"><span class="exc">⏳ Test läuft gerade</span></div>`:"")}</div>`);
+  const unl = examUnlocked(); const nReady = CHAPTERS.filter(ch => chapterReady(ch).ok).length;
+  const card = el("a", { class:"examcard" + (unl ? "" : " locked"), href:"#abschlusstest" }, `<div class="chemoji">${unl ? "🎓" : "🔒"}</div><div class="chtxt"><b>Großer Abschlusstest</b><span>${EXAM_TASKS.length} Aufgaben · ${FINAL_EXAM.minutes} Minuten · mit Note</span>${unl ? "" : `<div class="chmeta"><span class="exc">Gesperrt – erst alle Übungen und Kapiteltests schaffen (${nReady} von ${CHAPTERS.length} Kapiteln fertig)</span></div>`}${last?`<div class="chmeta"><span class="exc">Letztes Ergebnis: ${esc(last.name)} – Note ${last.grade} (${last.points}/${last.max} Punkte)</span></div>`:(ex&&ex.start&&!ex.done?`<div class="chmeta"><span class="exc">⏳ Test läuft gerade</span></div>`:"")}</div>`);
   g.appendChild(card);
-  $("#reset").onclick = () => { const b = $("#reset"); if(b.dataset.sure){ P = {}; save(); renderHome(); } else { b.dataset.sure = "1"; b.textContent = "Wirklich alles löschen? Nochmal tippen."; } };
+  $("#reset").onclick = () => { const b = $("#reset"); if(b.dataset.sure){ P = {}; save(); try{ localStorage.removeItem(examKey()); }catch(e){} window.__examMem = null; renderHome(); } else { b.dataset.sure = "1"; b.textContent = "Wirklich alles löschen? Nochmal tippen."; } };
 }
 
 function renderChapter(ch){
@@ -1126,6 +1385,7 @@ function renderLearn(ch, c){
   c.innerHTML = `<article class="learn">${ch.learn}</article><div class="next"><button class="btn" id="toPractice">Weiter zum Üben ✏️</button></div>`;
   $("#toPractice").onclick = () => app.querySelector('.tabs [data-tab="practice"]').click();
   mountDiagrams(c);
+  addLearnSpeakers(c.querySelector("article"));
 }
 
 // ================= Üben =================
@@ -1167,7 +1427,8 @@ function openExercise(ch, ex, c){
 // ---------- Fragen (offen + Auswahl) ----------
 function questionWidget(q, onDone){
   const w = el("div", { class:"q" });
-  w.appendChild(el("div", { class:"qtext" }, esc(q.q)));
+  const qt = el("div", { class:"qtext" }, esc(q.q)); w.appendChild(qt);
+  qt.appendChild(spk(() => q.q + (q.t === "mc" ? ". " + [...w.querySelectorAll(".opt")].map(o => o.textContent).join(". ") : "")));
   if(q.t === "mc"){
     const opts = shuffle(q.opts.map((o,i)=>({o,i})));
     const box = el("div", { class:"opts" });
@@ -1185,9 +1446,9 @@ function questionWidget(q, onDone){
     });
     w.appendChild(box);
   } else {
-    const ta = el("textarea", { rows:"2", placeholder:"Deine Antwort …", class:"ans" });
+    const ta = el("textarea", { rows:"2", placeholder:"Deine Antwort … (schreiben oder 🎤 einsprechen)", class:"ans" });
     const btn = el("button", { class:"btn small" }, "Antwort prüfen");
-    w.append(ta, btn);
+    w.append(ta, el("div", { class:"dict" }, DICT_HINT), btn);
     btn.onclick = () => {
       if(w.dataset.done) return;
       if(!ta.value.trim()){ ta.focus(); ta.classList.add("shake"); setTimeout(()=>ta.classList.remove("shake"), 400); return; }
@@ -1218,7 +1479,7 @@ function exQuiz(ch, ex, body){
     prog.textContent = `Frage ${Math.min(i+1, qs.length)} von ${qs.length}`;
     if(i >= qs.length){ finishBox(body, ch, ex, `${right} von ${qs.length} richtig!`); return; }
     const w = questionWidget(qs[i], ok => {
-      if(ok) right++;
+      if(ok) right++; record(qidOf(ch.id, qs[i]), ok);
       const b = el("button", { class:"btn" }, i+1 < qs.length ? "Nächste Frage →" : "Fertig");
       b.onclick = () => { b.remove(); i++; next(); };
       w.appendChild(b);
@@ -1389,7 +1650,7 @@ function exWrite(ch, ex, body){
   const p = chP(ch.id);
   body.appendChild(el("p", { class:"note" }, esc(ex.prompt)));
   if(ex.keywords) body.appendChild(el("div", { class:"kw" }, ex.keywords.map(k=>`<span>${esc(k)}</span>`).join("")));
-  const ta = el("textarea", { rows:"8", class:"ans big", placeholder:"Schreibe hier deinen Text …" }); ta.value = p.notes[ex.id] || "";
+  const ta = el("textarea", { rows:"8", class:"ans big", placeholder:"Schreibe hier deinen Text … oder sprich ihn mit 🎤 ein." }); ta.value = p.notes[ex.id] || "";
   ta.oninput = () => { p.notes[ex.id] = ta.value; save(); };
   const btn = el("button", { class:"btn" }, "Fertig – Musterlösung zeigen");
   body.append(ta, btn);
@@ -1421,7 +1682,7 @@ function renderCards(ch, c){
     const no = el("button", { class:"btn ghost" }, "🔁 Nochmal üben"); const yes = el("button", { class:"btn" }, "✅ Gewusst");
     no.onclick = () => { deck.push(deck[k]); k++; show(); };
     yes.onclick = () => { known++; k++; show(); };
-    row.append(no, yes);
+    row.append(no, yes, spk(() => front + ". " + back));
     card.onclick = () => { card.classList.toggle("flip"); row.classList.remove("hidden"); };
     wrap.append(card, row);
   }
@@ -1442,7 +1703,7 @@ function renderTest(ch, c){
     const next = () => {
       if(i >= qs.length){
         const n = qs.length; const stars = right >= n ? 3 : right >= n-2 ? 2 : right >= Math.ceil(n/2)+1 ? 1 : 0;
-        if(stars > (p.stars||0)){ p.stars = stars; save(); }
+        p.testDone = true; if(stars > (p.stars||0)) p.stars = stars; save();
         prog.textContent = "";
         const r = el("div", { class:"finish" }, `<div class="big">${stars===3?"🥇":stars===2?"🥈":stars===1?"🥉":"💪"}</div><b>${right} von ${n} richtig</b><div class="stars big">${starsHtml(stars)}</div><p>${stars===3?"Super! Du bist Expertin bzw. Experte für dieses Thema.":stars>0?"Gut gemacht! Mit den Lernkarten schaffst du noch mehr.":"Schau dir das Kapitel noch einmal an und versuche es dann erneut."}</p>`);
         const row = el("div", { class:"row" });
@@ -1453,7 +1714,7 @@ function renderTest(ch, c){
       }
       prog.textContent = `Frage ${i+1} von ${qs.length}`;
       const w = questionWidget(qs[i], ok => {
-        if(ok) right++;
+        if(ok) right++; record(qidOf(ch.id, qs[i]), ok);
         const nb = el("button", { class:"btn" }, i+1 < qs.length ? "Nächste Frage →" : "Ergebnis anzeigen");
         nb.onclick = () => { nb.remove(); i++; next(); };
         w.appendChild(nb);
@@ -1473,8 +1734,9 @@ const EXAM_MAX = EXAM_TASKS.reduce((s,t)=>s+t.pts, 0);
 function newOrder(){ const o = []; FINAL_EXAM.sections.forEach((sec, si) => { const idx = EXAM_TASKS.map((t,k)=>k).filter(k => EXAM_TASKS[k].sec === si); shuffle(idx).forEach(k => o.push(k)); }); return o; }
 function seq(S){ return (S.order && S.order.length === EXAM_TASKS.length ? S.order : EXAM_TASKS.map((t,k)=>k)).map(k => EXAM_TASKS[k]); }
 
-function examState(){ try { return JSON.parse(localStorage.getItem(EXAM_KEY) || "null"); } catch(e) { return window.__examMem || null; } }
-function examSave(S){ window.__examMem = S; try { localStorage.setItem(EXAM_KEY, JSON.stringify(S)); } catch(e) {} }
+function examKey(){ return EXAM_KEY + ":" + PROF.cur; }
+function examState(){ try { return JSON.parse(localStorage.getItem(examKey()) || "null"); } catch(e) { return window.__examMem || null; } }
+function examSave(S){ window.__examMem = S; try { localStorage.setItem(examKey(), JSON.stringify(S)); } catch(e) {} }
 function examLoad(){ const s = examState(); return s || window.__examMem || null; }
 
 function gradeFor(points, max){
@@ -1532,10 +1794,23 @@ function solutionText(t){
 }
 
 // ---------- Ablauf ----------
+
+// ---------- Freischaltung des Abschlusstests ----------
+function chapterReady(ch, D){ const p = (D || P)[ch.id] || { ex:{} }; const exDone = ch.practice.filter(e => (p.ex||{})[e.id]).length; return { exDone, exAll: ch.practice.length, test: !!(p.testDone || p.stars), ok: exDone === ch.practice.length && !!(p.testDone || p.stars) }; }
+function examUnlocked(D){ return CHAPTERS.every(ch => chapterReady(ch, D).ok); }
+function readyList(){
+  return `<ul class="ready">${CHAPTERS.map(ch => { const r = chapterReady(ch); return `<li class="${r.ok?"ok":""}"><a href="#${ch.id}">${ch.emoji} <b>${esc(ch.title)}</b></a><span>${r.exDone===r.exAll?"✅":"⬜"} Übungen ${r.exDone}/${r.exAll}</span><span>${r.test?"✅":"⬜"} Kapiteltest</span></li>`; }).join("")}</ul>`;
+}
+function renderExamLocked(){
+  app.innerHTML = `<div class="chhead exam-head" style="--c:#25232b"><a class="back" href="#">← Übersicht</a>
+    <div class="chtitle"><span class="chemoji">🔒</span><div><small>Noch gesperrt</small><h1>Großer Abschlusstest</h1></div></div></div>
+    <main class="content" style="--c:#2f7fb8"><div class="examintro"><p>Den großen Abschlusstest kannst du erst schreiben, wenn du in <b>jedem Kapitel alle Übungen</b> gemacht und den <b>Kapiteltest</b> abgeschlossen hast. So bist du richtig gut vorbereitet!</p>${readyList()}<a class="btn" href="#">Zur Übersicht</a></div></main>`;
+}
 function renderExam(){
   const S = examLoad();
   if(S && S.done) return renderExamResult(S);
   if(S && S.start) return renderExamRun(S);
+  if(!examUnlocked()) return renderExamLocked();
   renderExamIntro();
 }
 function renderExamIntro(){
@@ -1553,7 +1828,7 @@ function renderExamIntro(){
         <li>🏅 Am Ende bekommst du deine Punkte und die Note, die es dafür in der Schule gäbe.</li>
       </ul>
       <details class="key"><summary>Notenschlüssel ansehen</summary><table class="tbl"><tr><th>Note</th><th>Prozent</th><th>Punkte</th></tr>${pointsTable()}</table></details>
-      <label class="namefield"><span>Dein Name</span><input id="exName" type="text" autocomplete="off" autocapitalize="words" maxlength="40" placeholder="Vor- und Nachname"></label>
+      <label class="namefield"><span>Dein Name</span><input id="exName" type="text" autocomplete="off" autocapitalize="words" maxlength="40" placeholder="Vor- und Nachname" value="${esc(curName())}"></label>
       <div class="fb bad hidden" id="nameErr">Bitte trage zuerst deinen Namen ein.</div>
       <button class="btn" id="exStart">Test starten</button>
     </div>
@@ -1605,7 +1880,7 @@ function showExamTask(S, i){
   const locked = !!S.answers[t.id];
   const box = el("div", { class:"q extask" + (locked ? " locked" : "") });
   box.appendChild(el("div", { class:"exsec" }, `${sec.emoji} ${esc(sec.title)} · Aufgabe ${i+1} von ${EXAM_TASKS.length} · <b>${t.pts} ${t.pts===1?"Punkt":"Punkte"}</b>`));
-  box.appendChild(el("div", { class:"qtext" }, esc(t.q)));
+  const eqt = el("div", { class:"qtext" }, esc(t.q)); eqt.appendChild(spk(() => t.q + (t.t === "mc" ? ". " + [...box.querySelectorAll(".opt")].map(o => o.textContent).join(". ") : ""))); box.appendChild(eqt);
   const w = examWidget(t, locked ? S.answers[t.id].v : undefined, locked);
   box.appendChild(w.node);
   const msg = el("div", { class:"fb hidden" });
@@ -1650,6 +1925,8 @@ function finishExam(S, timeout){
   S.scores = {}; EXAM_TASKS.forEach(t => { S.scores[t.id] = S.answers[t.id] ? scoreTask(t, S.answers[t.id].v) : 0; });
   S.adjust = {};
   examResult(S); examSave(S);
+  EXAM_TASKS.forEach(t => { if((t.t === "mc" || t.t === "open") && S.answers[t.id]){ const sec = FINAL_EXAM.sections[t.sec]; const chId = sec.ch || (CHAPTERS[t.sec] || {}).id; if(chId) record(qidOf(chId, t), S.scores[t.id] >= t.pts); } });
+  if(!P.examHist) P.examHist = []; P.examHist.push(Object.assign({ at: S.start }, S.result)); save();
   renderExamResult(S);
 }
 function examResult(S){
@@ -1712,7 +1989,7 @@ function renderExamResult(S){
   $("#adjOn").checked = !!S.adjOpen;
   $("#adjOn").onchange = () => { S.adjOpen = $("#adjOn").checked; examSave(S); drawReview(); };
   drawReview();
-  $("#exNew").onclick = () => { const b = $("#exNew"); if(b.dataset.sure){ examSave(null); try{ localStorage.removeItem(EXAM_KEY); }catch(e){} window.__examMem = null; renderExamIntro(); } else { b.dataset.sure = "1"; b.textContent = "Ergebnis wird gelöscht – nochmal tippen"; } };
+  $("#exNew").onclick = () => { const b = $("#exNew"); if(b.dataset.sure){ examSave(null); try{ localStorage.removeItem(examKey()); }catch(e){} window.__examMem = null; renderExamIntro(); } else { b.dataset.sure = "1"; b.textContent = "Ergebnis wird gelöscht – nochmal tippen"; } };
 }
 function renderExamResultKeep(S){ const y = window.scrollY; renderExamResult(S); window.scrollTo(0, y); }
 
@@ -1728,7 +2005,7 @@ function examWidget(t, val, locked){
     return { node, value: () => sel == null ? null : sel, emptyMsg:"Wähle zuerst eine Antwort aus." };
   }
   if(t.t === "open"){
-    const ta = el("textarea", { rows:"3", class:"ans", placeholder:"Deine Antwort …" }); ta.value = val || ""; ta.readOnly = locked;
+    const ta = el("textarea", { rows:"3", class:"ans", placeholder:"Deine Antwort … (schreiben oder 🎤 einsprechen)" }); ta.value = val || ""; ta.readOnly = locked;
     node.appendChild(ta);
     return { node, value: () => ta.value.trim() ? ta.value.trim() : null, emptyMsg:"Schreibe zuerst eine Antwort." };
   }
