@@ -49,14 +49,16 @@ const CHAPTERS = [
   <p>Die Körpertemperatur der Fische hängt von der <b>Wassertemperatur</b> ab. Im Winter verfallen die Fische am Grund des Gewässers in eine <b>Kältestarre</b>; ihre Körpertemperatur sinkt stark ab. Man nennt Fische deshalb <b>wechselwarme Tiere</b>.</p>
 
   <h3>Alles auf einen Blick</h3>
-  <div class="dg" data-d="fish"></div>`,
+  <div class="dg" data-d="fish"></div>
+  <h3>⭐ Das Wichtigste für Montag</h3>
+  <div class="box sum"><ul><li>Der Fischkörper hat drei Abschnitte: <b>Kopf, Rumpf und Schwanz</b>. Die <b>stromlinienförmige</b> Gestalt sorgt für wenig Wasserwiderstand.</li><li><b>Schwanzflosse</b> = Antrieb · <b>Brust- und Bauchflossen</b> (paarig) = Steuerung · <b>Rücken- und Afterflosse</b> = Gleichgewicht.</li><li><b>Seitenlinienorgan</b>: Poren führen zu Sinneszellen – der Fisch spürt kleinste Bewegungen im Wasser (Beute, Feinde, Hindernisse).</li><li><b>Schuppen</b> liegen dachziegelartig und schützen; der <b>Schleim</b> verringert die Reibung. <b>Kiemendeckel</b> schützen die Kiemen.</li><li>Fische sind <b>wechselwarm</b>; im Winter fallen sie am Grund in <b>Kältestarre</b>.</li></ul></div>`,
   practice: [
     { type:"label", id:"a1", title:"Beschrifte den Fisch", diagram:"fish" },
     { type:"label", id:"a2", title:"Kopf, Rumpf und Schwanz", diagram:"fishSections" },
     { type:"sort", id:"a3", title:"Welche Aufgabe hat …?", prompt:"Tippe einen Körperteil an und dann die passende Aufgabe.",
       cats:[["steuer","Sie sind für die Steuerung des Körpers zuständig."],["umkipp","Sie verhindern, dass der Fisch seitlich „umkippt“."],["antrieb","Damit wird der Fisch schlängelnd vorwärts getrieben."],["sinn","Damit kann der Fisch Beute oder Feinde erkennen."],["schutz","Sie schützen den Körper des Fisches vor Verletzungen."],["kiemen","Sie schützen die empfindlichen Kiemen vor Verletzungen."]],
       items:[["Rückenflosse","umkipp"],["Afterflosse","umkipp"],["Brustflossen","steuer"],["Bauchflossen","steuer"],["Schwanzflosse","antrieb"],["Seitenlinienorgan","sinn"],["Schuppen","schutz"],["Kiemendeckel","kiemen"]] },
-    { type:"sort", id:"a4", title:"Antrieb, Steuerung oder Gleichgewicht?", prompt:"Wie auf dem Arbeitsblatt: Ordne jede Flosse ihrer Aufgabe zu.",
+    { type:"sort", id:"a4", extra:true, title:"Antrieb, Steuerung oder Gleichgewicht?", prompt:"Wie auf dem Arbeitsblatt: Ordne jede Flosse ihrer Aufgabe zu.",
       cats:[["a","Antrieb"],["s","Steuerung"],["g","Gleichgewicht"]],
       items:[["Schwanzflosse","a"],["Brustflosse","s"],["Bauchflosse","s"],["Rückenflosse","g"],["Afterflosse","g"]] },
     { type:"quiz", id:"a5", title:"Fragen zum Körperbau", questions:[
@@ -93,8 +95,8 @@ const CHAPTERS = [
       "Die Schleimschicht sorgt für {mehr|*weniger} Reibung.",
       "Fische sind {gleichwarme|*wechselwarme} Tiere."
     ]},
-    { type:"label", id:"a8", title:"Beschrifte den Fisch – ohne Hilfe", diagram:"fish", mode:"write" },
-    { type:"write", id:"a9", title:"Versuchsprotokoll: Warum haben fast alle Fische eine ähnliche Form?", prompt:"Erkläre mit eigenen Worten: Was habt ihr im Versuch gemacht, was ist passiert und was bedeutet das für die Form der Fische?", keywords:["Knete","Rohr mit Wasser","spindelförmig","am schnellsten","Wasserwiderstand"],
+    { type:"label", id:"a8", extra:true, title:"Beschrifte den Fisch – ohne Hilfe", diagram:"fish", mode:"write" },
+    { type:"write", id:"a9", extra:true, title:"Versuchsprotokoll: Warum haben fast alle Fische eine ähnliche Form?", prompt:"Erkläre mit eigenen Worten: Was habt ihr im Versuch gemacht, was ist passiert und was bedeutet das für die Form der Fische?", keywords:["Knete","Rohr mit Wasser","spindelförmig","am schnellsten","Wasserwiderstand"],
       muster:"Wir haben Figuren aus Knete in verschiedenen Formen in ein Rohr mit Wasser fallen lassen. Die spindelförmige Figur ist am schnellsten gesunken. Diese Form hat den geringsten Wasserwiderstand. Deshalb haben fast alle Fische eine stromlinienförmige Gestalt – so gleiten sie ohne viel Widerstand durchs Wasser." }
   ],
   cards: [
@@ -162,10 +164,12 @@ const CHAPTERS = [
     <li><b>Hauchdünn und stark durchblutet:</b> Der Sauerstoff hat nur einen ganz kurzen Weg vom Wasser ins Blut. So gelangt er leicht hinein.</li>
     <li><b>Viele Kiemenblättchen übereinander:</b> Zusammen haben sie eine riesige Oberfläche. An einer großen Fläche kann viel Sauerstoff auf einmal aufgenommen werden. Das nennt man <b>Oberflächenvergrößerung</b>.</li>
   </ul>
-  <p class="small">Diese Erklärungen ergänzen die Aufgaben 3 und 4 auf der Buchseite „Kiemenatmung“.</p>`,
+  <p class="small">Diese Erklärungen ergänzen die Aufgaben 3 und 4 auf der Buchseite „Kiemenatmung“.</p>
+  <h3>⭐ Das Wichtigste für Montag</h3>
+  <div class="box sum"><ul><li>Fische atmen mit <b>Kiemen</b> statt einer Lunge. Den Sauerstoff holen sie <b>aus dem Wasser</b>.</li><li>Die Kiemen bestehen aus <b>Kiemenbögen</b> mit vielen dünnen, gut durchbluteten <b>Kiemenblättchen</b>.</li><li><b>Einströmen</b>: Maul auf, Kiemendeckel zu – sauerstoffreiches Wasser strömt in die Kiemen.</li><li><b>Ausstoßen</b>: Maul zu, Kiemendeckel auf – sauerstoffarmes Wasser strömt hinaus.</li><li><b>Gasaustausch</b>: Sauerstoff geht ins Blut, Kohlenstoffdioxid ins Wasser.</li></ul></div>`,
   practice: [
     { type:"label", id:"b1", title:"Beschrifte den Fischkopf", diagram:"gills", state:"in", items:["mund","kh","kb","kbl"], prompt:"Wie auf dem Arbeitsblatt: Tippe einen Begriff an und dann die passende Nummer." },
-    { type:"label", id:"b2", title:"Bau der Kieme", diagram:"gillClose", prompt:"Tippe einen Begriff an und dann die passende Nummer." },
+    { type:"label", id:"b2", extra:true, title:"Bau der Kieme", diagram:"gillClose", prompt:"Tippe einen Begriff an und dann die passende Nummer." },
     { type:"pick", id:"b3", title:"Streiche durch, was nicht passt", prompt:"Wie auf dem Arbeitsblatt: Tippe das richtige Wort an – das falsche wird durchgestrichen.", lines:[
       "Bild 1 – Einströmen: {*Sauerstoffreiches|Sauerstoffarmes} Wasser strömt {*in die|aus den} Kiemen. Kiemendeckel {*geschlossen|geöffnet}.",
       "Bild 2 – Ausstoßen: {Sauerstoffreiches|*Sauerstoffarmes} Wasser strömt {in die|*aus den} Kiemen. Kiemendeckel {geschlossen|*geöffnet}.",
@@ -180,7 +184,7 @@ const CHAPTERS = [
       "Im Blut gelöstes Kohlenstoffdioxid wird an das Wasser abgegeben. Diesen Vorgang nennt man Gasaustausch.",
       "Schließt der Fisch sein Maul anschließend wieder, wird das Wasser mit dem Kohlenstoffdioxid an den Kiemenblättchen vorbei nach außen gedrückt."
     ]},
-    { type:"sort", id:"b5", title:"Einströmen oder Ausstoßen?", prompt:"Gehört der Satz zum Einströmen (Einatmen) oder zum Ausstoßen (Ausatmen)?",
+    { type:"sort", id:"b5", extra:true, title:"Einströmen oder Ausstoßen?", prompt:"Gehört der Satz zum Einströmen (Einatmen) oder zum Ausstoßen (Ausatmen)?",
       cats:[["in","Einströmen (Einatmen)"],["out","Ausstoßen (Ausatmen)"]],
       items:[["Das Maul ist geöffnet.","in"],["Die Kiemendeckel sind geschlossen.","in"],["Sauerstoffreiches Wasser strömt in die Kiemen.","in"],["Wasser strömt durch die Mundhöhle zu den Kiemenblättchen.","in"],["Das Maul ist geschlossen.","out"],["Die Kiemendeckel sind geöffnet.","out"],["Sauerstoffarmes Wasser strömt aus den Kiemen.","out"],["Wasser mit Kohlenstoffdioxid wird nach außen gedrückt.","out"]] },
     { type:"quiz", id:"b6", title:"Fragen zur Atmung", questions:[
@@ -205,8 +209,8 @@ const CHAPTERS = [
       { t:"open", q:"Wie heißt das Prinzip, wenn viele dünne Blättchen zusammen eine große Fläche bilden?", keys:[["oberflaechenvergroesser","oberflaech","oberflach"]], muster:"Oberflächenvergrößerung." },
       { t:"mc", q:"Aus welchem Material sind die Kiemenbögen?", opts:["Aus Knochen (knöchern)","Aus Schuppen","Aus Schleim","Aus Gas"], a:0 }
     ]},
-    { type:"label", id:"b8", title:"Beschrifte den Fischkopf – ohne Hilfe", diagram:"gills", state:"in", mode:"write" },
-    { type:"write", id:"b9", title:"Beschreibe das Ein- und Ausatmen", prompt:"Beschreibe das Ein- und Ausatmen des Fisches. Beachte dabei das Maul und die Kiemendeckel.", keywords:["Maul geöffnet","Kiemendeckel geschlossen","sauerstoffreiches Wasser","Kiemenblättchen","Maul geschlossen","Kiemendeckel geöffnet","sauerstoffarmes Wasser"],
+    { type:"label", id:"b8", extra:true, title:"Beschrifte den Fischkopf – ohne Hilfe", diagram:"gills", state:"in", mode:"write" },
+    { type:"write", id:"b9", extra:true, title:"Beschreibe das Ein- und Ausatmen", prompt:"Beschreibe das Ein- und Ausatmen des Fisches. Beachte dabei das Maul und die Kiemendeckel.", keywords:["Maul geöffnet","Kiemendeckel geschlossen","sauerstoffreiches Wasser","Kiemenblättchen","Maul geschlossen","Kiemendeckel geöffnet","sauerstoffarmes Wasser"],
       muster:"Beim Einatmen öffnet der Fisch sein Maul. Die Kiemendeckel sind dabei geschlossen. Sauerstoffreiches Wasser strömt durch die Mundhöhle an den Kiemenblättchen vorbei und der Sauerstoff gelangt ins Blut. Beim Ausatmen schließt der Fisch sein Maul und die Kiemendeckel öffnen sich. Das sauerstoffarme Wasser mit dem Kohlenstoffdioxid wird an der Seite des Kopfes nach außen gedrückt." }
   ],
   cards: [
@@ -267,7 +271,9 @@ const CHAPTERS = [
   <details class="check"><summary>Was im Modell wofür steht (mögliche Lösung)</summary>
     <p>Plastikflasche = Körper des Fisches · Luft im Luftballon bzw. in der Flasche = Gas in der Schwimmblase · Gummischlauch = Weg, auf dem das Gas hinein- und hinausgelangt (beim Fisch: über das Blut) · Gefäß mit Wasser = Gewässer, in dem der Fisch lebt.</p>
     <p>Das Modell zeigt nicht alles: Beim Fisch kommt das Gas aus dem Blut und nicht von außen. Und die Lagestabilisierung zeigt das Modell auch nicht.</p>
-  </details>`,
+  </details>
+  <h3>⭐ Das Wichtigste für Montag</h3>
+  <div class="box sum"><ul><li>Die <b>Schwimmblase</b> ist mit <b>Gas</b> gefüllt und liegt bei der Forelle unter der Wirbelsäule. Das Gas kommt <b>über das Blut</b> hinein und hinaus.</li><li>Gas hinein → Blase <b>größer</b> → Fisch <b>steigt</b> (Auftrieb).</li><li>Gasmenge <b>gleich</b> → Fisch <b>schwebt</b>.</li><li>Gas hinaus → Blase <b>kleiner</b> → Fisch <b>sinkt</b>.</li><li>Außerdem hält sie den Fisch <b>aufrecht</b> (Lagestabilisierung).</li></ul></div>`,
   practice: [
     { type:"sort", id:"c1", title:"Steigen, schweben oder sinken?", prompt:"Ordne jeden Satz zu: Steigt, schwebt oder sinkt der Fisch?",
       cats:[["up","⬆ steigen"],["keep","↔ schweben"],["down","⬇ sinken"]],
@@ -294,10 +300,10 @@ const CHAPTERS = [
       { t:"open", q:"Erkläre, warum ein Fisch in unterschiedlichen Wassertiefen schweben kann.", keys:[["gas","luft"]], muster:"Er kann die Gasmenge in seiner Schwimmblase verändern. Hat er die passende Menge Gas, bleibt die Menge gleich und er schwebt in dieser Tiefe." },
       { t:"mc", q:"Wie viele Fische haben eine Schwimmblase?", opts:["Kein Fisch","Die meisten Fische","Nur Haie","Nur Fische im Meer"], a:1 }
     ]},
-    { type:"sort", id:"c5", title:"Modellversuch: Was steht wofür?", prompt:"Ordne die Teile des Modellversuchs den Teilen beim Fisch zu.",
+    { type:"sort", id:"c5", extra:true, title:"Modellversuch: Was steht wofür?", prompt:"Ordne die Teile des Modellversuchs den Teilen beim Fisch zu.",
       cats:[["koerper","Körper des Fisches"],["blase","Gas in der Schwimmblase"],["blut","Weg des Gases (beim Fisch: das Blut)"],["lebensraum","Gewässer (Lebensraum)"]],
       items:[["Plastikflasche","koerper"],["Luft im Luftballon","blase"],["Gummischlauch","blut"],["Gefäß mit Wasser","lebensraum"]] },
-    { type:"quiz", id:"c6", title:"Fragen zum Modellversuch", questions:[
+    { type:"quiz", id:"c6", extra:true, title:"Fragen zum Modellversuch", questions:[
       { t:"open", q:"Welches Material braucht man für den Modellversuch? Nenne zwei Dinge.", keys:[["flasche","ballon","schlauch","gefaess","gefass","wasser"]], min:2, muster:"Plastikflasche mit Wasser, Luftballon, Gummischlauch, Gefäß mit Wasser." },
       { t:"mc", q:"Wo liegt die mit Wasser gefüllte Flasche am Anfang (Bild A)?", opts:["Sie schwimmt oben","Sie liegt unten im Gefäß","Sie schwebt in der Mitte","Sie liegt neben dem Gefäß"], a:1 },
       { t:"open", q:"Was passiert mit der Flasche, wenn man durch den Schlauch Luft hineinpustet?", keys:[["steig","oben","hoch","auftrieb"]], muster:"Sie steigt nach oben." },
@@ -305,7 +311,7 @@ const CHAPTERS = [
       { t:"open", q:"Was musst du tun, damit die Flasche in halber Höhe schwebt?", keys:[["luft","gas","puste"]], muster:"Genau so viel Luft hineinpusten (oder herauslassen), bis die Flasche weder steigt noch sinkt." },
       { t:"mc", q:"Was zeigt der Modellversuch NICHT?", opts:["Dass Gas Auftrieb gibt","Dass mehr Gas zum Steigen führt","Dass das Gas beim Fisch aus dem Blut kommt","Dass die Flasche mit wenig Luft unten liegt"], a:2 }
     ]},
-    { type:"write", id:"c7", title:"Beschreibe die Aufgabe der Schwimmblase", prompt:"Beschreibe mit eigenen Worten, wie der Fisch mit seiner Schwimmblase steigt, schwebt und sinkt.", keywords:["Gas","steigen","schweben","sinken","Blut","größer","kleiner"],
+    { type:"write", id:"c7", extra:true, title:"Beschreibe die Aufgabe der Schwimmblase", prompt:"Beschreibe mit eigenen Worten, wie der Fisch mit seiner Schwimmblase steigt, schwebt und sinkt.", keywords:["Gas","steigen","schweben","sinken","Blut","größer","kleiner"],
       muster:"Die Schwimmblase ist mit Gas gefüllt. Will der Fisch steigen, gelangt mehr Gas über das Blut in die Schwimmblase. Sie wird größer und der Fisch bekommt Auftrieb. Will er schweben, bleibt die Gasmenge gleich. Will er sinken, gibt die Schwimmblase Gas an das Blut ab und wird kleiner. Außerdem sorgt die Schwimmblase dafür, dass der Fisch immer aufrecht im Wasser liegt." }
   ],
   cards: [
@@ -368,7 +374,9 @@ const CHAPTERS = [
   </table>
 
   <div class="box tip">💡 <b>Warum so viele Eier?</b> Die Eier und Larven werden allein gelassen und viele davon werden gefressen. Wenn das Weibchen sehr viele Eier legt, überleben trotzdem genug, damit neue Fische heranwachsen.</div>
-  <div class="box def">🦈 Es gibt auch Fische, die ihre Nachkommen <b>lebend gebären</b>, zum Beispiel der <b>Weiße Hai</b>. Wenn die Haijungen geboren werden, sind sie sofort selbstständig überlebensfähig.</div>`,
+  <div class="box def">🦈 Es gibt auch Fische, die ihre Nachkommen <b>lebend gebären</b>, zum Beispiel der <b>Weiße Hai</b>. Wenn die Haijungen geboren werden, sind sie sofort selbstständig überlebensfähig.</div>
+  <h3>⭐ Das Wichtigste für Montag</h3>
+  <div class="box sum"><ul><li>Das <b>Weibchen</b> legt viele Eier (<b>Laich</b>) auf Wasserpflanzen oder den Grund – das heißt <b>Laichen</b>.</li><li>Das <b>Männchen</b> gibt sein Sperma über die Eier: <b>äußere Befruchtung</b> (außerhalb des Körpers, ohne Berührung).</li><li>Entwicklung: befruchtetes Ei → <b>Embryo</b> → <b>Larve</b> mit <b>Dottersack</b> → Jungfisch → erwachsener Fisch.</li><li>Nach ungefähr <b>drei Jahren</b> sind Fische geschlechtsreif.</li><li>Der <b>Weiße Hai</b> bringt lebende Junge zur Welt.</li></ul></div>`,
   practice: [
     { type:"sort", id:"d1", title:"Richtig oder falsch?", prompt:"Wie auf dem Arbeitsblatt: Ist die Aussage richtig oder falsch?",
       cats:[["r","✅ Richtig"],["f","❌ Falsch"]],
@@ -379,8 +387,8 @@ const CHAPTERS = [
       "Die Fischlarven schlüpfen innerhalb von einigen Wochen aus den Eiern. Sie ernähren sich von den Nährstoffen im Dottersack.",
       "Die Nachkommen sind nach etwa drei Jahren geschlechtsreif und können sich selbst fortpflanzen."
     ]},
-    { type:"label", id:"d3", title:"Entwicklung der Forelle beschriften", diagram:"cycle", prompt:"Tippe ein Stadium an und dann die passende Nummer im Bild." },
-    { type:"order", id:"d4", title:"Vom Ei zur Forelle", prompt:"Tippe die Stadien der Forelle in der richtigen Reihenfolge an.", items:["Paarung und Laichen","befruchtete Eizelle","Embryo im Ei","Larve mit Dottersack","Jungforelle","erwachsene Forelle"] },
+    { type:"label", id:"d3", extra:true, title:"Entwicklung der Forelle beschriften", diagram:"cycle", prompt:"Tippe ein Stadium an und dann die passende Nummer im Bild." },
+    { type:"order", id:"d4", extra:true, title:"Vom Ei zur Forelle", prompt:"Tippe die Stadien der Forelle in der richtigen Reihenfolge an.", items:["Paarung und Laichen","befruchtete Eizelle","Embryo im Ei","Larve mit Dottersack","Jungforelle","erwachsene Forelle"] },
     { type:"sort", id:"d5", title:"Begriffe verbinden", prompt:"Tippe einen Begriff an und dann die passende Erklärung.",
       cats:[["laich","unbefruchtete Fischeier"],["zyg","befruchtete Eizelle"],["aeuss","Befruchtung außerhalb des Körpers"],["geschl","Fortpflanzung durch Geschlechtszellen"],["larve","Entwicklungsstadium eines Fisches"],["paar","Weibchen und Männchen treffen sich zur Abgabe der Geschlechtszellen"],["sperm","männliche Geschlechtszelle"],["ei","weibliche Geschlechtszelle"]],
       items:[["Laich","laich"],["Zygote","zyg"],["äußere Befruchtung","aeuss"],["geschlechtliche Fortpflanzung","geschl"],["Larve","larve"],["Paarung","paar"],["Spermienzelle","sperm"],["Eizelle","ei"]] },
@@ -406,8 +414,8 @@ const CHAPTERS = [
       { t:"open", q:"Nach wie vielen Jahren sind Fische ungefähr geschlechtsreif?", keys:[["drei","zwei","vier","3","2","4"]], muster:"Nach ungefähr drei Jahren (Forelle: zwei bis vier Jahre)." },
       { t:"mc", q:"Was macht die Jungforelle, wenn der Dottersack fast aufgebraucht ist?", opts:["Sie bleibt im Ei","Sie verlässt das Bachbett und sucht im offenen Wasser nach Nahrung","Sie legt sofort Eier","Sie verfällt in Kältestarre"], a:1 }
     ]},
-    { type:"label", id:"d8", title:"Entwicklung der Forelle – ohne Hilfe", diagram:"cycle", mode:"write" },
-    { type:"write", id:"d9", title:"Von der Larve zur erwachsenen Forelle", prompt:"Beschreibe die Entwicklung der Forelle von der Larve zur erwachsenen Forelle.", keywords:["Larve","Dottersack","Kieselsteine","Jungforelle","Nahrung","geschlechtsreif"],
+    { type:"label", id:"d8", extra:true, title:"Entwicklung der Forelle – ohne Hilfe", diagram:"cycle", mode:"write" },
+    { type:"write", id:"d9", extra:true, title:"Von der Larve zur erwachsenen Forelle", prompt:"Beschreibe die Entwicklung der Forelle von der Larve zur erwachsenen Forelle.", keywords:["Larve","Dottersack","Kieselsteine","Jungforelle","Nahrung","geschlechtsreif"],
       muster:"Aus den befruchteten Eiern schlüpfen die Larven. Sie sind fast durchsichtig und nur wenige Millimeter groß. Zuerst ernähren sie sich von ihrem Dottersack und verstecken sich zwischen den Kieselsteinen vor Fressfeinden. Wenn der Dottersack fast aufgebraucht ist, verlässt die Jungforelle das Bachbett und sucht im offenen Wasser nach Nahrung. Nach ungefähr drei Jahren ist die Forelle erwachsen und geschlechtsreif. Dann kann sie sich selbst fortpflanzen." }
   ],
   cards: [
@@ -503,5 +511,26 @@ const FINAL_EXAM = {
     { t:"open", pts:1, q:"Nach ungefähr wie vielen Jahren sind Fische geschlechtsreif?", keys:[["drei","zwei","vier","3","2","4"]], muster:"Nach ungefähr drei Jahren (Forelle: zwei bis vier)." },
     { t:"mc", pts:1, q:"Was macht das Forellenweibchen vor dem Ablegen der Eier?", opts:["Es baut ein Nest aus Pflanzen","Es schlägt mit der Schwanzflosse eine Grube ins Bachbett","Es sucht ein Schneckenhaus","Es schwimmt ins Meer"], a:1 }
   ]}
+  ]
+};
+
+// ================= LERNPLAN bis zur Klassenarbeit =================
+// Schritte: learn (Lernseite), pflicht (Pflichtübungen), test (Kapiteltest), training, fehler (Fehlerheft leeren), exam (Generalprobe)
+const PLAN = {
+  examDate: "2026-11-30", title: "Klassenarbeit am Montag",
+  days: [
+    { date:"2026-11-28", label:"Samstag", goal:"Aufbau & Flossen und Atmung", steps:[
+      { k:"learn", ch:"aufbau", min:8 }, { k:"pflicht", ch:"aufbau", min:20 }, { k:"test", ch:"aufbau", min:5 },
+      { k:"pause" },
+      { k:"learn", ch:"atmung", min:8 }, { k:"pflicht", ch:"atmung", min:17 }, { k:"test", ch:"atmung", min:5 },
+      { k:"fehler", min:5 } ]},
+    { date:"2026-11-29", label:"Sonntag", goal:"Schwimmblase, Fortpflanzung und Generalprobe", steps:[
+      { k:"training", min:5 },
+      { k:"learn", ch:"schwimmblase", min:6 }, { k:"pflicht", ch:"schwimmblase", min:11 }, { k:"test", ch:"schwimmblase", min:5 },
+      { k:"learn", ch:"fortpflanzung", min:8 }, { k:"pflicht", ch:"fortpflanzung", min:19 }, { k:"test", ch:"fortpflanzung", min:5 },
+      { k:"pause" },
+      { k:"exam", min:35 }, { k:"fehler", min:10 } ]},
+    { date:"2026-11-30", label:"Montag früh", goal:"Kurz auffrischen vor der Schule", steps:[
+      { k:"training", min:5 } ]}
   ]
 };

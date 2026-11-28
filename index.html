@@ -318,6 +318,19 @@ textarea.ans.big{min-height:170px}
 .examcard.locked{background:#6e6a77}
 .ready{list-style:none;padding:0;margin:12px 0}.ready li{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:10px 12px;border:1.5px solid var(--line);border-radius:14px;margin:6px 0;background:#fff}
 .ready li a{flex:1 1 100%;text-decoration:none}.ready li span{font-size:14px;font-weight:700;color:var(--muted)}.ready li.ok{border-color:var(--ok);background:#effaf4}
+.exsechead{font-size:18px;margin:6px 0 10px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}.exsechead span{font-family:Nunito;font-size:13px;color:var(--muted);font-weight:700}
+.exlist + .exsechead{margin-top:24px}.exitem.extra{background:#fafcfb;border-style:dashed}
+.plancard{grid-column:1/-1;background:#fff;border-radius:20px;padding:16px;border:2.5px solid #f4b400;box-shadow:0 8px 24px rgba(40,30,10,.08)}
+.planhead{display:flex;justify-content:space-between;align-items:center;gap:10px}.planhead b{font-family:Fredoka;font-weight:600;font-size:20px;display:block}.planhead span{color:var(--muted);font-weight:700;font-size:14px}
+.planpct{font-family:Fredoka;font-size:26px;font-weight:600;color:#c48a00;background:#fff6dc;border-radius:14px;padding:6px 12px}
+.plantabs{margin:12px 0 4px}.plangoal{margin:6px 0;font-weight:700;color:#4b4655}
+.steps2{list-style:none;padding:0;margin:6px 0}.steps2 li{margin:6px 0}
+.steps2 a{display:flex;gap:10px;align-items:center;text-decoration:none;background:#f7faf9;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px}
+.steps2 li.ok a{background:#effaf4;border-color:#bfe5cf}.steps2 li.ok b{text-decoration:line-through;text-decoration-color:#9bcfb3}
+.steps2 i{font-style:normal;color:var(--muted);font-size:13px;font-weight:700;margin-left:4px}.cnt2{font-size:13px;font-weight:800;background:#e9eef0;border-radius:99px;padding:1px 8px;margin-left:4px}
+.steps2 li.pause{color:var(--muted);font-weight:700;padding:4px 12px;font-size:14px}.ck{font-size:18px}
+.planopen{font-weight:800;color:#9b5c00;margin-top:6px}
+.box.sum{background:#fff8e1;border:2.5px solid #f4b400}.box.sum li{margin:6px 0}
 </style>
 </head>
 <body>
@@ -574,14 +587,16 @@ const CHAPTERS = [
   <p>Die Körpertemperatur der Fische hängt von der <b>Wassertemperatur</b> ab. Im Winter verfallen die Fische am Grund des Gewässers in eine <b>Kältestarre</b>; ihre Körpertemperatur sinkt stark ab. Man nennt Fische deshalb <b>wechselwarme Tiere</b>.</p>
 
   <h3>Alles auf einen Blick</h3>
-  <div class="dg" data-d="fish"></div>`,
+  <div class="dg" data-d="fish"></div>
+  <h3>⭐ Das Wichtigste für Montag</h3>
+  <div class="box sum"><ul><li>Der Fischkörper hat drei Abschnitte: <b>Kopf, Rumpf und Schwanz</b>. Die <b>stromlinienförmige</b> Gestalt sorgt für wenig Wasserwiderstand.</li><li><b>Schwanzflosse</b> = Antrieb · <b>Brust- und Bauchflossen</b> (paarig) = Steuerung · <b>Rücken- und Afterflosse</b> = Gleichgewicht.</li><li><b>Seitenlinienorgan</b>: Poren führen zu Sinneszellen – der Fisch spürt kleinste Bewegungen im Wasser (Beute, Feinde, Hindernisse).</li><li><b>Schuppen</b> liegen dachziegelartig und schützen; der <b>Schleim</b> verringert die Reibung. <b>Kiemendeckel</b> schützen die Kiemen.</li><li>Fische sind <b>wechselwarm</b>; im Winter fallen sie am Grund in <b>Kältestarre</b>.</li></ul></div>`,
   practice: [
     { type:"label", id:"a1", title:"Beschrifte den Fisch", diagram:"fish" },
     { type:"label", id:"a2", title:"Kopf, Rumpf und Schwanz", diagram:"fishSections" },
     { type:"sort", id:"a3", title:"Welche Aufgabe hat …?", prompt:"Tippe einen Körperteil an und dann die passende Aufgabe.",
       cats:[["steuer","Sie sind für die Steuerung des Körpers zuständig."],["umkipp","Sie verhindern, dass der Fisch seitlich „umkippt“."],["antrieb","Damit wird der Fisch schlängelnd vorwärts getrieben."],["sinn","Damit kann der Fisch Beute oder Feinde erkennen."],["schutz","Sie schützen den Körper des Fisches vor Verletzungen."],["kiemen","Sie schützen die empfindlichen Kiemen vor Verletzungen."]],
       items:[["Rückenflosse","umkipp"],["Afterflosse","umkipp"],["Brustflossen","steuer"],["Bauchflossen","steuer"],["Schwanzflosse","antrieb"],["Seitenlinienorgan","sinn"],["Schuppen","schutz"],["Kiemendeckel","kiemen"]] },
-    { type:"sort", id:"a4", title:"Antrieb, Steuerung oder Gleichgewicht?", prompt:"Wie auf dem Arbeitsblatt: Ordne jede Flosse ihrer Aufgabe zu.",
+    { type:"sort", id:"a4", extra:true, title:"Antrieb, Steuerung oder Gleichgewicht?", prompt:"Wie auf dem Arbeitsblatt: Ordne jede Flosse ihrer Aufgabe zu.",
       cats:[["a","Antrieb"],["s","Steuerung"],["g","Gleichgewicht"]],
       items:[["Schwanzflosse","a"],["Brustflosse","s"],["Bauchflosse","s"],["Rückenflosse","g"],["Afterflosse","g"]] },
     { type:"quiz", id:"a5", title:"Fragen zum Körperbau", questions:[
@@ -618,8 +633,8 @@ const CHAPTERS = [
       "Die Schleimschicht sorgt für {mehr|*weniger} Reibung.",
       "Fische sind {gleichwarme|*wechselwarme} Tiere."
     ]},
-    { type:"label", id:"a8", title:"Beschrifte den Fisch – ohne Hilfe", diagram:"fish", mode:"write" },
-    { type:"write", id:"a9", title:"Versuchsprotokoll: Warum haben fast alle Fische eine ähnliche Form?", prompt:"Erkläre mit eigenen Worten: Was habt ihr im Versuch gemacht, was ist passiert und was bedeutet das für die Form der Fische?", keywords:["Knete","Rohr mit Wasser","spindelförmig","am schnellsten","Wasserwiderstand"],
+    { type:"label", id:"a8", extra:true, title:"Beschrifte den Fisch – ohne Hilfe", diagram:"fish", mode:"write" },
+    { type:"write", id:"a9", extra:true, title:"Versuchsprotokoll: Warum haben fast alle Fische eine ähnliche Form?", prompt:"Erkläre mit eigenen Worten: Was habt ihr im Versuch gemacht, was ist passiert und was bedeutet das für die Form der Fische?", keywords:["Knete","Rohr mit Wasser","spindelförmig","am schnellsten","Wasserwiderstand"],
       muster:"Wir haben Figuren aus Knete in verschiedenen Formen in ein Rohr mit Wasser fallen lassen. Die spindelförmige Figur ist am schnellsten gesunken. Diese Form hat den geringsten Wasserwiderstand. Deshalb haben fast alle Fische eine stromlinienförmige Gestalt – so gleiten sie ohne viel Widerstand durchs Wasser." }
   ],
   cards: [
@@ -687,10 +702,12 @@ const CHAPTERS = [
     <li><b>Hauchdünn und stark durchblutet:</b> Der Sauerstoff hat nur einen ganz kurzen Weg vom Wasser ins Blut. So gelangt er leicht hinein.</li>
     <li><b>Viele Kiemenblättchen übereinander:</b> Zusammen haben sie eine riesige Oberfläche. An einer großen Fläche kann viel Sauerstoff auf einmal aufgenommen werden. Das nennt man <b>Oberflächenvergrößerung</b>.</li>
   </ul>
-  <p class="small">Diese Erklärungen ergänzen die Aufgaben 3 und 4 auf der Buchseite „Kiemenatmung“.</p>`,
+  <p class="small">Diese Erklärungen ergänzen die Aufgaben 3 und 4 auf der Buchseite „Kiemenatmung“.</p>
+  <h3>⭐ Das Wichtigste für Montag</h3>
+  <div class="box sum"><ul><li>Fische atmen mit <b>Kiemen</b> statt einer Lunge. Den Sauerstoff holen sie <b>aus dem Wasser</b>.</li><li>Die Kiemen bestehen aus <b>Kiemenbögen</b> mit vielen dünnen, gut durchbluteten <b>Kiemenblättchen</b>.</li><li><b>Einströmen</b>: Maul auf, Kiemendeckel zu – sauerstoffreiches Wasser strömt in die Kiemen.</li><li><b>Ausstoßen</b>: Maul zu, Kiemendeckel auf – sauerstoffarmes Wasser strömt hinaus.</li><li><b>Gasaustausch</b>: Sauerstoff geht ins Blut, Kohlenstoffdioxid ins Wasser.</li></ul></div>`,
   practice: [
     { type:"label", id:"b1", title:"Beschrifte den Fischkopf", diagram:"gills", state:"in", items:["mund","kh","kb","kbl"], prompt:"Wie auf dem Arbeitsblatt: Tippe einen Begriff an und dann die passende Nummer." },
-    { type:"label", id:"b2", title:"Bau der Kieme", diagram:"gillClose", prompt:"Tippe einen Begriff an und dann die passende Nummer." },
+    { type:"label", id:"b2", extra:true, title:"Bau der Kieme", diagram:"gillClose", prompt:"Tippe einen Begriff an und dann die passende Nummer." },
     { type:"pick", id:"b3", title:"Streiche durch, was nicht passt", prompt:"Wie auf dem Arbeitsblatt: Tippe das richtige Wort an – das falsche wird durchgestrichen.", lines:[
       "Bild 1 – Einströmen: {*Sauerstoffreiches|Sauerstoffarmes} Wasser strömt {*in die|aus den} Kiemen. Kiemendeckel {*geschlossen|geöffnet}.",
       "Bild 2 – Ausstoßen: {Sauerstoffreiches|*Sauerstoffarmes} Wasser strömt {in die|*aus den} Kiemen. Kiemendeckel {geschlossen|*geöffnet}.",
@@ -705,7 +722,7 @@ const CHAPTERS = [
       "Im Blut gelöstes Kohlenstoffdioxid wird an das Wasser abgegeben. Diesen Vorgang nennt man Gasaustausch.",
       "Schließt der Fisch sein Maul anschließend wieder, wird das Wasser mit dem Kohlenstoffdioxid an den Kiemenblättchen vorbei nach außen gedrückt."
     ]},
-    { type:"sort", id:"b5", title:"Einströmen oder Ausstoßen?", prompt:"Gehört der Satz zum Einströmen (Einatmen) oder zum Ausstoßen (Ausatmen)?",
+    { type:"sort", id:"b5", extra:true, title:"Einströmen oder Ausstoßen?", prompt:"Gehört der Satz zum Einströmen (Einatmen) oder zum Ausstoßen (Ausatmen)?",
       cats:[["in","Einströmen (Einatmen)"],["out","Ausstoßen (Ausatmen)"]],
       items:[["Das Maul ist geöffnet.","in"],["Die Kiemendeckel sind geschlossen.","in"],["Sauerstoffreiches Wasser strömt in die Kiemen.","in"],["Wasser strömt durch die Mundhöhle zu den Kiemenblättchen.","in"],["Das Maul ist geschlossen.","out"],["Die Kiemendeckel sind geöffnet.","out"],["Sauerstoffarmes Wasser strömt aus den Kiemen.","out"],["Wasser mit Kohlenstoffdioxid wird nach außen gedrückt.","out"]] },
     { type:"quiz", id:"b6", title:"Fragen zur Atmung", questions:[
@@ -730,8 +747,8 @@ const CHAPTERS = [
       { t:"open", q:"Wie heißt das Prinzip, wenn viele dünne Blättchen zusammen eine große Fläche bilden?", keys:[["oberflaechenvergroesser","oberflaech","oberflach"]], muster:"Oberflächenvergrößerung." },
       { t:"mc", q:"Aus welchem Material sind die Kiemenbögen?", opts:["Aus Knochen (knöchern)","Aus Schuppen","Aus Schleim","Aus Gas"], a:0 }
     ]},
-    { type:"label", id:"b8", title:"Beschrifte den Fischkopf – ohne Hilfe", diagram:"gills", state:"in", mode:"write" },
-    { type:"write", id:"b9", title:"Beschreibe das Ein- und Ausatmen", prompt:"Beschreibe das Ein- und Ausatmen des Fisches. Beachte dabei das Maul und die Kiemendeckel.", keywords:["Maul geöffnet","Kiemendeckel geschlossen","sauerstoffreiches Wasser","Kiemenblättchen","Maul geschlossen","Kiemendeckel geöffnet","sauerstoffarmes Wasser"],
+    { type:"label", id:"b8", extra:true, title:"Beschrifte den Fischkopf – ohne Hilfe", diagram:"gills", state:"in", mode:"write" },
+    { type:"write", id:"b9", extra:true, title:"Beschreibe das Ein- und Ausatmen", prompt:"Beschreibe das Ein- und Ausatmen des Fisches. Beachte dabei das Maul und die Kiemendeckel.", keywords:["Maul geöffnet","Kiemendeckel geschlossen","sauerstoffreiches Wasser","Kiemenblättchen","Maul geschlossen","Kiemendeckel geöffnet","sauerstoffarmes Wasser"],
       muster:"Beim Einatmen öffnet der Fisch sein Maul. Die Kiemendeckel sind dabei geschlossen. Sauerstoffreiches Wasser strömt durch die Mundhöhle an den Kiemenblättchen vorbei und der Sauerstoff gelangt ins Blut. Beim Ausatmen schließt der Fisch sein Maul und die Kiemendeckel öffnen sich. Das sauerstoffarme Wasser mit dem Kohlenstoffdioxid wird an der Seite des Kopfes nach außen gedrückt." }
   ],
   cards: [
@@ -792,7 +809,9 @@ const CHAPTERS = [
   <details class="check"><summary>Was im Modell wofür steht (mögliche Lösung)</summary>
     <p>Plastikflasche = Körper des Fisches · Luft im Luftballon bzw. in der Flasche = Gas in der Schwimmblase · Gummischlauch = Weg, auf dem das Gas hinein- und hinausgelangt (beim Fisch: über das Blut) · Gefäß mit Wasser = Gewässer, in dem der Fisch lebt.</p>
     <p>Das Modell zeigt nicht alles: Beim Fisch kommt das Gas aus dem Blut und nicht von außen. Und die Lagestabilisierung zeigt das Modell auch nicht.</p>
-  </details>`,
+  </details>
+  <h3>⭐ Das Wichtigste für Montag</h3>
+  <div class="box sum"><ul><li>Die <b>Schwimmblase</b> ist mit <b>Gas</b> gefüllt und liegt bei der Forelle unter der Wirbelsäule. Das Gas kommt <b>über das Blut</b> hinein und hinaus.</li><li>Gas hinein → Blase <b>größer</b> → Fisch <b>steigt</b> (Auftrieb).</li><li>Gasmenge <b>gleich</b> → Fisch <b>schwebt</b>.</li><li>Gas hinaus → Blase <b>kleiner</b> → Fisch <b>sinkt</b>.</li><li>Außerdem hält sie den Fisch <b>aufrecht</b> (Lagestabilisierung).</li></ul></div>`,
   practice: [
     { type:"sort", id:"c1", title:"Steigen, schweben oder sinken?", prompt:"Ordne jeden Satz zu: Steigt, schwebt oder sinkt der Fisch?",
       cats:[["up","⬆ steigen"],["keep","↔ schweben"],["down","⬇ sinken"]],
@@ -819,10 +838,10 @@ const CHAPTERS = [
       { t:"open", q:"Erkläre, warum ein Fisch in unterschiedlichen Wassertiefen schweben kann.", keys:[["gas","luft"]], muster:"Er kann die Gasmenge in seiner Schwimmblase verändern. Hat er die passende Menge Gas, bleibt die Menge gleich und er schwebt in dieser Tiefe." },
       { t:"mc", q:"Wie viele Fische haben eine Schwimmblase?", opts:["Kein Fisch","Die meisten Fische","Nur Haie","Nur Fische im Meer"], a:1 }
     ]},
-    { type:"sort", id:"c5", title:"Modellversuch: Was steht wofür?", prompt:"Ordne die Teile des Modellversuchs den Teilen beim Fisch zu.",
+    { type:"sort", id:"c5", extra:true, title:"Modellversuch: Was steht wofür?", prompt:"Ordne die Teile des Modellversuchs den Teilen beim Fisch zu.",
       cats:[["koerper","Körper des Fisches"],["blase","Gas in der Schwimmblase"],["blut","Weg des Gases (beim Fisch: das Blut)"],["lebensraum","Gewässer (Lebensraum)"]],
       items:[["Plastikflasche","koerper"],["Luft im Luftballon","blase"],["Gummischlauch","blut"],["Gefäß mit Wasser","lebensraum"]] },
-    { type:"quiz", id:"c6", title:"Fragen zum Modellversuch", questions:[
+    { type:"quiz", id:"c6", extra:true, title:"Fragen zum Modellversuch", questions:[
       { t:"open", q:"Welches Material braucht man für den Modellversuch? Nenne zwei Dinge.", keys:[["flasche","ballon","schlauch","gefaess","gefass","wasser"]], min:2, muster:"Plastikflasche mit Wasser, Luftballon, Gummischlauch, Gefäß mit Wasser." },
       { t:"mc", q:"Wo liegt die mit Wasser gefüllte Flasche am Anfang (Bild A)?", opts:["Sie schwimmt oben","Sie liegt unten im Gefäß","Sie schwebt in der Mitte","Sie liegt neben dem Gefäß"], a:1 },
       { t:"open", q:"Was passiert mit der Flasche, wenn man durch den Schlauch Luft hineinpustet?", keys:[["steig","oben","hoch","auftrieb"]], muster:"Sie steigt nach oben." },
@@ -830,7 +849,7 @@ const CHAPTERS = [
       { t:"open", q:"Was musst du tun, damit die Flasche in halber Höhe schwebt?", keys:[["luft","gas","puste"]], muster:"Genau so viel Luft hineinpusten (oder herauslassen), bis die Flasche weder steigt noch sinkt." },
       { t:"mc", q:"Was zeigt der Modellversuch NICHT?", opts:["Dass Gas Auftrieb gibt","Dass mehr Gas zum Steigen führt","Dass das Gas beim Fisch aus dem Blut kommt","Dass die Flasche mit wenig Luft unten liegt"], a:2 }
     ]},
-    { type:"write", id:"c7", title:"Beschreibe die Aufgabe der Schwimmblase", prompt:"Beschreibe mit eigenen Worten, wie der Fisch mit seiner Schwimmblase steigt, schwebt und sinkt.", keywords:["Gas","steigen","schweben","sinken","Blut","größer","kleiner"],
+    { type:"write", id:"c7", extra:true, title:"Beschreibe die Aufgabe der Schwimmblase", prompt:"Beschreibe mit eigenen Worten, wie der Fisch mit seiner Schwimmblase steigt, schwebt und sinkt.", keywords:["Gas","steigen","schweben","sinken","Blut","größer","kleiner"],
       muster:"Die Schwimmblase ist mit Gas gefüllt. Will der Fisch steigen, gelangt mehr Gas über das Blut in die Schwimmblase. Sie wird größer und der Fisch bekommt Auftrieb. Will er schweben, bleibt die Gasmenge gleich. Will er sinken, gibt die Schwimmblase Gas an das Blut ab und wird kleiner. Außerdem sorgt die Schwimmblase dafür, dass der Fisch immer aufrecht im Wasser liegt." }
   ],
   cards: [
@@ -893,7 +912,9 @@ const CHAPTERS = [
   </table>
 
   <div class="box tip">💡 <b>Warum so viele Eier?</b> Die Eier und Larven werden allein gelassen und viele davon werden gefressen. Wenn das Weibchen sehr viele Eier legt, überleben trotzdem genug, damit neue Fische heranwachsen.</div>
-  <div class="box def">🦈 Es gibt auch Fische, die ihre Nachkommen <b>lebend gebären</b>, zum Beispiel der <b>Weiße Hai</b>. Wenn die Haijungen geboren werden, sind sie sofort selbstständig überlebensfähig.</div>`,
+  <div class="box def">🦈 Es gibt auch Fische, die ihre Nachkommen <b>lebend gebären</b>, zum Beispiel der <b>Weiße Hai</b>. Wenn die Haijungen geboren werden, sind sie sofort selbstständig überlebensfähig.</div>
+  <h3>⭐ Das Wichtigste für Montag</h3>
+  <div class="box sum"><ul><li>Das <b>Weibchen</b> legt viele Eier (<b>Laich</b>) auf Wasserpflanzen oder den Grund – das heißt <b>Laichen</b>.</li><li>Das <b>Männchen</b> gibt sein Sperma über die Eier: <b>äußere Befruchtung</b> (außerhalb des Körpers, ohne Berührung).</li><li>Entwicklung: befruchtetes Ei → <b>Embryo</b> → <b>Larve</b> mit <b>Dottersack</b> → Jungfisch → erwachsener Fisch.</li><li>Nach ungefähr <b>drei Jahren</b> sind Fische geschlechtsreif.</li><li>Der <b>Weiße Hai</b> bringt lebende Junge zur Welt.</li></ul></div>`,
   practice: [
     { type:"sort", id:"d1", title:"Richtig oder falsch?", prompt:"Wie auf dem Arbeitsblatt: Ist die Aussage richtig oder falsch?",
       cats:[["r","✅ Richtig"],["f","❌ Falsch"]],
@@ -904,8 +925,8 @@ const CHAPTERS = [
       "Die Fischlarven schlüpfen innerhalb von einigen Wochen aus den Eiern. Sie ernähren sich von den Nährstoffen im Dottersack.",
       "Die Nachkommen sind nach etwa drei Jahren geschlechtsreif und können sich selbst fortpflanzen."
     ]},
-    { type:"label", id:"d3", title:"Entwicklung der Forelle beschriften", diagram:"cycle", prompt:"Tippe ein Stadium an und dann die passende Nummer im Bild." },
-    { type:"order", id:"d4", title:"Vom Ei zur Forelle", prompt:"Tippe die Stadien der Forelle in der richtigen Reihenfolge an.", items:["Paarung und Laichen","befruchtete Eizelle","Embryo im Ei","Larve mit Dottersack","Jungforelle","erwachsene Forelle"] },
+    { type:"label", id:"d3", extra:true, title:"Entwicklung der Forelle beschriften", diagram:"cycle", prompt:"Tippe ein Stadium an und dann die passende Nummer im Bild." },
+    { type:"order", id:"d4", extra:true, title:"Vom Ei zur Forelle", prompt:"Tippe die Stadien der Forelle in der richtigen Reihenfolge an.", items:["Paarung und Laichen","befruchtete Eizelle","Embryo im Ei","Larve mit Dottersack","Jungforelle","erwachsene Forelle"] },
     { type:"sort", id:"d5", title:"Begriffe verbinden", prompt:"Tippe einen Begriff an und dann die passende Erklärung.",
       cats:[["laich","unbefruchtete Fischeier"],["zyg","befruchtete Eizelle"],["aeuss","Befruchtung außerhalb des Körpers"],["geschl","Fortpflanzung durch Geschlechtszellen"],["larve","Entwicklungsstadium eines Fisches"],["paar","Weibchen und Männchen treffen sich zur Abgabe der Geschlechtszellen"],["sperm","männliche Geschlechtszelle"],["ei","weibliche Geschlechtszelle"]],
       items:[["Laich","laich"],["Zygote","zyg"],["äußere Befruchtung","aeuss"],["geschlechtliche Fortpflanzung","geschl"],["Larve","larve"],["Paarung","paar"],["Spermienzelle","sperm"],["Eizelle","ei"]] },
@@ -931,8 +952,8 @@ const CHAPTERS = [
       { t:"open", q:"Nach wie vielen Jahren sind Fische ungefähr geschlechtsreif?", keys:[["drei","zwei","vier","3","2","4"]], muster:"Nach ungefähr drei Jahren (Forelle: zwei bis vier Jahre)." },
       { t:"mc", q:"Was macht die Jungforelle, wenn der Dottersack fast aufgebraucht ist?", opts:["Sie bleibt im Ei","Sie verlässt das Bachbett und sucht im offenen Wasser nach Nahrung","Sie legt sofort Eier","Sie verfällt in Kältestarre"], a:1 }
     ]},
-    { type:"label", id:"d8", title:"Entwicklung der Forelle – ohne Hilfe", diagram:"cycle", mode:"write" },
-    { type:"write", id:"d9", title:"Von der Larve zur erwachsenen Forelle", prompt:"Beschreibe die Entwicklung der Forelle von der Larve zur erwachsenen Forelle.", keywords:["Larve","Dottersack","Kieselsteine","Jungforelle","Nahrung","geschlechtsreif"],
+    { type:"label", id:"d8", extra:true, title:"Entwicklung der Forelle – ohne Hilfe", diagram:"cycle", mode:"write" },
+    { type:"write", id:"d9", extra:true, title:"Von der Larve zur erwachsenen Forelle", prompt:"Beschreibe die Entwicklung der Forelle von der Larve zur erwachsenen Forelle.", keywords:["Larve","Dottersack","Kieselsteine","Jungforelle","Nahrung","geschlechtsreif"],
       muster:"Aus den befruchteten Eiern schlüpfen die Larven. Sie sind fast durchsichtig und nur wenige Millimeter groß. Zuerst ernähren sie sich von ihrem Dottersack und verstecken sich zwischen den Kieselsteinen vor Fressfeinden. Wenn der Dottersack fast aufgebraucht ist, verlässt die Jungforelle das Bachbett und sucht im offenen Wasser nach Nahrung. Nach ungefähr drei Jahren ist die Forelle erwachsen und geschlechtsreif. Dann kann sie sich selbst fortpflanzen." }
   ],
   cards: [
@@ -1030,6 +1051,27 @@ const FINAL_EXAM = {
   ]}
   ]
 };
+
+// ================= LERNPLAN bis zur Klassenarbeit =================
+// Schritte: learn (Lernseite), pflicht (Pflichtübungen), test (Kapiteltest), training, fehler (Fehlerheft leeren), exam (Generalprobe)
+const PLAN = {
+  examDate: "2026-11-30", title: "Klassenarbeit am Montag",
+  days: [
+    { date:"2026-11-28", label:"Samstag", goal:"Aufbau & Flossen und Atmung", steps:[
+      { k:"learn", ch:"aufbau", min:8 }, { k:"pflicht", ch:"aufbau", min:20 }, { k:"test", ch:"aufbau", min:5 },
+      { k:"pause" },
+      { k:"learn", ch:"atmung", min:8 }, { k:"pflicht", ch:"atmung", min:17 }, { k:"test", ch:"atmung", min:5 },
+      { k:"fehler", min:5 } ]},
+    { date:"2026-11-29", label:"Sonntag", goal:"Schwimmblase, Fortpflanzung und Generalprobe", steps:[
+      { k:"training", min:5 },
+      { k:"learn", ch:"schwimmblase", min:6 }, { k:"pflicht", ch:"schwimmblase", min:11 }, { k:"test", ch:"schwimmblase", min:5 },
+      { k:"learn", ch:"fortpflanzung", min:8 }, { k:"pflicht", ch:"fortpflanzung", min:19 }, { k:"test", ch:"fortpflanzung", min:5 },
+      { k:"pause" },
+      { k:"exam", min:35 }, { k:"fehler", min:10 } ]},
+    { date:"2026-11-30", label:"Montag früh", goal:"Kurz auffrischen vor der Schule", steps:[
+      { k:"training", min:5 } ]}
+  ]
+};
 </script>
 <script>(function(){
 "use strict";
@@ -1116,6 +1158,8 @@ CHAPTERS.forEach((ch, ci) => {
   if(sec) sec.tasks.forEach(add);
 });
 const IV = [0, 1, 3, 7, 14, 30]; // Tage bis zur nächsten Wiederholung je Kasten
+function pflicht(ch){ return ch.practice.filter(e => !e.extra); }
+function dateNum(s){ const [y,m,d] = s.split("-").map(Number); return Date.UTC(y, m-1, d) / 86400000; }
 function today(){ const d = new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset()*60000) / 86400000); }
 function dayLabel(n){ const d = new Date(n*86400000); return d.toLocaleDateString("de-DE", { weekday:"short", day:"numeric", month:"numeric", timeZone:"UTC" }); }
 function record(id, ok){
@@ -1125,6 +1169,7 @@ function record(id, ok){
   const t = today();
   if(ok){ s.r++; s.box = Math.min(5, (s.box||0) + 1); s.due = t + IV[s.box]; if(id in P.mist){ P.mist[id]++; if(P.mist[id] >= 2) delete P.mist[id]; } }
   else { s.w++; s.box = 1; s.due = t + 1; P.mist[id] = 0; }
+  if(typeof PLAN !== "undefined" && PLAN.examDate){ const ed = dateNum(PLAN.examDate); if(t < ed) s.due = Math.min(s.due, ed); } // vor der Arbeit: spätestens am Morgen der Arbeit wiederholen
   s.last = t; P.days[t] = (P.days[t]||0) + 1; P.lastAt = Date.now();
   save();
 }
@@ -1136,17 +1181,29 @@ function mistList(){ return Object.keys(P.mist || {}).filter(id => QMAP[id]); }
 const TTS = { ok: typeof window.speechSynthesis !== "undefined" && typeof window.SpeechSynthesisUtterance !== "undefined", voice:null };
 function pickVoice(){ try { const vs = speechSynthesis.getVoices(); TTS.voice = vs.find(v => /^de/i.test(v.lang) && /anna|helena|petra|google/i.test(v.name)) || vs.find(v => /^de/i.test(v.lang)) || null; } catch(e) {} }
 if(TTS.ok){ pickVoice(); try { speechSynthesis.onvoiceschanged = pickVoice; } catch(e) {} }
-let spkBtn = null;
-function stopSpeak(){ if(!TTS.ok) return; try { speechSynthesis.cancel(); } catch(e) {} if(spkBtn) spkBtn.classList.remove("on"); spkBtn = null; }
+let spkBtn = null, spkRun = 0;
+function stopSpeak(){ if(!TTS.ok) return; spkRun++; try { if(speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel(); } catch(e) {} if(spkBtn) spkBtn.classList.remove("on"); spkBtn = null; }
+// iPhone/iPad: lange Texte in Sätze teilen (Safari bricht lange Vorlesetexte sonst ab)
+function chunks(t){ const out = []; t.replace(/([.!?:;])\s+/g, "$1\u0001").split("\u0001").forEach(p => { while(p.length > 180){ const k = p.lastIndexOf(" ", 180); out.push(p.slice(0, k > 40 ? k : 180)); p = p.slice(k > 40 ? k + 1 : 180); } if(p.trim()) out.push(p); }); return out; }
 function speak(text, btn){
   if(!TTS.ok) return;
   const again = spkBtn === btn;
+  const wasBusy = (() => { try { return speechSynthesis.speaking || speechSynthesis.pending; } catch(e) { return false; } })();
   stopSpeak(); if(again) return;
-  const clean = String(text).replace(/\p{Extended_Pictographic}|️/gu, "").replace(/[→←⬆⬇↔]/g, " ").replace(/\s*\n+\s*/g, ". ").replace(/\.\s*\./g, ".").replace(/\s+/g, " ").trim();
-  const u = new SpeechSynthesisUtterance(clean); u.lang = "de-DE"; if(TTS.voice) u.voice = TTS.voice; u.rate = 0.92;
-  u.onend = u.onerror = () => { if(btn) btn.classList.remove("on"); if(spkBtn === btn) spkBtn = null; };
+  if(!TTS.voice) pickVoice();
+  const clean = String(text).replace(/\p{Extended_Pictographic}|\uFE0F/gu, "").replace(/[→←⬆⬇↔]/g, " ").replace(/\s*\n+\s*/g, ". ").replace(/\.\s*\./g, ".").replace(/\s+/g, " ").trim();
+  const parts = chunks(clean); const run = spkRun;
   if(btn) btn.classList.add("on"); spkBtn = btn;
-  speechSynthesis.speak(u);
+  const say = k => {
+    if(run !== spkRun) return;
+    if(k >= parts.length){ if(btn) btn.classList.remove("on"); if(spkBtn === btn) spkBtn = null; return; }
+    const u = new SpeechSynthesisUtterance(parts[k]); u.lang = "de-DE"; if(TTS.voice) u.voice = TTS.voice; u.rate = 0.92; u.volume = 1;
+    u.onend = () => say(k + 1); u.onerror = () => { if(btn) btn.classList.remove("on"); if(spkBtn === btn) spkBtn = null; };
+    try { speechSynthesis.resume(); } catch(e) {}
+    speechSynthesis.speak(u);
+  };
+  // direkt im Tipp starten (Safari verlangt das); nur nach einem Abbruch kurz warten
+  if(wasBusy) setTimeout(() => say(0), 120); else say(0);
 }
 function spk(getText, extra){ const b = el("button", { class:"spk" + (extra ? " " + extra : ""), "aria-label":"Vorlesen", title:"Vorlesen", type:"button" }, "🔊"); if(!TTS.ok) b.classList.add("hidden"); b.onclick = e => { e.preventDefault(); e.stopPropagation(); speak(typeof getText === "function" ? getText() : getText, b); }; return b; }
 function textOf(n){ if(n.matches && n.matches(".dg,[data-w],.spk")) return ""; const c = n.cloneNode(true); c.querySelectorAll(".spk,.dg,[data-w],svg").forEach(x => x.remove()); return c.innerText || c.textContent || ""; }
@@ -1266,7 +1323,7 @@ function renderParents(){
       const r = seen.reduce((s,x)=>s+qs[x.id].r,0), w = seen.reduce((s,x)=>s+qs[x.id].w,0);
       const firm = bank.filter(x => qs[x.id] && qs[x.id].box >= 3).length;
       const p = D[ch.id] || { ex:{}, stars:0 };
-      return `<tr><td>${ch.emoji} ${esc(ch.title)}</td><td>${starsHtml(p.stars||0)}<br><span class="small">${Object.keys(p.ex||{}).length}/${ch.practice.length} Übungen · Test ${p.testDone||p.stars?"✅":"–"}</span></td>
+      return `<tr><td>${ch.emoji} ${esc(ch.title)}</td><td>${starsHtml(p.stars||0)}<br><span class="small">${pflicht(ch).filter(e=>(p.ex||{})[e.id]).length}/${pflicht(ch).length} Pflicht · ${Object.keys(p.ex||{}).length}/${ch.practice.length} alle · Test ${p.testDone||p.stars?"✅":"–"}</span></td>
         <td>${r+w ? Math.round(r/(r+w)*100) + " %" : "–"}<br><span class="small">${r+w} Antworten</span></td>
         <td><div class="minibar" title="${firm} von ${bank.length}"><i style="width:${Math.round(firm/bank.length*100)}%"></i></div><span class="small">${firm} von ${bank.length} Fragen sicher</span></td></tr>`;
     }).join("");
@@ -1288,7 +1345,7 @@ function renderParents(){
       <h3>Häufigste Fehler</h3>
       ${worst.length ? `<div class="worst">${worst.map(([id,x]) => `<div class="revitem bad"><div class="revh"><span>${esc(CHAPTERS.find(c=>c.id===QMAP[id].ch).title)}</span><b>${x.w}× falsch · ${x.r}× richtig</b></div><div class="revq">${esc(QMAP[id].q.q)}</div><div class="revs"><small>Richtig ist:</small>${esc(QMAP[id].q.t==="mc" ? QMAP[id].q.opts[QMAP[id].q.a] : QMAP[id].q.muster)}</div></div>`).join("")}</div>` : `<p class="small">Noch keine Fehler gespeichert.</p>`}
       <h3>Großer Abschlusstest</h3>
-      <p>${examUnlocked(D) ? "✅ Freigeschaltet – alle Übungen und Kapiteltests sind erledigt." : "🔒 Noch gesperrt. Dafür fehlen noch: " + CHAPTERS.filter(ch => !chapterReady(ch, D).ok).map(ch => { const r = chapterReady(ch, D); return esc(ch.title) + " (" + [r.exDone < r.exAll ? (r.exAll - r.exDone) + " Übungen" : "", r.test ? "" : "Kapiteltest"].filter(Boolean).join(", ") + ")"; }).join("; ")}</p>
+      <p>${examUnlocked(D) ? "✅ Freigeschaltet – alle Pflichtübungen und Kapiteltests sind erledigt." : "🔒 Noch gesperrt. Dafür fehlen noch: " + CHAPTERS.filter(ch => !chapterReady(ch, D).ok).map(ch => { const r = chapterReady(ch, D); return esc(ch.title) + " (" + [r.exDone < r.exAll ? (r.exAll - r.exDone) + " Pflichtübungen" : "", r.test ? "" : "Kapiteltest"].filter(Boolean).join(", ") + ")"; }).join("; ")}</p>
       ${hist.length ? `<table class="tbl"><tr><th>Datum</th><th>Punkte</th><th>Note</th></tr>${hist.slice().reverse().map(h => `<tr><td>${new Date(h.at).toLocaleDateString("de-DE")}</td><td>${h.points} / ${h.max}</td><td><b>${h.grade}</b> (${h.word})</td></tr>`).join("")}</table>` : `<p class="small">Noch nicht geschrieben.</p>`}
       <details class="check"><summary>Profil verwalten</summary><div class="row"><button class="btn ghost small" id="pren">Umbenennen</button><button class="btn ghost small" id="pdel">Profil von ${esc(name)} löschen</button></div></details>`;
     $("#pren").onclick = () => { const n = prompt("Neuer Name:", name); if(n && n.trim()){ PROF.list.find(p => p.id === sel).name = n.trim(); saveProf(); draw(); } };
@@ -1301,11 +1358,48 @@ function renderParents(){
 }
 
 
+
+// ================= Lernplan =================
+function stepInfo(st, dayN){
+  const ch = st.ch ? CHAPTERS.find(c => c.id === st.ch) : null; const p = ch ? chP(ch.id) : null; const mn = st.min ? ` <i>ca. ${st.min} Min.</i>` : "";
+  if(st.k === "pause") return { pause:true, html:"☕ Pause machen – trinken, bewegen, kurz raus!" };
+  if(st.k === "learn") return { done:!!p.learned, href:"#"+ch.id, html:`📖 <b>${esc(ch.title)}</b>: Lernseite lesen${mn}` };
+  if(st.k === "pflicht"){ const pf = pflicht(ch), d = pf.filter(e => p.ex[e.id]).length; return { done:d === pf.length, href:"#"+ch.id+":practice", html:`✏️ <b>${esc(ch.title)}</b>: Pflichtübungen <span class="cnt2">${d}/${pf.length}</span>${mn}` }; }
+  if(st.k === "test") return { done:!!(p.testDone || p.stars), href:"#"+ch.id+":test", html:`🏆 <b>${esc(ch.title)}</b>: Kapiteltest${mn}` };
+  if(st.k === "training") return { done:!!(P.train||{})[dayN], href:"#training", html:`🗓️ <b>Tagestraining</b>${mn}` };
+  if(st.k === "fehler"){ const n = mistList().length; return { done:n === 0 && Object.keys(P.qs||{}).length > 0, href:"#fehlerheft", html:`📕 <b>Fehlerheft leer machen</b>${n ? ` <span class="cnt2">${n} offen</span>` : ""}${mn}` }; }
+  if(st.k === "exam"){ const done = (P.examHist||[]).length > 0; return { done, href:"#abschlusstest", html:`🎓 <b>Generalprobe:</b> Großer Abschlusstest${mn}` }; }
+  return { html:"" };
+}
+function planCard(){
+  if(typeof PLAN === "undefined") return null;
+  const t = today(), ed = dateNum(PLAN.examDate); if(t > ed) return null;
+  const days = PLAN.days.map(d => ({ d, n:dateNum(d.date) }));
+  let curIdx = days.findIndex(x => x.n === t); if(curIdx < 0) curIdx = t < days[0].n ? 0 : days.length - 1;
+  const left = ed - t;
+  const box = el("div", { class:"plancard" });
+  const all = days.flatMap(x => x.d.steps.map(st => stepInfo(st, x.n))).filter(x => !x.pause);
+  const doneAll = all.filter(x => x.done).length;
+  box.innerHTML = `<div class="planhead"><div><b>📅 Dein Plan bis zur ${esc(PLAN.title)}</b><span>${left === 0 ? "Heute ist es so weit – viel Erfolg! 🍀" : left === 1 ? "Noch 1 Tag!" : `Noch ${left} Tage`}</span></div><div class="planpct">${Math.round(doneAll/all.length*100)} %</div></div>
+    <div class="seg plantabs"></div><div class="planbody"></div>`;
+  const tabs = box.querySelector(".plantabs"), body = box.querySelector(".planbody");
+  const show = i => {
+    tabs.querySelectorAll(".segb").forEach((b, k) => b.classList.toggle("on", k === i));
+    const x = days[i]; const infos = x.d.steps.map(st => stepInfo(st, x.n));
+    const open = i > 0 ? days.slice(0, i).flatMap(y => y.d.steps.map(st => stepInfo(st, y.n))).filter(z => !z.pause && !z.done && !/Tagestraining|Fehlerheft/.test(z.html)) : [];
+    body.innerHTML = `<p class="plangoal">${esc(x.d.goal)}</p>` +
+      (open.length && i === curIdx ? `<div class="planopen">⚠️ Noch offen von vorher – bitte zuerst:</div><ul class="steps2">${open.map(z => `<li><a href="${z.href}"><span class="ck">⬜</span><span>${z.html}</span></a></li>`).join("")}</ul>` : "") +
+      `<ul class="steps2">${infos.map(z => z.pause ? `<li class="pause">${z.html}</li>` : `<li class="${z.done?"ok":""}"><a href="${z.href}"><span class="ck">${z.done?"✅":"⬜"}</span><span>${z.html}</span></a></li>`).join("")}</ul>`;
+  };
+  days.forEach((x, i) => { const b = el("button", { class:"segb" }, esc(x.d.label) + (x.n === t ? " · heute" : "")); b.onclick = () => show(i); tabs.appendChild(b); });
+  show(curIdx);
+  return box;
+}
 // ================= Navigation =================
 const app = $("#app");
 let current = null;
 function route(){
-  const h = (location.hash || "").replace("#","");
+  const full = (location.hash || "").replace("#",""); const [h, tabWanted] = full.split(":");
   const ch = CHAPTERS.find(c => c.id === h);
   window.scrollTo(0,0); stopSpeak();
   if(examTimer){ clearInterval(examTimer); examTimer = null; }
@@ -1314,7 +1408,7 @@ function route(){
   if(h === "training") return renderTraining();
   if(h === "fehlerheft") return renderMistakes();
   if(h === "abschlusstest") renderExam();
-  else if(ch) renderChapter(ch); else renderHome();
+  else if(ch) renderChapter(ch, tabWanted); else renderHome();
 }
 window.addEventListener("hashchange", route);
 
@@ -1336,25 +1430,26 @@ function renderHome(){
   <main class="grid" id="chapters"></main>
   <footer class="foot"><a class="parentlink" href="#eltern">👪 Elternansicht</a><br>Der Fortschritt wird nur in diesem Browser gespeichert. <button class="link" id="reset">Fortschritt von ${esc(curName())} löschen</button></footer>`;
   const g = $("#chapters");
+  const planNode = planCard(); if(planNode) g.appendChild(planNode);
   const doneT = !!(P.train || {})[today()], due = dueCount(), ml = mistList().length, stk = streak();
   g.appendChild(el("a", { class:"daycard" + (doneT ? " done" : ""), href:"#training" }, `<div class="chemoji">🗓️</div><div class="chtxt"><b>Tagestraining</b><span>${doneT ? "Heute geschafft ✅ – morgen geht's weiter" : "10 Fragen · ca. 5 Minuten"}</span><div class="chmeta"><span class="exc">🔥 ${stk} ${stk===1?"Tag":"Tage"} am Stück</span>${due?`<span class="exc">· ${due} fällig</span>`:""}</div></div>`));
   g.appendChild(el("a", { class:"daycard red", href:"#fehlerheft" }, `<div class="chemoji">📕</div><div class="chtxt"><b>Mein Fehlerheft</b><span>${ml ? `${ml} ${ml===1?"Frage wartet":"Fragen warten"} auf dich` : "Leer – super! 🌟"}</span></div>`));
   CHAPTERS.forEach((c, i) => {
-    const p = chP(c.id); const exDone = Object.keys(p.ex).length; const exAll = c.practice.length;
+    const p = chP(c.id); const pf = pflicht(c); const exDone = pf.filter(e => p.ex[e.id]).length; const exAll = pf.length;
     const a = el("a", { class:"chcard", href:"#"+c.id, style:`--c:${c.color}` }, `
       <div class="chnum">${i+1}</div><div class="chemoji">${c.emoji}</div>
       <div class="chtxt"><b>${c.title}</b><span>${c.short}</span>
-      <div class="chmeta"><span class="stars">${starsHtml(p.stars||0)}</span><span class="exc">${exDone}/${exAll} Übungen</span></div></div>`);
+      <div class="chmeta"><span class="stars">${starsHtml(p.stars||0)}</span><span class="exc">${exDone}/${exAll} Pflichtübungen${p.testDone||p.stars?" · Test ✅":""}</span></div></div>`);
     g.appendChild(a);
   });
   const ex = examState(); const last = ex && ex.result;
   const unl = examUnlocked(); const nReady = CHAPTERS.filter(ch => chapterReady(ch).ok).length;
-  const card = el("a", { class:"examcard" + (unl ? "" : " locked"), href:"#abschlusstest" }, `<div class="chemoji">${unl ? "🎓" : "🔒"}</div><div class="chtxt"><b>Großer Abschlusstest</b><span>${EXAM_TASKS.length} Aufgaben · ${FINAL_EXAM.minutes} Minuten · mit Note</span>${unl ? "" : `<div class="chmeta"><span class="exc">Gesperrt – erst alle Übungen und Kapiteltests schaffen (${nReady} von ${CHAPTERS.length} Kapiteln fertig)</span></div>`}${last?`<div class="chmeta"><span class="exc">Letztes Ergebnis: ${esc(last.name)} – Note ${last.grade} (${last.points}/${last.max} Punkte)</span></div>`:(ex&&ex.start&&!ex.done?`<div class="chmeta"><span class="exc">⏳ Test läuft gerade</span></div>`:"")}</div>`);
+  const card = el("a", { class:"examcard" + (unl ? "" : " locked"), href:"#abschlusstest" }, `<div class="chemoji">${unl ? "🎓" : "🔒"}</div><div class="chtxt"><b>Großer Abschlusstest</b><span>${EXAM_TASKS.length} Aufgaben · ${FINAL_EXAM.minutes} Minuten · mit Note</span>${unl ? "" : `<div class="chmeta"><span class="exc">Gesperrt – erst alle Pflichtübungen und Kapiteltests schaffen (${nReady} von ${CHAPTERS.length} Kapiteln fertig)</span></div>`}${last?`<div class="chmeta"><span class="exc">Letztes Ergebnis: ${esc(last.name)} – Note ${last.grade} (${last.points}/${last.max} Punkte)</span></div>`:(ex&&ex.start&&!ex.done?`<div class="chmeta"><span class="exc">⏳ Test läuft gerade</span></div>`:"")}</div>`);
   g.appendChild(card);
   $("#reset").onclick = () => { const b = $("#reset"); if(b.dataset.sure){ P = {}; save(); try{ localStorage.removeItem(examKey()); }catch(e){} window.__examMem = null; renderHome(); } else { b.dataset.sure = "1"; b.textContent = "Wirklich alles löschen? Nochmal tippen."; } };
 }
 
-function renderChapter(ch){
+function renderChapter(ch, tab0){
   current = ch;
   const idx = CHAPTERS.indexOf(ch);
   app.innerHTML = `
@@ -1369,7 +1464,8 @@ function renderChapter(ch){
   <div class="chnav">${idx>0?`<a href="#${CHAPTERS[idx-1].id}">← ${CHAPTERS[idx-1].title}</a>`:"<span></span>"}${idx<CHAPTERS.length-1?`<a href="#${CHAPTERS[idx+1].id}">${CHAPTERS[idx+1].title} →</a>`:""}</div>`;
   const tabs = app.querySelectorAll(".tabs button");
   tabs.forEach(b => b.onclick = () => { tabs.forEach(x=>x.classList.toggle("on", x===b)); showTab(ch, b.dataset.tab); });
-  showTab(ch, "learn");
+  const t0 = ["learn","practice","cards","test"].includes(tab0) ? tab0 : "learn";
+  tabs.forEach(x => x.classList.toggle("on", x.dataset.tab === t0)); showTab(ch, t0);
 }
 
 function showTab(ch, tab){
@@ -1384,6 +1480,7 @@ function showTab(ch, tab){
 function renderLearn(ch, c){
   c.innerHTML = `<article class="learn">${ch.learn}</article><div class="next"><button class="btn" id="toPractice">Weiter zum Üben ✏️</button></div>`;
   $("#toPractice").onclick = () => app.querySelector('.tabs [data-tab="practice"]').click();
+  const pl = chP(ch.id); if(!pl.learned){ pl.learned = true; save(); }
   mountDiagrams(c);
   addLearnSpeakers(c.querySelector("article"));
 }
@@ -1391,14 +1488,14 @@ function renderLearn(ch, c){
 // ================= Üben =================
 function renderPracticeList(ch, c){
   const p = chP(ch.id);
-  const list = el("div", { class:"exlist" });
-  ch.practice.forEach((ex, i) => {
-    const done = p.ex[ex.id];
-    const b = el("button", { class:"exitem" + (done?" done":""), onclick:()=>openExercise(ch, ex, c) },
-      `<span class="exn">${done?"✓":i+1}</span><span class="ext"><b>${ex.title}</b><small>${exKind(ex)}</small></span><span class="go">›</span>`);
-    list.appendChild(b);
-  });
-  c.appendChild(list);
+  const item = (ex, i) => { const done = p.ex[ex.id];
+    return el("button", { class:"exitem" + (done?" done":"") + (ex.extra?" extra":""), onclick:()=>openExercise(ch, ex, c) },
+      `<span class="exn">${done?"✓":i+1}</span><span class="ext"><b>${ex.title}</b><small>${exKind(ex)}</small></span><span class="go">›</span>`); };
+  const pf = pflicht(ch), ex2 = ch.practice.filter(e => e.extra);
+  c.appendChild(el("h3", { class:"exsechead" }, `⭐ Pflichtübungen <span>${pf.filter(e=>p.ex[e.id]).length} von ${pf.length} geschafft</span>`));
+  const list = el("div", { class:"exlist" }); pf.forEach((ex, i) => list.appendChild(item(ex, i))); c.appendChild(list);
+  if(ex2.length){ c.appendChild(el("h3", { class:"exsechead" }, `➕ Zusatzübungen <span>freiwillig – für Profis und wenn noch Zeit ist</span>`));
+    const l2 = el("div", { class:"exlist" }); ex2.forEach((ex, i) => l2.appendChild(item(ex, i))); c.appendChild(l2); }
 }
 function exKind(ex){ if(ex.type==="label" && ex.mode==="write") return "Bild beschriften (schreiben)"; return ({ quiz:"Fragen – viele offene Antworten", sort:"Zuordnen", order:"Reihenfolge", label:"Bild beschriften", labelw:"Bild beschriften (schreiben)", pick:"Richtiges Wort wählen", write:"Schreibaufgabe" })[ex.type] || ""; }
 
@@ -1796,15 +1893,15 @@ function solutionText(t){
 // ---------- Ablauf ----------
 
 // ---------- Freischaltung des Abschlusstests ----------
-function chapterReady(ch, D){ const p = (D || P)[ch.id] || { ex:{} }; const exDone = ch.practice.filter(e => (p.ex||{})[e.id]).length; return { exDone, exAll: ch.practice.length, test: !!(p.testDone || p.stars), ok: exDone === ch.practice.length && !!(p.testDone || p.stars) }; }
+function chapterReady(ch, D){ const p = (D || P)[ch.id] || { ex:{} }; const exDone = pflicht(ch).filter(e => (p.ex||{})[e.id]).length; return { exDone, exAll: pflicht(ch).length, test: !!(p.testDone || p.stars), ok: exDone === pflicht(ch).length && !!(p.testDone || p.stars) }; }
 function examUnlocked(D){ return CHAPTERS.every(ch => chapterReady(ch, D).ok); }
 function readyList(){
-  return `<ul class="ready">${CHAPTERS.map(ch => { const r = chapterReady(ch); return `<li class="${r.ok?"ok":""}"><a href="#${ch.id}">${ch.emoji} <b>${esc(ch.title)}</b></a><span>${r.exDone===r.exAll?"✅":"⬜"} Übungen ${r.exDone}/${r.exAll}</span><span>${r.test?"✅":"⬜"} Kapiteltest</span></li>`; }).join("")}</ul>`;
+  return `<ul class="ready">${CHAPTERS.map(ch => { const r = chapterReady(ch); return `<li class="${r.ok?"ok":""}"><a href="#${ch.id}">${ch.emoji} <b>${esc(ch.title)}</b></a><span>${r.exDone===r.exAll?"✅":"⬜"} Pflichtübungen ${r.exDone}/${r.exAll}</span><span>${r.test?"✅":"⬜"} Kapiteltest</span></li>`; }).join("")}</ul>`;
 }
 function renderExamLocked(){
   app.innerHTML = `<div class="chhead exam-head" style="--c:#25232b"><a class="back" href="#">← Übersicht</a>
     <div class="chtitle"><span class="chemoji">🔒</span><div><small>Noch gesperrt</small><h1>Großer Abschlusstest</h1></div></div></div>
-    <main class="content" style="--c:#2f7fb8"><div class="examintro"><p>Den großen Abschlusstest kannst du erst schreiben, wenn du in <b>jedem Kapitel alle Übungen</b> gemacht und den <b>Kapiteltest</b> abgeschlossen hast. So bist du richtig gut vorbereitet!</p>${readyList()}<a class="btn" href="#">Zur Übersicht</a></div></main>`;
+    <main class="content" style="--c:#2f7fb8"><div class="examintro"><p>Den großen Abschlusstest kannst du erst schreiben, wenn du in <b>jedem Kapitel alle Pflichtübungen</b> gemacht und den <b>Kapiteltest</b> abgeschlossen hast. So bist du richtig gut vorbereitet!</p>${readyList()}<a class="btn" href="#">Zur Übersicht</a></div></main>`;
 }
 function renderExam(){
   const S = examLoad();

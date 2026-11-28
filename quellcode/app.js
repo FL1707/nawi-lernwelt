@@ -83,6 +83,8 @@ CHAPTERS.forEach((ch, ci) => {
   if(sec) sec.tasks.forEach(add);
 });
 const IV = [0, 1, 3, 7, 14, 30]; // Tage bis zur nächsten Wiederholung je Kasten
+function pflicht(ch){ return ch.practice.filter(e => !e.extra); }
+function dateNum(s){ const [y,m,d] = s.split("-").map(Number); return Date.UTC(y, m-1, d) / 86400000; }
 function today(){ const d = new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset()*60000) / 86400000); }
 function dayLabel(n){ const d = new Date(n*86400000); return d.toLocaleDateString("de-DE", { weekday:"short", day:"numeric", month:"numeric", timeZone:"UTC" }); }
 function record(id, ok){
@@ -92,6 +94,7 @@ function record(id, ok){
   const t = today();
   if(ok){ s.r++; s.box = Math.min(5, (s.box||0) + 1); s.due = t + IV[s.box]; if(id in P.mist){ P.mist[id]++; if(P.mist[id] >= 2) delete P.mist[id]; } }
   else { s.w++; s.box = 1; s.due = t + 1; P.mist[id] = 0; }
+  if(typeof PLAN !== "undefined" && PLAN.examDate){ const ed = dateNum(PLAN.examDate); if(t < ed) s.due = Math.min(s.due, ed); } // vor der Arbeit: spätestens am Morgen der Arbeit wiederholen
   s.last = t; P.days[t] = (P.days[t]||0) + 1; P.lastAt = Date.now();
   save();
 }
@@ -103,17 +106,29 @@ function mistList(){ return Object.keys(P.mist || {}).filter(id => QMAP[id]); }
 const TTS = { ok: typeof window.speechSynthesis !== "undefined" && typeof window.SpeechSynthesisUtterance !== "undefined", voice:null };
 function pickVoice(){ try { const vs = speechSynthesis.getVoices(); TTS.voice = vs.find(v => /^de/i.test(v.lang) && /anna|helena|petra|google/i.test(v.name)) || vs.find(v => /^de/i.test(v.lang)) || null; } catch(e) {} }
 if(TTS.ok){ pickVoice(); try { speechSynthesis.onvoiceschanged = pickVoice; } catch(e) {} }
-let spkBtn = null;
-function stopSpeak(){ if(!TTS.ok) return; try { speechSynthesis.cancel(); } catch(e) {} if(spkBtn) spkBtn.classList.remove("on"); spkBtn = null; }
+let spkBtn = null, spkRun = 0;
+function stopSpeak(){ if(!TTS.ok) return; spkRun++; try { if(speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel(); } catch(e) {} if(spkBtn) spkBtn.classList.remove("on"); spkBtn = null; }
+// iPhone/iPad: lange Texte in Sätze teilen (Safari bricht lange Vorlesetexte sonst ab)
+function chunks(t){ const out = []; t.replace(/([.!?:;])\s+/g, "$1\u0001").split("\u0001").forEach(p => { while(p.length > 180){ const k = p.lastIndexOf(" ", 180); out.push(p.slice(0, k > 40 ? k : 180)); p = p.slice(k > 40 ? k + 1 : 180); } if(p.trim()) out.push(p); }); return out; }
 function speak(text, btn){
   if(!TTS.ok) return;
   const again = spkBtn === btn;
+  const wasBusy = (() => { try { return speechSynthesis.speaking || speechSynthesis.pending; } catch(e) { return false; } })();
   stopSpeak(); if(again) return;
-  const clean = String(text).replace(/\p{Extended_Pictographic}|️/gu, "").replace(/[→←⬆⬇↔]/g, " ").replace(/\s*\n+\s*/g, ". ").replace(/\.\s*\./g, ".").replace(/\s+/g, " ").trim();
-  const u = new SpeechSynthesisUtterance(clean); u.lang = "de-DE"; if(TTS.voice) u.voice = TTS.voice; u.rate = 0.92;
-  u.onend = u.onerror = () => { if(btn) btn.classList.remove("on"); if(spkBtn === btn) spkBtn = null; };
+  if(!TTS.voice) pickVoice();
+  const clean = String(text).replace(/\p{Extended_Pictographic}|\uFE0F/gu, "").replace(/[→←⬆⬇↔]/g, " ").replace(/\s*\n+\s*/g, ". ").replace(/\.\s*\./g, ".").replace(/\s+/g, " ").trim();
+  const parts = chunks(clean); const run = spkRun;
   if(btn) btn.classList.add("on"); spkBtn = btn;
-  speechSynthesis.speak(u);
+  const say = k => {
+    if(run !== spkRun) return;
+    if(k >= parts.length){ if(btn) btn.classList.remove("on"); if(spkBtn === btn) spkBtn = null; return; }
+    const u = new SpeechSynthesisUtterance(parts[k]); u.lang = "de-DE"; if(TTS.voice) u.voice = TTS.voice; u.rate = 0.92; u.volume = 1;
+    u.onend = () => say(k + 1); u.onerror = () => { if(btn) btn.classList.remove("on"); if(spkBtn === btn) spkBtn = null; };
+    try { speechSynthesis.resume(); } catch(e) {}
+    speechSynthesis.speak(u);
+  };
+  // direkt im Tipp starten (Safari verlangt das); nur nach einem Abbruch kurz warten
+  if(wasBusy) setTimeout(() => say(0), 120); else say(0);
 }
 function spk(getText, extra){ const b = el("button", { class:"spk" + (extra ? " " + extra : ""), "aria-label":"Vorlesen", title:"Vorlesen", type:"button" }, "🔊"); if(!TTS.ok) b.classList.add("hidden"); b.onclick = e => { e.preventDefault(); e.stopPropagation(); speak(typeof getText === "function" ? getText() : getText, b); }; return b; }
 function textOf(n){ if(n.matches && n.matches(".dg,[data-w],.spk")) return ""; const c = n.cloneNode(true); c.querySelectorAll(".spk,.dg,[data-w],svg").forEach(x => x.remove()); return c.innerText || c.textContent || ""; }
@@ -233,7 +248,7 @@ function renderParents(){
       const r = seen.reduce((s,x)=>s+qs[x.id].r,0), w = seen.reduce((s,x)=>s+qs[x.id].w,0);
       const firm = bank.filter(x => qs[x.id] && qs[x.id].box >= 3).length;
       const p = D[ch.id] || { ex:{}, stars:0 };
-      return `<tr><td>${ch.emoji} ${esc(ch.title)}</td><td>${starsHtml(p.stars||0)}<br><span class="small">${Object.keys(p.ex||{}).length}/${ch.practice.length} Übungen · Test ${p.testDone||p.stars?"✅":"–"}</span></td>
+      return `<tr><td>${ch.emoji} ${esc(ch.title)}</td><td>${starsHtml(p.stars||0)}<br><span class="small">${pflicht(ch).filter(e=>(p.ex||{})[e.id]).length}/${pflicht(ch).length} Pflicht · ${Object.keys(p.ex||{}).length}/${ch.practice.length} alle · Test ${p.testDone||p.stars?"✅":"–"}</span></td>
         <td>${r+w ? Math.round(r/(r+w)*100) + " %" : "–"}<br><span class="small">${r+w} Antworten</span></td>
         <td><div class="minibar" title="${firm} von ${bank.length}"><i style="width:${Math.round(firm/bank.length*100)}%"></i></div><span class="small">${firm} von ${bank.length} Fragen sicher</span></td></tr>`;
     }).join("");
@@ -255,7 +270,7 @@ function renderParents(){
       <h3>Häufigste Fehler</h3>
       ${worst.length ? `<div class="worst">${worst.map(([id,x]) => `<div class="revitem bad"><div class="revh"><span>${esc(CHAPTERS.find(c=>c.id===QMAP[id].ch).title)}</span><b>${x.w}× falsch · ${x.r}× richtig</b></div><div class="revq">${esc(QMAP[id].q.q)}</div><div class="revs"><small>Richtig ist:</small>${esc(QMAP[id].q.t==="mc" ? QMAP[id].q.opts[QMAP[id].q.a] : QMAP[id].q.muster)}</div></div>`).join("")}</div>` : `<p class="small">Noch keine Fehler gespeichert.</p>`}
       <h3>Großer Abschlusstest</h3>
-      <p>${examUnlocked(D) ? "✅ Freigeschaltet – alle Übungen und Kapiteltests sind erledigt." : "🔒 Noch gesperrt. Dafür fehlen noch: " + CHAPTERS.filter(ch => !chapterReady(ch, D).ok).map(ch => { const r = chapterReady(ch, D); return esc(ch.title) + " (" + [r.exDone < r.exAll ? (r.exAll - r.exDone) + " Übungen" : "", r.test ? "" : "Kapiteltest"].filter(Boolean).join(", ") + ")"; }).join("; ")}</p>
+      <p>${examUnlocked(D) ? "✅ Freigeschaltet – alle Pflichtübungen und Kapiteltests sind erledigt." : "🔒 Noch gesperrt. Dafür fehlen noch: " + CHAPTERS.filter(ch => !chapterReady(ch, D).ok).map(ch => { const r = chapterReady(ch, D); return esc(ch.title) + " (" + [r.exDone < r.exAll ? (r.exAll - r.exDone) + " Pflichtübungen" : "", r.test ? "" : "Kapiteltest"].filter(Boolean).join(", ") + ")"; }).join("; ")}</p>
       ${hist.length ? `<table class="tbl"><tr><th>Datum</th><th>Punkte</th><th>Note</th></tr>${hist.slice().reverse().map(h => `<tr><td>${new Date(h.at).toLocaleDateString("de-DE")}</td><td>${h.points} / ${h.max}</td><td><b>${h.grade}</b> (${h.word})</td></tr>`).join("")}</table>` : `<p class="small">Noch nicht geschrieben.</p>`}
       <details class="check"><summary>Profil verwalten</summary><div class="row"><button class="btn ghost small" id="pren">Umbenennen</button><button class="btn ghost small" id="pdel">Profil von ${esc(name)} löschen</button></div></details>`;
     $("#pren").onclick = () => { const n = prompt("Neuer Name:", name); if(n && n.trim()){ PROF.list.find(p => p.id === sel).name = n.trim(); saveProf(); draw(); } };
@@ -268,11 +283,48 @@ function renderParents(){
 }
 
 
+
+// ================= Lernplan =================
+function stepInfo(st, dayN){
+  const ch = st.ch ? CHAPTERS.find(c => c.id === st.ch) : null; const p = ch ? chP(ch.id) : null; const mn = st.min ? ` <i>ca. ${st.min} Min.</i>` : "";
+  if(st.k === "pause") return { pause:true, html:"☕ Pause machen – trinken, bewegen, kurz raus!" };
+  if(st.k === "learn") return { done:!!p.learned, href:"#"+ch.id, html:`📖 <b>${esc(ch.title)}</b>: Lernseite lesen${mn}` };
+  if(st.k === "pflicht"){ const pf = pflicht(ch), d = pf.filter(e => p.ex[e.id]).length; return { done:d === pf.length, href:"#"+ch.id+":practice", html:`✏️ <b>${esc(ch.title)}</b>: Pflichtübungen <span class="cnt2">${d}/${pf.length}</span>${mn}` }; }
+  if(st.k === "test") return { done:!!(p.testDone || p.stars), href:"#"+ch.id+":test", html:`🏆 <b>${esc(ch.title)}</b>: Kapiteltest${mn}` };
+  if(st.k === "training") return { done:!!(P.train||{})[dayN], href:"#training", html:`🗓️ <b>Tagestraining</b>${mn}` };
+  if(st.k === "fehler"){ const n = mistList().length; return { done:n === 0 && Object.keys(P.qs||{}).length > 0, href:"#fehlerheft", html:`📕 <b>Fehlerheft leer machen</b>${n ? ` <span class="cnt2">${n} offen</span>` : ""}${mn}` }; }
+  if(st.k === "exam"){ const done = (P.examHist||[]).length > 0; return { done, href:"#abschlusstest", html:`🎓 <b>Generalprobe:</b> Großer Abschlusstest${mn}` }; }
+  return { html:"" };
+}
+function planCard(){
+  if(typeof PLAN === "undefined") return null;
+  const t = today(), ed = dateNum(PLAN.examDate); if(t > ed) return null;
+  const days = PLAN.days.map(d => ({ d, n:dateNum(d.date) }));
+  let curIdx = days.findIndex(x => x.n === t); if(curIdx < 0) curIdx = t < days[0].n ? 0 : days.length - 1;
+  const left = ed - t;
+  const box = el("div", { class:"plancard" });
+  const all = days.flatMap(x => x.d.steps.map(st => stepInfo(st, x.n))).filter(x => !x.pause);
+  const doneAll = all.filter(x => x.done).length;
+  box.innerHTML = `<div class="planhead"><div><b>📅 Dein Plan bis zur ${esc(PLAN.title)}</b><span>${left === 0 ? "Heute ist es so weit – viel Erfolg! 🍀" : left === 1 ? "Noch 1 Tag!" : `Noch ${left} Tage`}</span></div><div class="planpct">${Math.round(doneAll/all.length*100)} %</div></div>
+    <div class="seg plantabs"></div><div class="planbody"></div>`;
+  const tabs = box.querySelector(".plantabs"), body = box.querySelector(".planbody");
+  const show = i => {
+    tabs.querySelectorAll(".segb").forEach((b, k) => b.classList.toggle("on", k === i));
+    const x = days[i]; const infos = x.d.steps.map(st => stepInfo(st, x.n));
+    const open = i > 0 ? days.slice(0, i).flatMap(y => y.d.steps.map(st => stepInfo(st, y.n))).filter(z => !z.pause && !z.done && !/Tagestraining|Fehlerheft/.test(z.html)) : [];
+    body.innerHTML = `<p class="plangoal">${esc(x.d.goal)}</p>` +
+      (open.length && i === curIdx ? `<div class="planopen">⚠️ Noch offen von vorher – bitte zuerst:</div><ul class="steps2">${open.map(z => `<li><a href="${z.href}"><span class="ck">⬜</span><span>${z.html}</span></a></li>`).join("")}</ul>` : "") +
+      `<ul class="steps2">${infos.map(z => z.pause ? `<li class="pause">${z.html}</li>` : `<li class="${z.done?"ok":""}"><a href="${z.href}"><span class="ck">${z.done?"✅":"⬜"}</span><span>${z.html}</span></a></li>`).join("")}</ul>`;
+  };
+  days.forEach((x, i) => { const b = el("button", { class:"segb" }, esc(x.d.label) + (x.n === t ? " · heute" : "")); b.onclick = () => show(i); tabs.appendChild(b); });
+  show(curIdx);
+  return box;
+}
 // ================= Navigation =================
 const app = $("#app");
 let current = null;
 function route(){
-  const h = (location.hash || "").replace("#","");
+  const full = (location.hash || "").replace("#",""); const [h, tabWanted] = full.split(":");
   const ch = CHAPTERS.find(c => c.id === h);
   window.scrollTo(0,0); stopSpeak();
   if(examTimer){ clearInterval(examTimer); examTimer = null; }
@@ -281,7 +333,7 @@ function route(){
   if(h === "training") return renderTraining();
   if(h === "fehlerheft") return renderMistakes();
   if(h === "abschlusstest") renderExam();
-  else if(ch) renderChapter(ch); else renderHome();
+  else if(ch) renderChapter(ch, tabWanted); else renderHome();
 }
 window.addEventListener("hashchange", route);
 
@@ -303,25 +355,26 @@ function renderHome(){
   <main class="grid" id="chapters"></main>
   <footer class="foot"><a class="parentlink" href="#eltern">👪 Elternansicht</a><br>Der Fortschritt wird nur in diesem Browser gespeichert. <button class="link" id="reset">Fortschritt von ${esc(curName())} löschen</button></footer>`;
   const g = $("#chapters");
+  const planNode = planCard(); if(planNode) g.appendChild(planNode);
   const doneT = !!(P.train || {})[today()], due = dueCount(), ml = mistList().length, stk = streak();
   g.appendChild(el("a", { class:"daycard" + (doneT ? " done" : ""), href:"#training" }, `<div class="chemoji">🗓️</div><div class="chtxt"><b>Tagestraining</b><span>${doneT ? "Heute geschafft ✅ – morgen geht's weiter" : "10 Fragen · ca. 5 Minuten"}</span><div class="chmeta"><span class="exc">🔥 ${stk} ${stk===1?"Tag":"Tage"} am Stück</span>${due?`<span class="exc">· ${due} fällig</span>`:""}</div></div>`));
   g.appendChild(el("a", { class:"daycard red", href:"#fehlerheft" }, `<div class="chemoji">📕</div><div class="chtxt"><b>Mein Fehlerheft</b><span>${ml ? `${ml} ${ml===1?"Frage wartet":"Fragen warten"} auf dich` : "Leer – super! 🌟"}</span></div>`));
   CHAPTERS.forEach((c, i) => {
-    const p = chP(c.id); const exDone = Object.keys(p.ex).length; const exAll = c.practice.length;
+    const p = chP(c.id); const pf = pflicht(c); const exDone = pf.filter(e => p.ex[e.id]).length; const exAll = pf.length;
     const a = el("a", { class:"chcard", href:"#"+c.id, style:`--c:${c.color}` }, `
       <div class="chnum">${i+1}</div><div class="chemoji">${c.emoji}</div>
       <div class="chtxt"><b>${c.title}</b><span>${c.short}</span>
-      <div class="chmeta"><span class="stars">${starsHtml(p.stars||0)}</span><span class="exc">${exDone}/${exAll} Übungen</span></div></div>`);
+      <div class="chmeta"><span class="stars">${starsHtml(p.stars||0)}</span><span class="exc">${exDone}/${exAll} Pflichtübungen${p.testDone||p.stars?" · Test ✅":""}</span></div></div>`);
     g.appendChild(a);
   });
   const ex = examState(); const last = ex && ex.result;
   const unl = examUnlocked(); const nReady = CHAPTERS.filter(ch => chapterReady(ch).ok).length;
-  const card = el("a", { class:"examcard" + (unl ? "" : " locked"), href:"#abschlusstest" }, `<div class="chemoji">${unl ? "🎓" : "🔒"}</div><div class="chtxt"><b>Großer Abschlusstest</b><span>${EXAM_TASKS.length} Aufgaben · ${FINAL_EXAM.minutes} Minuten · mit Note</span>${unl ? "" : `<div class="chmeta"><span class="exc">Gesperrt – erst alle Übungen und Kapiteltests schaffen (${nReady} von ${CHAPTERS.length} Kapiteln fertig)</span></div>`}${last?`<div class="chmeta"><span class="exc">Letztes Ergebnis: ${esc(last.name)} – Note ${last.grade} (${last.points}/${last.max} Punkte)</span></div>`:(ex&&ex.start&&!ex.done?`<div class="chmeta"><span class="exc">⏳ Test läuft gerade</span></div>`:"")}</div>`);
+  const card = el("a", { class:"examcard" + (unl ? "" : " locked"), href:"#abschlusstest" }, `<div class="chemoji">${unl ? "🎓" : "🔒"}</div><div class="chtxt"><b>Großer Abschlusstest</b><span>${EXAM_TASKS.length} Aufgaben · ${FINAL_EXAM.minutes} Minuten · mit Note</span>${unl ? "" : `<div class="chmeta"><span class="exc">Gesperrt – erst alle Pflichtübungen und Kapiteltests schaffen (${nReady} von ${CHAPTERS.length} Kapiteln fertig)</span></div>`}${last?`<div class="chmeta"><span class="exc">Letztes Ergebnis: ${esc(last.name)} – Note ${last.grade} (${last.points}/${last.max} Punkte)</span></div>`:(ex&&ex.start&&!ex.done?`<div class="chmeta"><span class="exc">⏳ Test läuft gerade</span></div>`:"")}</div>`);
   g.appendChild(card);
   $("#reset").onclick = () => { const b = $("#reset"); if(b.dataset.sure){ P = {}; save(); try{ localStorage.removeItem(examKey()); }catch(e){} window.__examMem = null; renderHome(); } else { b.dataset.sure = "1"; b.textContent = "Wirklich alles löschen? Nochmal tippen."; } };
 }
 
-function renderChapter(ch){
+function renderChapter(ch, tab0){
   current = ch;
   const idx = CHAPTERS.indexOf(ch);
   app.innerHTML = `
@@ -336,7 +389,8 @@ function renderChapter(ch){
   <div class="chnav">${idx>0?`<a href="#${CHAPTERS[idx-1].id}">← ${CHAPTERS[idx-1].title}</a>`:"<span></span>"}${idx<CHAPTERS.length-1?`<a href="#${CHAPTERS[idx+1].id}">${CHAPTERS[idx+1].title} →</a>`:""}</div>`;
   const tabs = app.querySelectorAll(".tabs button");
   tabs.forEach(b => b.onclick = () => { tabs.forEach(x=>x.classList.toggle("on", x===b)); showTab(ch, b.dataset.tab); });
-  showTab(ch, "learn");
+  const t0 = ["learn","practice","cards","test"].includes(tab0) ? tab0 : "learn";
+  tabs.forEach(x => x.classList.toggle("on", x.dataset.tab === t0)); showTab(ch, t0);
 }
 
 function showTab(ch, tab){
@@ -351,6 +405,7 @@ function showTab(ch, tab){
 function renderLearn(ch, c){
   c.innerHTML = `<article class="learn">${ch.learn}</article><div class="next"><button class="btn" id="toPractice">Weiter zum Üben ✏️</button></div>`;
   $("#toPractice").onclick = () => app.querySelector('.tabs [data-tab="practice"]').click();
+  const pl = chP(ch.id); if(!pl.learned){ pl.learned = true; save(); }
   mountDiagrams(c);
   addLearnSpeakers(c.querySelector("article"));
 }
@@ -358,14 +413,14 @@ function renderLearn(ch, c){
 // ================= Üben =================
 function renderPracticeList(ch, c){
   const p = chP(ch.id);
-  const list = el("div", { class:"exlist" });
-  ch.practice.forEach((ex, i) => {
-    const done = p.ex[ex.id];
-    const b = el("button", { class:"exitem" + (done?" done":""), onclick:()=>openExercise(ch, ex, c) },
-      `<span class="exn">${done?"✓":i+1}</span><span class="ext"><b>${ex.title}</b><small>${exKind(ex)}</small></span><span class="go">›</span>`);
-    list.appendChild(b);
-  });
-  c.appendChild(list);
+  const item = (ex, i) => { const done = p.ex[ex.id];
+    return el("button", { class:"exitem" + (done?" done":"") + (ex.extra?" extra":""), onclick:()=>openExercise(ch, ex, c) },
+      `<span class="exn">${done?"✓":i+1}</span><span class="ext"><b>${ex.title}</b><small>${exKind(ex)}</small></span><span class="go">›</span>`); };
+  const pf = pflicht(ch), ex2 = ch.practice.filter(e => e.extra);
+  c.appendChild(el("h3", { class:"exsechead" }, `⭐ Pflichtübungen <span>${pf.filter(e=>p.ex[e.id]).length} von ${pf.length} geschafft</span>`));
+  const list = el("div", { class:"exlist" }); pf.forEach((ex, i) => list.appendChild(item(ex, i))); c.appendChild(list);
+  if(ex2.length){ c.appendChild(el("h3", { class:"exsechead" }, `➕ Zusatzübungen <span>freiwillig – für Profis und wenn noch Zeit ist</span>`));
+    const l2 = el("div", { class:"exlist" }); ex2.forEach((ex, i) => l2.appendChild(item(ex, i))); c.appendChild(l2); }
 }
 function exKind(ex){ if(ex.type==="label" && ex.mode==="write") return "Bild beschriften (schreiben)"; return ({ quiz:"Fragen – viele offene Antworten", sort:"Zuordnen", order:"Reihenfolge", label:"Bild beschriften", labelw:"Bild beschriften (schreiben)", pick:"Richtiges Wort wählen", write:"Schreibaufgabe" })[ex.type] || ""; }
 
@@ -763,15 +818,15 @@ function solutionText(t){
 // ---------- Ablauf ----------
 
 // ---------- Freischaltung des Abschlusstests ----------
-function chapterReady(ch, D){ const p = (D || P)[ch.id] || { ex:{} }; const exDone = ch.practice.filter(e => (p.ex||{})[e.id]).length; return { exDone, exAll: ch.practice.length, test: !!(p.testDone || p.stars), ok: exDone === ch.practice.length && !!(p.testDone || p.stars) }; }
+function chapterReady(ch, D){ const p = (D || P)[ch.id] || { ex:{} }; const exDone = pflicht(ch).filter(e => (p.ex||{})[e.id]).length; return { exDone, exAll: pflicht(ch).length, test: !!(p.testDone || p.stars), ok: exDone === pflicht(ch).length && !!(p.testDone || p.stars) }; }
 function examUnlocked(D){ return CHAPTERS.every(ch => chapterReady(ch, D).ok); }
 function readyList(){
-  return `<ul class="ready">${CHAPTERS.map(ch => { const r = chapterReady(ch); return `<li class="${r.ok?"ok":""}"><a href="#${ch.id}">${ch.emoji} <b>${esc(ch.title)}</b></a><span>${r.exDone===r.exAll?"✅":"⬜"} Übungen ${r.exDone}/${r.exAll}</span><span>${r.test?"✅":"⬜"} Kapiteltest</span></li>`; }).join("")}</ul>`;
+  return `<ul class="ready">${CHAPTERS.map(ch => { const r = chapterReady(ch); return `<li class="${r.ok?"ok":""}"><a href="#${ch.id}">${ch.emoji} <b>${esc(ch.title)}</b></a><span>${r.exDone===r.exAll?"✅":"⬜"} Pflichtübungen ${r.exDone}/${r.exAll}</span><span>${r.test?"✅":"⬜"} Kapiteltest</span></li>`; }).join("")}</ul>`;
 }
 function renderExamLocked(){
   app.innerHTML = `<div class="chhead exam-head" style="--c:#25232b"><a class="back" href="#">← Übersicht</a>
     <div class="chtitle"><span class="chemoji">🔒</span><div><small>Noch gesperrt</small><h1>Großer Abschlusstest</h1></div></div></div>
-    <main class="content" style="--c:#2f7fb8"><div class="examintro"><p>Den großen Abschlusstest kannst du erst schreiben, wenn du in <b>jedem Kapitel alle Übungen</b> gemacht und den <b>Kapiteltest</b> abgeschlossen hast. So bist du richtig gut vorbereitet!</p>${readyList()}<a class="btn" href="#">Zur Übersicht</a></div></main>`;
+    <main class="content" style="--c:#2f7fb8"><div class="examintro"><p>Den großen Abschlusstest kannst du erst schreiben, wenn du in <b>jedem Kapitel alle Pflichtübungen</b> gemacht und den <b>Kapiteltest</b> abgeschlossen hast. So bist du richtig gut vorbereitet!</p>${readyList()}<a class="btn" href="#">Zur Übersicht</a></div></main>`;
 }
 function renderExam(){
   const S = examLoad();
