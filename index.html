@@ -1,0 +1,1785 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NaWi-Lernwelt – Die Fische</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f7f6;--ink:#25232b;--muted:#6c6774;--card:#fff;--line:#dbe6e4;--ok:#2f9e6e;--bad:#d64545;--maybe:#e8a33d;--sea:#cfe5f1;--land:#efe3c6;--c:#e4572e}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif;font-size:17px;line-height:1.5}
+h1,h2,h3,h4{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.2}
+a{color:inherit}
+button{font:inherit;cursor:pointer;color:inherit}
+.hidden{display:none!important}
+/* Start */
+.hero{background:linear-gradient(135deg,#137a8c,#2f6fd0);color:#fff;padding:34px 18px 54px}
+.hero-in{max-width:900px;margin:0 auto}
+.pill{display:inline-block;background:rgba(255,255,255,.18);padding:4px 12px;border-radius:99px;font-size:13px;font-weight:700}
+.hero h1{font-size:clamp(34px,8vw,52px);margin:10px 0 6px}
+.hero p{margin:0 0 16px;max-width:560px;opacity:.95}
+.total{display:flex;align-items:center;gap:12px;font-weight:800;font-size:15px}
+.bar{flex:1;max-width:260px;height:12px;background:rgba(255,255,255,.25);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:#ffd166;border-radius:99px}
+.grid{max-width:900px;margin:-30px auto 0;padding:0 14px 20px;display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:680px){.grid{grid-template-columns:1fr 1fr}}
+.chcard{position:relative;display:flex;gap:14px;align-items:center;background:var(--card);border-radius:20px;padding:16px;text-decoration:none;box-shadow:0 2px 0 var(--line),0 8px 24px rgba(40,30,10,.06);border-left:7px solid var(--c);transition:transform .15s}
+.chcard:active{transform:scale(.98)}
+.chnum{position:absolute;top:10px;right:14px;font-family:Fredoka;color:#d8d0c0;font-size:22px}
+.chemoji{font-size:38px;width:56px;height:56px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 14%,#fff);border-radius:16px;flex:0 0 auto}
+.chtxt{display:flex;flex-direction:column;min-width:0}
+.chtxt b{font-family:Fredoka;font-weight:600;font-size:19px}
+.chtxt span{color:var(--muted);font-size:14px}
+.chmeta{display:flex;gap:10px;align-items:center;margin-top:4px}
+.exc{font-size:13px;color:var(--muted);font-weight:700}
+.star{color:#ddd3bf;font-size:18px}.star.on{color:#f4b400}
+.stars.big .star{font-size:34px}
+.foot{max-width:900px;margin:10px auto 40px;padding:0 18px;color:var(--muted);font-size:13px}
+.link{background:none;border:0;text-decoration:underline;color:var(--muted);padding:0}
+/* Kapitel */
+.chhead{background:var(--c);color:#fff;padding:14px 16px 0;position:sticky;top:0;z-index:5;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.back{display:inline-block;color:#fff;text-decoration:none;font-weight:800;font-size:15px;opacity:.9;padding:4px 0}
+.chtitle{display:flex;align-items:center;gap:12px;max-width:900px;margin:4px auto 10px}
+.chtitle .chemoji{background:rgba(255,255,255,.2);width:48px;height:48px;font-size:30px}
+.chtitle small{opacity:.85;font-weight:700}
+.chtitle h1{margin:0;font-size:clamp(22px,5.5vw,30px)}
+.tabs{display:flex;gap:4px;max-width:900px;margin:0 auto;overflow-x:auto;scrollbar-width:none}
+.tabs button{flex:1;white-space:nowrap;background:rgba(255,255,255,.16);border:0;color:#fff;font-weight:800;padding:11px 6px;border-radius:14px 14px 0 0;font-size:14.5px}
+.tabs button.on{background:var(--bg);color:var(--ink)}
+.content{max-width:820px;margin:0 auto;padding:18px 16px 30px}
+.chnav{max-width:820px;margin:0 auto 40px;padding:0 16px;display:flex;justify-content:space-between;gap:10px;font-weight:800}
+.chnav a{text-decoration:none;color:var(--muted)}
+/* Lernen */
+.learn h3{font-size:21px;margin:26px 0 8px}
+.learn p,.learn li{margin:6px 0}
+.learn ul{padding-left:22px}
+.box{border-radius:16px;padding:14px 16px;margin:14px 0}
+.box.def{background:#fff;border:2px solid var(--c)}
+.box.tip{background:#fff6dc;border:2px dashed #f2c14e}
+.split,.three{display:grid;gap:10px;grid-template-columns:1fr}
+@media(min-width:600px){.split{grid-template-columns:1fr 1fr}.three{grid-template-columns:1fr 1fr 1fr}}
+.tile{background:#fff;border-radius:16px;padding:14px;border:1.5px solid var(--line);margin:6px 0}
+.tile p{margin:4px 0 0;font-size:15px}
+.big{font-size:30px;line-height:1.1;margin-bottom:4px}
+.c-geo{border-color:#2f9e6e;background:#eefaf3}.c-ges{border-color:#c78a3b;background:#fdf4e7}.c-pol{border-color:#2f7fb8;background:#ecf4fb}
+.area,.src{display:flex;gap:14px;align-items:flex-start;background:#fff;border-radius:16px;padding:14px;margin:10px 0;border:1.5px solid var(--line)}
+.area p,.src p{margin:4px 0 0;font-size:15px}
+.ex{color:var(--muted);font-style:italic}
+.tbl{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;font-size:15px;margin:8px 0}
+.tbl th,.tbl td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
+.tbl th{background:color-mix(in srgb,var(--c) 15%,#fff)}
+.eras{display:grid;gap:10px}
+.era{border-radius:16px;padding:12px 14px;color:#222;border-left:8px solid}
+.era>b{font-family:Fredoka;font-size:19px;font-weight:600;display:block}.era>span{font-size:13px;font-weight:800;opacity:.75}
+.era ul{margin:6px 0 0;padding-left:20px;font-size:15px}
+.e1{background:#fde7e1;border-color:#e4572e}.e2{background:#e6f4ea;border-color:#2f9e6e}.e3{background:#fff2d6;border-color:#e8a33d}.e4{background:#e7eefb;border-color:#2f7fb8}
+.ocean-cards .tile{display:block}
+.oc1{border-color:#1b6ca8}.oc2{border-color:#2a9d8f}.oc3{border-color:#6d5bd0}
+.legend{font-size:13px;color:var(--muted)}
+.cards{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:640px){.cards{grid-template-columns:1fr 1fr}}
+.profile{background:#fff;border-radius:16px;padding:14px;border-top:6px solid var(--c);box-shadow:0 2px 0 var(--line)}
+.profile h4{margin:0;font-size:20px}.profile .sub{color:var(--muted);font-size:14px;font-style:italic}
+.pmeta{display:flex;flex-direction:column;gap:2px;font-size:13px;font-weight:800;margin:8px 0;color:#4b4655}
+.profile ul{padding-left:18px;margin:4px 0;font-size:15px}
+.tree{background:#fff;border-radius:16px;padding:14px;border:1.5px solid var(--line)}
+.tree-col{display:grid;grid-template-columns:1fr 1.6fr;gap:10px;align-items:end}
+.tree-apes{background:#f1ece2;border-radius:12px;padding:10px;font-size:14px;align-self:start;margin-top:0}
+.tree-apes b,.tnode b,.tree-root b{display:block;font-family:Fredoka;font-weight:500}
+.tree-apes span,.tnode span,.tree-root span{font-size:12.5px;color:var(--muted)}
+.tree-main{display:flex;flex-direction:column;gap:6px;border-left:4px solid var(--c);padding-left:10px}
+.tnode{background:color-mix(in srgb,var(--c) 10%,#fff);border-radius:10px;padding:6px 10px}
+.tnode.t4{margin-left:22px;border:2px dashed color-mix(in srgb,var(--c) 40%,#fff)}
+.tree-root{margin-top:8px;background:#6b5d4a;color:#fff;border-radius:12px;padding:10px;text-align:center}
+.tree-root span{color:#e8ddcb}
+.small{font-size:13px;color:var(--muted)}
+.rose-wrap{max-width:260px;margin:0 auto}
+.rose{width:100%;height:auto;display:block}
+.r-ring{fill:#fff;stroke:#d6ccb8;stroke-width:2}
+.r-main{fill:var(--c)}.r-main2{fill:color-mix(in srgb,var(--c) 55%,#000)}
+.r-sub{fill:#c9c1b3}.r-sub2{fill:#9b9283}.r-mid{fill:#fff;stroke:#555;stroke-width:2}
+.r-lbl{font-family:Fredoka;font-size:17px;text-anchor:middle;dominant-baseline:middle;fill:#555}.r-lbl.main{font-size:24px;fill:var(--ink);font-weight:600}
+.rose-small{max-width:170px;margin:0 auto 6px}
+.next{text-align:center;margin-top:24px}
+/* Karten */
+.map{background:#fff;border-radius:16px;padding:6px;border:1.5px solid var(--line);margin:10px 0}
+.mapsvg{width:100%;height:auto;display:block;max-height:72vh}
+.map.tap .mapsvg{cursor:crosshair}
+.m-sea{fill:var(--sea)}.m-grat{fill:none;stroke:#fff;stroke-opacity:.6;stroke-width:.6}
+.m-land{fill:var(--land);stroke:#b9a882;stroke-width:.7;stroke-linejoin:round}
+.m-land.m-good{fill:#9fd8b6;stroke:#2f9e6e}
+.m-lake{fill:var(--sea);stroke:#b9a882;stroke-width:.6}
+.m-edge{fill:none;stroke:#8fb3c9;stroke-width:1.4}
+.m-lbl{font-family:Fredoka;font-size:16px;text-anchor:middle;dominant-baseline:middle;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round;fill:#2b2a33}
+.m-lbl.ocean{fill:#1b5f8f;font-style:italic;font-size:17px}
+.m-star{font-size:18px;fill:#d62828;text-anchor:middle;dominant-baseline:middle}
+.m-num{fill:#25232b;stroke:#fff;stroke-width:3}
+.m-numt{fill:#fff;font-family:Fredoka;font-size:16px;text-anchor:middle}
+.m-hit{stroke:#fff;stroke-width:3}.m-hit.ok{fill:var(--ok)}.m-hit.bad{fill:var(--bad)}
+.ask{font-size:19px;background:#fff;border-radius:14px;padding:10px 14px;border:2px solid var(--c);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.cnt{font-size:13px;color:var(--muted);font-weight:800}
+/* Üben */
+.exlist{display:flex;flex-direction:column;gap:10px}
+.exitem{display:flex;align-items:center;gap:12px;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;text-align:left}
+.exitem .exn{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 15%,#fff);font-weight:800;flex:0 0 auto}
+.exitem.done .exn{background:var(--ok);color:#fff}
+.ext{flex:1;display:flex;flex-direction:column}.ext small{color:var(--muted)}
+.go{font-size:26px;color:var(--muted)}
+.exhead h2{margin:8px 0 4px;font-size:24px}
+.back2{background:none;border:0;color:var(--muted);font-weight:800;padding:4px 0}
+.note{color:#4b4655;margin:6px 0 12px}
+.btn{display:inline-block;background:var(--c);color:#fff;border:0;border-radius:14px;padding:12px 18px;font-weight:800;margin:10px 6px 0 0;text-decoration:none;font-size:16px;min-height:46px}
+.btn.small{padding:9px 14px;min-height:40px;font-size:15px}
+.btn.ghost{background:#fff;color:var(--ink);border:2px solid var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:4px}
+.q{background:#fff;border-radius:18px;padding:16px;margin:12px 0;border:1.5px solid var(--line);scroll-margin-top:170px}
+.qtext{font-weight:800;font-size:18px;margin-bottom:10px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;background:#faf7f0;border:2px solid var(--line);border-radius:14px;padding:12px 14px;font-weight:700}
+.opt.ok{background:#e3f6ec;border-color:var(--ok)}.opt.bad{background:#fde6e6;border-color:var(--bad)}
+textarea.ans{width:100%;font:inherit;border:2px solid var(--line);border-radius:14px;padding:10px 12px;resize:vertical;background:#fffdf8}
+textarea.ans:focus,.lblrow input:focus{outline:none;border-color:var(--c)}
+textarea.ans.big{min-height:170px}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.fb{border-radius:14px;padding:10px 14px;margin-top:10px;font-weight:700}
+.fb.ok{background:#e3f6ec;color:#1d6b49}.fb.bad{background:#fde6e6;color:#9b2c2c}.fb.maybe{background:#fff3dc;color:#7a4f0e}
+.muster{font-weight:600;color:var(--ink);margin-top:4px}.muster small{display:block;color:var(--muted);font-weight:800}
+.self{margin-top:6px}
+.prog{font-weight:800;color:var(--muted);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.chips.center{justify-content:center}
+.chip{background:#fff;border:2px solid var(--line);border-radius:12px;padding:9px 12px;font-weight:700;font-size:15px;text-align:left}
+.chip.big{font-family:Fredoka;font-size:20px;min-width:56px;text-align:center}
+.chip.sel{border-color:var(--c);background:color-mix(in srgb,var(--c) 14%,#fff);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 25%,transparent)}
+.chip.wrong,.slot.wrong circle,.cell.wrong{animation:shake .35s;border-color:var(--bad)!important;background:#fde6e6!important}
+.chip.placed{background:#e3f6ec;border-color:#bfe5cf;font-size:14px;padding:6px 10px;cursor:default}
+.cats{display:grid;gap:10px;grid-template-columns:1fr}
+@media(min-width:600px){.cats.n2{grid-template-columns:1fr 1fr}.cats.n3{grid-template-columns:1fr 1fr 1fr}.cats.n4{grid-template-columns:1fr 1fr}}
+.cat{background:#fff;border:2px dashed color-mix(in srgb,var(--c) 45%,#fff);border-radius:16px;padding:10px;min-height:76px;cursor:pointer}
+.cat.nudge{animation:shake .3s}
+.cath{font-family:Fredoka;font-weight:500;font-size:17px;margin-bottom:6px}
+.catb{display:flex;flex-wrap:wrap;gap:6px}
+.olist{background:#fff;border-radius:16px;padding:12px 12px 12px 38px;border:1.5px solid var(--line);min-height:50px}
+.olist li{padding:4px 0;font-weight:700}
+.rose-ex{max-width:330px;margin:0 auto}
+.rose-ex svg{width:100%;overflow:visible}
+.slot{cursor:pointer}.slot circle{fill:#fff;stroke:var(--c);stroke-width:2.5;stroke-dasharray:4 3}
+.slot text{font-family:Fredoka;font-size:17px;text-anchor:middle;fill:var(--muted)}
+.slot.filled circle{fill:var(--c);stroke-dasharray:none}.slot.filled text{fill:#fff;font-size:18px}
+.steps{background:#fff;border-radius:16px;padding:12px 12px 12px 34px;border:1.5px solid var(--line)}
+.steps li{padding:3px 0;color:var(--muted)}.steps li.now{color:var(--ink);font-weight:800}.steps li.ok{color:var(--ok);text-decoration:line-through}
+.gridwrap{max-width:380px;margin:12px auto;text-align:center}
+.gN{font-family:Fredoka;font-size:18px;color:var(--c);margin-bottom:4px}
+.grid8{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;background:var(--line);padding:3px;border-radius:10px}
+.cell{aspect-ratio:1;background:#fff;border:0;border-radius:5px;font-size:18px;font-weight:800;padding:0;color:var(--c)}
+.cell.start{background:#ffe9a8;color:var(--ink)}.cell.hit{background:color-mix(in srgb,var(--c) 18%,#fff)}
+.lblform{display:grid;grid-template-columns:1fr;gap:8px}
+@media(min-width:560px){.lblform{grid-template-columns:1fr 1fr}}
+.lblrow{display:flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--line);border-radius:14px;padding:6px 8px}
+.lblrow.ok{border-color:var(--ok);background:#effaf4}.lblrow.bad{border-color:var(--bad)}.lblrow.shown{border-color:var(--maybe);background:#fff8ea}
+.lnum{width:30px;height:30px;border-radius:50%;background:#25232b;color:#fff;display:grid;place-items:center;font-family:Fredoka;flex:0 0 auto}
+.lblrow input{flex:1;border:0;font:inherit;background:transparent;padding:6px;min-width:0}
+.kw{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}.kw span{background:color-mix(in srgb,var(--c) 14%,#fff);border-radius:99px;padding:4px 10px;font-size:14px;font-weight:700}
+.finish{text-align:center;background:#fff;border-radius:18px;padding:20px;margin:16px 0;border:2px solid var(--ok)}
+.finish .big{font-size:44px}.finish b{font-size:19px;display:block;margin-bottom:6px}
+.finish .row{justify-content:center}
+.testintro{text-align:center;background:#fff;border-radius:20px;padding:24px 18px;border:1.5px solid var(--line)}
+.testintro .big{font-size:50px}.testintro h2{margin:6px 0}
+/* Lernkarten */
+.fcwrap{max-width:460px;margin:0 auto;text-align:center}
+.fcprog{color:var(--muted);font-weight:800;font-size:14px;margin-bottom:8px}
+.fc{width:100%;background:none;border:0;padding:0;perspective:1000px;height:250px}
+.fc-in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.fc.flip .fc-in{transform:rotateY(180deg)}
+.fc-f,.fc-b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:20px;gap:8px}
+.fc-f{background:var(--c);color:#fff}.fc-f span{font-family:Fredoka;font-size:28px;font-weight:600}.fc-f small{opacity:.8}
+.fc-b{background:#fff;border:3px solid var(--c);transform:rotateY(180deg)}.fc-b b{font-family:Fredoka;font-weight:500;color:var(--c)}.fc-b span{font-size:18px;font-weight:700}
+.fcwrap .row{justify-content:center;margin-top:8px}
+@media (prefers-reduced-motion: reduce){.fc-in{transition:none}}
+
+/* Abschlusstest */
+.examcard{display:flex;gap:14px;align-items:center;background:#25232b;color:#fff;border-radius:20px;padding:16px;text-decoration:none;grid-column:1/-1;box-shadow:0 8px 24px rgba(40,30,10,.15)}
+.examcard .chemoji{background:rgba(255,255,255,.12)}.examcard .chtxt span,.examcard .exc{color:#d9d4e2}
+.exam-head{padding-bottom:10px}
+.exbar{display:flex;justify-content:space-between;align-items:center;max-width:900px;margin:0 auto 8px;font-weight:800}
+.exname{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:60%}
+.extimer{background:rgba(255,255,255,.15);padding:4px 12px;border-radius:99px;font-variant-numeric:tabular-nums}
+.extimer.warn{background:#d64545;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.7}}
+.exnav{display:flex;gap:5px;overflow-x:auto;max-width:900px;margin:0 auto;padding-bottom:4px;scrollbar-width:thin}
+.exdot{flex:0 0 auto;min-width:34px;height:34px;border-radius:10px;border:2px solid rgba(255,255,255,.35);background:transparent;color:#fff;font-weight:800;font-size:14px;padding:0 6px}
+.exdot.done{background:#2f9e6e;border-color:#2f9e6e}.exdot.cur{border-color:#ffd166;box-shadow:0 0 0 2px #ffd166}
+.exdot.submit{background:#ffd166;color:#25232b;border-color:#ffd166;padding:0 12px}
+.extask{scroll-margin-top:200px}.exsec{font-size:13px;color:var(--muted);font-weight:700;margin-bottom:6px}
+.extask.locked{background:#f6f4ef}
+.lockinfo{margin-top:10px;font-weight:800;color:#5b5666}
+.opt.chosen{border-color:var(--c);background:color-mix(in srgb,var(--c) 14%,#fff)}
+.opt:disabled{opacity:1;cursor:default}
+.sortrow{border-bottom:1px solid var(--line);padding:8px 0}.sortitem{font-weight:800;margin-bottom:6px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}.segb{border:2px solid var(--line);background:#fff;border-radius:10px;padding:7px 10px;font-weight:700;font-size:14px}
+.segb.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 16%,#fff)}.segb:disabled{cursor:default}
+.olist .ph{list-style:none;margin-left:-22px;color:var(--muted);font-weight:600}
+.cell.pick{background:color-mix(in srgb,var(--c) 18%,#fff);color:var(--c);position:relative}.cell sup{font-size:10px;position:absolute;top:2px;right:4px;color:var(--muted)}
+.m-pick{fill:#d62828;stroke:#fff;stroke-width:3}
+.exrow{margin-top:6px}.btn:disabled{opacity:.4;cursor:default}
+.examintro{background:#fff;border-radius:20px;padding:18px;border:1.5px solid var(--line)}
+.rules{padding-left:4px;list-style:none}.rules li{margin:8px 0}
+.key{margin:12px 0}.key summary{font-weight:800;cursor:pointer}
+.namefield{display:block;margin:16px 0 4px}.namefield span{display:block;font-weight:800;margin-bottom:6px}
+.namefield input{width:100%;font:inherit;font-size:19px;border:2px solid var(--line);border-radius:14px;padding:12px}
+.namefield input:focus{outline:none;border-color:var(--c)}
+.examresult{background:#fff;border-radius:22px;padding:22px;text-align:center;border:1.5px solid var(--line)}
+.resname{font-family:Fredoka;font-size:26px;font-weight:600}.resdate{color:var(--muted);font-size:14px}
+.gradebig{width:130px;height:130px;border-radius:50%;margin:16px auto 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff}
+.gradebig span{font-family:Fredoka;font-size:64px;line-height:1}.gradebig small{font-weight:800;font-size:14px}
+.g1{background:#2f9e6e}.g2{background:#5fb36b}.g3{background:#e8a33d}.g4{background:#e07b39}.g5{background:#d64545}.g6{background:#9b2c2c}
+.respts{font-size:18px}
+.tbl td:nth-child(2){white-space:nowrap}
+.minibar{height:10px;background:#eee6d6;border-radius:99px;overflow:hidden;min-width:60px}.minibar i{display:block;height:100%;background:#2f7fb8}
+.adjtoggle{display:flex;gap:8px;align-items:flex-start;font-size:14px;font-weight:700;color:#4b4655;margin:6px 0 10px}
+.revitem{background:#fff;border-radius:14px;padding:12px 14px;margin:8px 0;border-left:6px solid}
+.revitem.ok{border-color:var(--ok)}.revitem.part{border-color:var(--maybe)}.revitem.bad{border-color:var(--bad)}
+.revh{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}.revh b{color:var(--ink)}
+.revq{font-weight:800;margin:4px 0}.reva,.revs{font-size:15px;margin-top:4px}.reva small,.revs small{display:block;color:var(--muted);font-weight:800}
+.revs{color:#1d6b49}.adjrow{margin-top:4px}
+
+/* NaWi */
+.topic{font-family:Fredoka;font-size:20px;margin:-2px 0 10px;opacity:.95}
+.dg{background:#fff;border-radius:16px;padding:8px;border:1.5px solid var(--line);margin:12px 0}
+.diag{width:100%;height:auto;display:block;max-height:64vh}
+.d-lbl{font-family:Fredoka,Nunito,sans-serif;font-size:21px;font-weight:500;fill:#25232b;dominant-baseline:middle;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+.d-small{font-family:Nunito,sans-serif;font-size:14px;fill:#55707a;font-weight:700}
+.d-mark{cursor:pointer}.d-mark circle{fill:#25232b;stroke:#fff;stroke-width:3}
+.d-mark text{fill:#fff;font-family:Fredoka,sans-serif;font-size:20px;text-anchor:middle;pointer-events:none}
+.d-mark .d-name{fill:#1d6b49;font-size:20px;transform:translateY(34px);paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+.d-mark.filled circle{fill:var(--ok)}.d-mark.wrong circle{fill:var(--bad);animation:shake .35s}
+.d-sec line{stroke:#25232b;stroke-width:2.5}
+.flow path{fill:none;stroke-width:5;stroke-dasharray:14 8;animation:flow 1s linear infinite}
+.flow.r path{stroke:#d64545}.flow.b path{stroke:#2f6fd0}
+@keyframes flow{to{stroke-dashoffset:-22}}
+.row.center{justify-content:center}
+.fb.red{background:#fde9e9;color:#7d2323}.fb.blue{background:#e6eefc;color:#1d3f7a}
+.bfish{transition:transform 1.3s ease-in-out}
+.bladder{transform-box:fill-box;transform-origin:center;transition:transform 1.3s ease-in-out}
+#brSvg .diag{max-width:560px;margin:0 auto}
+.chips.nudge{animation:shake .3s}
+.pickbox{background:#fff;border-radius:16px;padding:6px 14px;border:1.5px solid var(--line)}
+.pickline{font-size:18px;line-height:2.3;margin:8px 0}
+.pickg{white-space:nowrap}
+.pk{background:#f3f8f7;border:2px solid var(--line);border-radius:10px;padding:3px 10px;font-weight:800;margin:0 2px;font-size:17px}
+.pk.ok{background:#e3f6ec;border-color:var(--ok)}.pk.chosen{background:color-mix(in srgb,var(--c) 16%,#fff);border-color:var(--c)}
+.pk.struck{text-decoration:line-through;text-decoration-thickness:3px;color:#9a9aa3;border-color:transparent;background:transparent}
+.pk.wrong{animation:shake .35s;border-color:var(--bad);background:#fde6e6}
+.pksep{color:var(--muted);font-weight:800}
+.fintbl td,.fintbl th{white-space:normal!important}.fintbl td:first-child{font-weight:800;min-width:110px}
+.learn .dg + p.small{margin-top:-6px}
+.cats.n5,.cats.n6,.cats.n7,.cats.n8{grid-template-columns:1fr}
+@media(min-width:600px){.cats.n5,.cats.n6,.cats.n7,.cats.n8{grid-template-columns:1fr 1fr}}
+.check{background:#fff;border-radius:16px;padding:12px 16px;border:1.5px solid var(--line);margin:10px 0}
+.check summary{font-weight:800;cursor:pointer}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>// ================= ZEICHNUNGEN (SVG) =================
+// Alle Zeichnungen sind selbst gezeichnet (nach den Abbildungen im Schulmaterial).
+let __uid = 0;
+
+// ---------- Fisch (Seitenansicht), Koordinaten 600 x 300 ----------
+function fishParts(o){
+  o = o || {};
+  const u = "f" + (++__uid);
+  const body = "M58,150 C88,96 190,80 290,84 C372,88 436,112 476,136 L476,166 C436,190 372,212 290,214 C190,216 92,204 58,150 Z";
+  const fin = 'fill="url(#'+u+'r)" stroke="#2c5560" stroke-width="2.5" stroke-linejoin="round"';
+  const col = o.color || "#9fcbd6";
+  let s = `<defs>
+    <pattern id="${u}s" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M3,0 A9,9 0 0,1 3,14" fill="none" stroke="#5f8f9c" stroke-width="1.4"/><path d="M10,-7 A9,9 0 0,1 10,7 M10,7 A9,9 0 0,1 10,21" fill="none" stroke="#5f8f9c" stroke-width="1.4"/></pattern>
+    <pattern id="${u}r" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(70)"><rect width="7" height="7" fill="#d4ebf0"/><line x1="0" y1="0" x2="0" y2="7" stroke="#7fa9b4" stroke-width="1.6"/></pattern>
+    <clipPath id="${u}c"><path d="${body}"/></clipPath>
+  </defs>`;
+  s += `<path d="M474,140 C500,120 530,98 566,80 C552,118 548,134 540,151 C548,168 552,184 566,222 C530,204 500,182 474,162 Z" ${fin}/>`;
+  s += `<path d="M246,90 C258,52 292,38 336,46 C342,62 350,80 362,99 Z" ${fin}/>`;
+  s += `<path d="M262,208 C272,232 290,248 312,252 C306,236 302,222 300,212 Z" ${fin}/>`;
+  s += `<path d="M392,203 C398,228 414,240 438,242 C434,222 432,206 432,194 Z" ${fin}/>`;
+  s += `<path d="${body}" fill="${col}" stroke="#2c5560" stroke-width="3"/>`;
+  if(o.scales !== false) s += `<rect x="160" y="70" width="320" height="160" fill="url(#${u}s)" clip-path="url(#${u}c)" opacity=".75"/>`;
+  if(o.spots) s += [[200,110],[240,100],[285,120],[330,105],[360,130],[255,160],[310,170],[395,150],[420,128],[220,140]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="#3b5d55" opacity=".7"/>`).join("");
+  if(o.bladder != null) s += `<ellipse class="bladder" cx="300" cy="128" rx="${70*o.bladder}" ry="${22*o.bladder}" fill="#f2f2f2" stroke="#7a5cc4" stroke-width="3" style="transition:all .9s"/>`;
+  s += `<path d="M160,147 C250,139 380,143 474,151" fill="none" stroke="#244b55" stroke-width="2.5" stroke-dasharray="3 5"/>`;
+  s += `<path d="M152,98 C180,126 184,176 156,206" fill="none" stroke="#2c5560" stroke-width="3"/>`;
+  s += `<path d="M160,178 C178,186 198,206 206,232 C188,231 168,216 150,192 Z" ${fin}/>`;
+  s += `<circle cx="100" cy="132" r="11" fill="#fff" stroke="#2c5560" stroke-width="2.5"/><circle cx="102" cy="132" r="5" fill="#1d2b30"/>`;
+  s += `<path d="M58,150 L86,155" stroke="#2c5560" stroke-width="3" stroke-linecap="round"/>`;
+  return s;
+}
+
+// ---------- Markierungen ----------
+// item: { id, name, t:[x,y] (Ziel), m:[x,y] (Nummer) }
+function markerSvg(items, mode, numbers){
+  return items.map((it, i) => {
+    const [tx,ty] = it.t, [mx,my] = it.m;
+    const n = numbers ? numbers[i] : i+1;
+    let s = `<line x1="${tx}" y1="${ty}" x2="${mx}" y2="${my}" stroke="#25232b" stroke-width="2"/><circle cx="${tx}" cy="${ty}" r="5" fill="#25232b"/>`;
+    if(mode === "names"){
+      const anchor = it.a || "middle";
+      s += `<text x="${mx}" y="${my}" class="d-lbl" text-anchor="${anchor}">${it.name}</text>`;
+    } else {
+      s += `<g class="d-mark" data-i="${i}" transform="translate(${mx},${my})"><circle r="19"/><text dy="0.36em">${n}</text><text class="d-name" dy="0.36em"></text></g>`;
+    }
+    return s;
+  }).join("");
+}
+
+// ---------- Diagramm-Definitionen ----------
+const DIAGRAMS = {
+  fish: {
+    vb: "-90 -40 780 420",
+    draw: () => fishParts(),
+    items: [
+      { id:"ruecken", name:"Rückenflosse", keys:["rueckenflos","ruckenflos"], t:[300,62], m:[300,-12] },
+      { id:"schwanz", name:"Schwanzflosse", keys:["schwanzflos"], t:[548,112], m:[610,30] },
+      { id:"after", name:"Afterflosse", keys:["afterflos"], t:[420,230], m:[480,315] },
+      { id:"bauch", name:"Bauchflossen", keys:["bauchflos"], t:[293,238], m:[310,315] },
+      { id:"brust", name:"Brustflosse", keys:["brustflos"], t:[188,218], m:[140,315] },
+      { id:"kiemendeckel", name:"Kiemendeckel", keys:["kiemendeck","deckel"], t:[170,150], m:[30,250] },
+      { id:"seitenlinie", name:"Seitenlinienorgan", keys:["seitenlini"], t:[410,145], m:[500,-12] },
+      { id:"schuppen", name:"Schuppen", keys:["schuppe"], t:[235,112], m:[130,-12] }
+    ]
+  },
+  fishSections: {
+    vb: "-30 -10 660 380",
+    draw: () => fishParts() +
+      `<g class="d-sec"><line x1="58" y1="275" x2="566" y2="275"/><line x1="58" y1="262" x2="58" y2="288"/><line x1="156" y1="262" x2="156" y2="288"/><line x1="392" y1="262" x2="392" y2="288"/><line x1="566" y1="262" x2="566" y2="288"/>
+       <line x1="156" y1="206" x2="156" y2="262" stroke-dasharray="4 4"/><line x1="392" y1="206" x2="392" y2="262" stroke-dasharray="4 4"/></g>`,
+    items: [
+      { id:"kopf", name:"Kopf", keys:["kopf"], t:[107,275], m:[107,312] },
+      { id:"rumpf", name:"Rumpf", keys:["rumpf","koerper"], t:[274,275], m:[274,312] },
+      { id:"schwanzteil", name:"Schwanz", keys:["schwanz"], t:[479,275], m:[479,312] }
+    ]
+  },
+  fishBladder: {
+    vb: "-30 -10 660 350",
+    draw: () => fishParts({ bladder:1 }) + `<path d="M160,100 L462,104" stroke="#8a7a5a" stroke-width="5" stroke-dasharray="7 3"/>`,
+    items: [ { id:"blase", name:"Schwimmblase", keys:["schwimmblas"], t:[330,140], m:[420,290], a:"start" }, { id:"wirbel", name:"Wirbelsäule", keys:["wirbel"], t:[220,101], m:[150,20] } ]
+  },
+  gills: {
+    vb: "-20 -45 470 425", vbPlain: "-25 0 450 300",
+    draw: (st) => gillsTop(st || "in"),
+    items: [
+      { id:"mund", name:"Mundhöhle", keys:["mundhoehl","mundhohl","maulhoehl"], t:[95,150], m:[60,320] },
+      { id:"kh", name:"Kiemenhöhle", keys:["kiemenhoehl","kiemenhohl"], t:[230,82], m:[385,-20] },
+      { id:"kb", name:"Kiemenbogen", keys:["kiemenbog","bogen"], t:[177,108], m:[70,-20] },
+      { id:"kbl", name:"Kiemenblättchen", keys:["kiemenblaettch","kiemenblattch","blaettchen","blattchen"], t:[212,90], m:[225,-20] },
+      { id:"kd", name:"Kiemendeckel", keys:["kiemendeck","deckel"], t:[205,248], m:[250,320] }
+    ]
+  },
+  gillClose: {
+    vb: "-70 -10 560 360",
+    draw: () => gillCloseSvg(),
+    items: [
+      { id:"bogen", name:"Kiemenbogen", keys:["kiemenbog","bogen"], t:[300,232], m:[380,295] },
+      { id:"blatt", name:"Kiemenblättchen", keys:["kiemenblaettch","kiemenblattch","blaettchen","blattchen"], t:[200,104], m:[90,20] },
+      { id:"blut", name:"Blutgefäße", keys:["blutgef","adern","ader"], t:[132,185], m:[40,250] }
+    ]
+  },
+  cycle: {
+    vb: "-100 0 840 500",
+    draw: () => cycleSvg(),
+    items: [
+      { id:"laichen", name:"Paarung und Laichen", keys:["laich","paarung"], t:[150,120], m:[20,30] },
+      { id:"ei", name:"befruchtete Eizelle", keys:["befrucht"], t:[455,92], m:[560,30] },
+      { id:"embryo", name:"Embryo im Ei", keys:["embryo"], t:[540,205], m:[640,160] },
+      { id:"larve", name:"Larve mit Dottersack", keys:["larve"], t:[470,345], m:[650,290] },
+      { id:"jung", name:"Jungforelle", keys:["jungforell","jungfisch","junge forelle"], t:[290,385], m:[300,452] },
+      { id:"adult", name:"erwachsene Forelle", keys:["erwachsen"], t:[110,315], m:[20,430] }
+    ]
+  }
+};
+
+// Fischkopf von oben (Schnitt) – Einströmen ("in") oder Ausstoßen ("out")
+function gillsTop(st){
+  const open = st === "in";
+  let s = `<defs><marker id="arR" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#d64545"/></marker>
+   <marker id="arB" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#2f6fd0"/></marker></defs>`;
+  s += `<path d="M40,138 C62,96 100,70 150,58 C190,48 225,44 252,44 L410,36 L410,264 L252,256 C225,256 190,252 150,242 C100,230 62,204 40,162 Z" fill="#e7f2f4"/>`;
+  // Körper
+  s += `<path d="M244,40 C300,36 360,36 410,36 M244,260 C300,264 360,264 410,264" fill="none" stroke="#2c5560" stroke-width="3"/>`;
+  s += `<path d="M245,118 L410,118 M245,182 L410,182" fill="none" stroke="#2c5560" stroke-width="2.5"/><text x="330" y="155" class="d-small">Speiseröhre</text>`;
+  // Kopf + Kiemendeckel
+  s += `<path d="M40,138 C62,96 100,70 150,58" fill="none" stroke="#2c5560" stroke-width="3"/>`;
+  s += `<path d="M40,162 C62,204 100,230 150,242" fill="none" stroke="#2c5560" stroke-width="3"/>`;
+  const cu = open ? "M150,58 C190,48 225,44 252,44" : "M150,58 C190,40 225,24 252,14";
+  const cl = open ? "M150,242 C190,252 225,256 252,256" : "M150,242 C190,260 225,276 252,286";
+  s += `<path d="${cu}" fill="none" stroke="#1f8a9e" stroke-width="7" stroke-linecap="round"/><path d="${cl}" fill="none" stroke="#1f8a9e" stroke-width="7" stroke-linecap="round"/>`;
+  // Maul
+  s += open ? `<path d="M40,138 L16,124 M40,162 L16,176" stroke="#2c5560" stroke-width="3" stroke-linecap="round"/>`
+            : `<path d="M40,138 L30,150 L40,162" fill="none" stroke="#2c5560" stroke-width="3" stroke-linejoin="round"/>`;
+  // Kiemenbögen (oben und unten)
+  for(let side of [1,-1]){
+    for(let i=0;i<4;i++){
+      const x = 166 + i*17;
+      const y = v => side===1 ? v : 300 - v;
+      s += `<path d="M${x},${y(120)} C${x+6},${y(102)} ${x+8},${y(84)} ${x+3},${y(64)}" fill="none" stroke="#c9a86a" stroke-width="5" stroke-linecap="round"/>`;
+      for(let k=0;k<6;k++){ const yy = 116 - k*9; const xx = x + 3 + Math.sin((116-yy)/56*Math.PI)*4; s += `<line x1="${xx}" y1="${y(yy)}" x2="${xx+11}" y2="${y(yy-4)}" stroke="#d65a5a" stroke-width="3" stroke-linecap="round"/>`; }
+    }
+  }
+  // Pfeile
+  if(open){
+    s += `<g class="flow r"><path d="M-6,150 L110,150" marker-end="url(#arR)"/><path d="M110,150 C140,140 150,120 168,104" marker-end="url(#arR)"/><path d="M110,150 C140,160 150,180 168,196" marker-end="url(#arR)"/></g>`;
+  } else {
+    s += `<g class="flow b"><path d="M222,96 C238,70 248,44 290,10" marker-end="url(#arB)"/><path d="M222,204 C238,230 248,256 290,290" marker-end="url(#arB)"/></g>`;
+  }
+  return s;
+}
+
+function gillCloseSvg(){
+  const P0=[70,280], P1=[200,30], P2=[330,280];
+  const B = t => [ (1-t)*(1-t)*P0[0]+2*t*(1-t)*P1[0]+t*t*P2[0], (1-t)*(1-t)*P0[1]+2*t*(1-t)*P1[1]+t*t*P2[1] ];
+  const D = t => [ 2*(1-t)*(P1[0]-P0[0])+2*t*(P2[0]-P1[0]), 2*(1-t)*(P1[1]-P0[1])+2*t*(P2[1]-P1[1]) ];
+  let s = "";
+  for(let k=0;k<=30;k++){
+    const t = 0.06 + k*0.88/30; const p = B(t), d = D(t); const L = Math.hypot(d[0],d[1]);
+    let nx = d[1]/L, ny = -d[0]/L; if(ny > 0){ nx=-nx; ny=-ny; }
+    s += `<path d="M${p[0]},${p[1]} L${p[0]+nx*58},${p[1]+ny*58}" stroke="#b84a4a" stroke-width="7.5" stroke-linecap="round"/><path d="M${p[0]},${p[1]} L${p[0]+nx*56},${p[1]+ny*56}" stroke="#f2a0a0" stroke-width="4.5" stroke-linecap="round"/>`;
+  }
+  s += `<path d="M70,280 Q200,30 330,280" fill="none" stroke="#9c7f45" stroke-width="26" stroke-linecap="round"/><path d="M70,280 Q200,30 330,280" fill="none" stroke="#e9d9b5" stroke-width="21" stroke-linecap="round"/>`;
+  s += `<path d="M78,276 Q200,40 322,276" fill="none" stroke="#d64545" stroke-width="3.5"/><path d="M62,284 Q200,20 338,284" fill="none" stroke="#2f6fd0" stroke-width="3.5"/>`;
+  return s;
+}
+
+function miniFish(x, y, sc, flip, opts){ return `<g transform="translate(${x},${y}) scale(${flip?-sc:sc},${sc}) translate(-300,-150)">${fishParts(Object.assign({ scales:false }, opts||{}))}</g>`; }
+
+function cycleSvg(){
+  let s = `<defs><marker id="arC" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#9a8f80"/></marker></defs>`;
+  s += `<g fill="none" stroke="#9a8f80" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round">
+    <path d="M250,95 C320,70 370,72 420,84" marker-end="url(#arC)"/>
+    <path d="M490,110 C520,135 535,150 540,165" marker-end="url(#arC)"/>
+    <path d="M540,245 C530,280 515,300 500,315" marker-end="url(#arC)"/>
+    <path d="M410,360 C380,372 360,378 345,380" marker-end="url(#arC)"/>
+    <path d="M225,385 C190,375 170,360 155,345" marker-end="url(#arC)"/>
+    <path d="M90,280 C70,230 70,190 90,160" marker-end="url(#arC)"/></g>`;
+  // 1 Paarung + Laich
+  s += `<path d="M80,170 Q150,190 230,168" fill="none" stroke="#c9b48a" stroke-width="3"/>`;
+  s += miniFish(150, 70, 0.28, true, { spots:true }) + miniFish(165, 112, 0.25, true, { spots:true, color:"#b7d2c6" });
+  s += [[120,150],[132,156],[145,151],[158,157],[170,150],[138,145],[152,162],[127,162]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="#f2b880" stroke="#c07a3a"/>`).join("");
+  // 2 befruchtete Eizelle
+  s += `<circle cx="455" cy="92" r="26" fill="#fde2c0" stroke="#c07a3a" stroke-width="3"/><circle cx="462" cy="84" r="8" fill="#e8a35c"/>`;
+  // 3 Embryo im Ei
+  s += `<circle cx="540" cy="205" r="32" fill="#fde2c0" stroke="#c07a3a" stroke-width="3"/><path d="M522,218 C515,195 532,180 552,186 C566,192 566,212 552,222" fill="none" stroke="#7d5a3a" stroke-width="6" stroke-linecap="round"/><circle cx="552" cy="190" r="4.5" fill="#1d2b30"/>`;
+  // 4 Larve mit Dottersack
+  s += `<g transform="translate(470,345) scale(-1,1)"><path d="M-60,0 C-40,-14 30,-12 62,-3 L72,-10 L72,8 L62,3 C30,10 -40,12 -60,0 Z" fill="#e9eef0" stroke="#5f8f9c" stroke-width="2"/><ellipse cx="-22" cy="16" rx="26" ry="16" fill="#f6b26b" stroke="#c07a3a" stroke-width="2"/><circle cx="-48" cy="-2" r="5" fill="#1d2b30"/></g>`;
+  // 5 Jungforelle, 6 erwachsene Forelle
+  s += miniFish(290, 385, 0.27, true, { spots:true });
+  s += miniFish(110, 315, 0.42, true, { spots:true });
+  return s;
+}
+
+// ---------- Diagramm einsetzen ----------
+// mode: "names" (beschriftet), "numbers" (Nummern), "plain"
+function diagramSvg(key, mode, opts){
+  const d = DIAGRAMS[key]; opts = opts || {};
+  const items = opts.items ? d.items.filter(it => opts.items.includes(it.id)) : d.items;
+  return `<svg class="diag" viewBox="${mode==="plain" && d.vbPlain ? d.vbPlain : d.vb}" xmlns="http://www.w3.org/2000/svg">${d.draw(opts.state)}${mode==="plain"?"":markerSvg(items, mode)}</svg>`;
+}
+</script>
+<script>// ================= INHALTE: NaWi – Die Fische =================
+// Quelle: Arbeitshefte, Arbeitsblätter und Schulbuchseiten der Kinder (Klasse 5/6).
+// Fragetypen: mc = Auswahl, open = offene Frage (keys: alle Gruppen müssen vorkommen; Alternative mit "=" am Anfang = exaktes Wort)
+// Übungstypen: quiz, sort, order, label (Bild beschriften), pick (richtiges Wort wählen / durchstreichen), write
+
+const CHAPTERS = [
+// ================================================================ 1
+{
+  id: "aufbau", emoji: "🐟", color: "#1f8a9e", title: "Aufbau des Fisches und die Flossen",
+  short: "Körperbau, Flossen, Haut und Sinnesorgane",
+  learn: `
+  <div class="box def">Der Körper eines Fisches lässt sich in drei Abschnitte einteilen: <b>Kopf</b>, <b>Rumpf</b> und <b>Schwanz</b>.</div>
+  <div class="dg" data-d="fishSections"></div>
+  <p class="small">Auf einem Arbeitsblatt heißt der mittlere Abschnitt „Körper“ – gemeint ist dasselbe wie „Rumpf“.</p>
+
+  <h3>Die stromlinienförmige Gestalt</h3>
+  <p>Fische haben eine <b>stromlinienförmige</b> (spindelförmige) Gestalt. Dadurch können sie <b>ohne viel Widerstand</b> durchs Wasser gleiten.</p>
+  <div class="box tip">🧪 <b>Euer Versuch:</b> Warum haben fast alle Fische eine ähnliche Form? Ihr habt Figuren aus Knete in verschiedenen Formen in ein Rohr mit Wasser fallen lassen. Ergebnis: Die <b>spindelförmige</b> Figur sinkt am schnellsten, weil sie den geringsten Wasserwiderstand hat.</div>
+
+  <h3>Die Flossen und ihre Aufgaben</h3>
+  <div class="dg" data-d="fish" data-items="ruecken,schwanz,after,bauch,brust"></div>
+  <table class="tbl fintbl">
+    <tr><th>Flosse</th><th>Aufgabe</th></tr>
+    <tr><td>Schwanzflosse</td><td><b>Antrieb</b> (Hauptantrieb): Sie drückt das Wasser zur Seite und bewegt den Fisch so vorwärts. Der Fisch wird schlängelnd vorwärts getrieben.</td></tr>
+    <tr><td>Brustflossen und Bauchflossen</td><td><b>Steuerung</b>: Sie lenken den Fisch durch das Wasser.</td></tr>
+    <tr><td>Rückenflosse und Afterflosse</td><td><b>Gleichgewicht</b>: Sie verhindern, dass der Fisch seitlich „umkippt“.</td></tr>
+  </table>
+  <div class="box tip">💡 Merkhilfe: <b>Schwanz</b> = Motor · <b>Brust und Bauch</b> = Lenkrad · <b>Rücken und After</b> = Gleichgewicht.<br>Die <b>Brustflossen</b> und <b>Bauchflossen</b> sind <b>doppelt (paarig)</b> vorhanden – auf jeder Körperseite eine.</div>
+
+  <h3>Das Seitenlinienorgan</h3>
+  <p>An beiden Seiten des Körpers haben Fische eine Linie aus feinen Poren. Sie zieht sich vom Kopf bis zur Schwanzflosse und heißt <b>Seitenlinienorgan</b>. Die Poren führen zu <b>Sinneszellen</b> unter der Haut.</p>
+  <p>Bewegt sich etwas im Wasser, werden die Sinneszellen gereizt. So nehmen Fische schon <b>kleinste Bewegungen in der Wasserströmung</b> wahr (sie spüren Druckveränderungen). Damit können sie <b>Beute oder Feinde erkennen</b> und <b>Hindernissen ausweichen</b> – auch in trübem Wasser.</p>
+
+  <h3>Weitere Sinnesorgane</h3>
+  <ul>
+    <li>Die <b>Augen</b> sitzen seitlich am Kopf. So kann der Fisch gut nach vorn und nach hinten sehen.</li>
+    <li>Mit den <b>Geschmacksknospen am Mund</b> spürt der Fisch seine Nahrung im Wasser auf.</li>
+  </ul>
+
+  <h3>Die Haut: Schuppen und Schleim</h3>
+  <div class="dg" data-d="fish" data-items="schuppen,seitenlinie,kiemendeckel"></div>
+  <ul>
+    <li>Die <b>Schuppen</b> liegen <b>dachziegelartig</b> übereinander und zeigen <b>entgegen der Schwimmrichtung</b> nach hinten. Sie schützen den Körper vor Verletzungen.</li>
+    <li>Die Schuppen sind von einer <b>Schleimschicht</b> bedeckt. Dadurch gibt es <b>weniger Reibung</b> und der Wasserwiderstand wird verringert.</li>
+    <li>Die harten <b>Kiemendeckel</b> schützen die empfindlichen Kiemen vor Verletzungen.</li>
+  </ul>
+
+  <h3>Fische sind wechselwarm</h3>
+  <p>Die Körpertemperatur der Fische hängt von der <b>Wassertemperatur</b> ab. Im Winter verfallen die Fische am Grund des Gewässers in eine <b>Kältestarre</b>; ihre Körpertemperatur sinkt stark ab. Man nennt Fische deshalb <b>wechselwarme Tiere</b>.</p>
+
+  <h3>Alles auf einen Blick</h3>
+  <div class="dg" data-d="fish"></div>`,
+  practice: [
+    { type:"label", id:"a1", title:"Beschrifte den Fisch", diagram:"fish" },
+    { type:"label", id:"a2", title:"Kopf, Rumpf und Schwanz", diagram:"fishSections" },
+    { type:"sort", id:"a3", title:"Welche Aufgabe hat …?", prompt:"Tippe einen Körperteil an und dann die passende Aufgabe.",
+      cats:[["steuer","Sie sind für die Steuerung des Körpers zuständig."],["umkipp","Sie verhindern, dass der Fisch seitlich „umkippt“."],["antrieb","Damit wird der Fisch schlängelnd vorwärts getrieben."],["sinn","Damit kann der Fisch Beute oder Feinde erkennen."],["schutz","Sie schützen den Körper des Fisches vor Verletzungen."],["kiemen","Sie schützen die empfindlichen Kiemen vor Verletzungen."]],
+      items:[["Rückenflosse","umkipp"],["Afterflosse","umkipp"],["Brustflossen","steuer"],["Bauchflossen","steuer"],["Schwanzflosse","antrieb"],["Seitenlinienorgan","sinn"],["Schuppen","schutz"],["Kiemendeckel","kiemen"]] },
+    { type:"sort", id:"a4", title:"Antrieb, Steuerung oder Gleichgewicht?", prompt:"Wie auf dem Arbeitsblatt: Ordne jede Flosse ihrer Aufgabe zu.",
+      cats:[["a","Antrieb"],["s","Steuerung"],["g","Gleichgewicht"]],
+      items:[["Schwanzflosse","a"],["Brustflosse","s"],["Bauchflosse","s"],["Rückenflosse","g"],["Afterflosse","g"]] },
+    { type:"quiz", id:"a5", title:"Fragen zum Körperbau", questions:[
+      { t:"open", q:"In welche drei Abschnitte lässt sich der Körper eines Fisches einteilen?", keys:[["kopf"],["rumpf","koerper"],["schwanz"]], muster:"Kopf, Rumpf und Schwanz." },
+      { t:"mc", q:"Warum kann ein Fisch ohne viel Widerstand durchs Wasser gleiten?", opts:["Weil er sehr schwer ist","Wegen seiner stromlinienförmigen Gestalt","Weil er viele Flossen hat","Weil er Kiemen hat"], a:1 },
+      { t:"open", q:"Welche Flosse ist der Hauptantrieb des Fisches?", keys:[["schwanzflos"]], muster:"Die Schwanzflosse." },
+      { t:"mc", q:"Wie bewegt die Schwanzflosse den Fisch vorwärts?", opts:["Sie drückt das Wasser zur Seite","Sie saugt Wasser an","Sie dreht sich wie ein Propeller","Sie stößt Luft aus"], a:0 },
+      { t:"open", q:"Welche Flossen sind doppelt (paarig) vorhanden?", keys:[["brust"],["bauch"]], muster:"Die Brustflossen und die Bauchflossen." },
+      { t:"mc", q:"Wozu dienen die Brustflossen und die Bauchflossen?", opts:["Zum Atmen","Zum Lenken (Steuern)","Als Hauptantrieb","Zum Fressen"], a:1 },
+      { t:"open", q:"Mit welchen zwei Flossen hält der Fisch das Gleichgewicht?", keys:[["rueckenflos","rueckenflos","ruecken"],["afterflos","after"]], muster:"Mit der Rückenflosse und der Afterflosse." },
+      { t:"mc", q:"Was würde passieren, wenn ein Fisch keine Rücken- und Afterflosse hätte?", opts:["Er könnte nicht mehr atmen","Er würde seitlich umkippen","Er könnte nicht mehr sehen","Er würde schneller schwimmen"], a:1 },
+      { t:"open", q:"Euer Versuch mit Knete: Welche Form sank im Wasser am schnellsten?", keys:[["spindel","stromlini","fischform"]], muster:"Die spindelförmige (stromlinienförmige) Form." },
+      { t:"mc", q:"Wo liegt die Afterflosse?", opts:["Oben auf dem Rücken","Hinten am Schwanz","Unten am Bauch, kurz vor dem Schwanz","Direkt hinter dem Kopf"], a:2 }
+    ]},
+    { type:"quiz", id:"a6", title:"Haut, Sinne und Körpertemperatur", questions:[
+      { t:"open", q:"Wie heißt die Linie aus feinen Poren an beiden Körperseiten des Fisches?", keys:[["seitenlini"]], muster:"Das Seitenlinienorgan." },
+      { t:"mc", q:"Wozu führen die Poren des Seitenlinienorgans?", opts:["Zu den Kiemen","Zu Sinneszellen unter der Haut","Zur Schwimmblase","Zum Magen"], a:1 },
+      { t:"open", q:"Wozu dient den Fischen das Seitenlinienorgan?", keys:[["bewegung","stroemung","druck","reiz","beute","feind","hindernis","wahrnehm","spuer"]], muster:"Damit nimmt der Fisch kleinste Bewegungen (Druckveränderungen) im Wasser wahr – so erkennt er Beute, Feinde und Hindernisse." },
+      { t:"mc", q:"Wie sind die Schuppen eines Fisches angeordnet?", opts:["Kreuz und quer","Dachziegelartig, entgegen der Schwimmrichtung","Nebeneinander wie ein Schachbrett","Nur am Kopf"], a:1 },
+      { t:"open", q:"Welchen Vorteil hat die Schleimschicht auf den Schuppen?", keys:[["reibung","widerstand","gleit","rutsch"]], muster:"Sie verringert die Reibung – der Wasserwiderstand wird kleiner." },
+      { t:"mc", q:"Was schützen die harten Kiemendeckel?", opts:["Die Augen","Die empfindlichen Kiemen","Die Schwimmblase","Die Eier"], a:1 },
+      { t:"open", q:"Warum kann eine Forelle gut nach vorn und nach hinten sehen?", keys:[["seitlich","seite"]], muster:"Weil ihre Augen seitlich am Kopf sitzen." },
+      { t:"mc", q:"Womit spürt die Forelle ihre Nahrung im Wasser auf?", opts:["Mit der Afterflosse","Mit den Geschmacksknospen am Mund","Mit den Schuppen","Mit der Schwimmblase"], a:1 },
+      { t:"open", q:"Was passiert mit den Fischen im Winter?", keys:[["kaeltestarr","starre","starr"]], muster:"Sie verfallen am Grund des Gewässers in eine Kältestarre; ihre Körpertemperatur sinkt stark ab." },
+      { t:"mc", q:"Was bedeutet „wechselwarm“?", opts:["Die Körpertemperatur ist immer gleich","Die Körpertemperatur hängt von der Wassertemperatur ab","Der Fisch wechselt seine Farbe","Der Fisch schwimmt mal warm, mal kalt"], a:1 }
+    ]},
+    { type:"pick", id:"a7", title:"Tippe das richtige Wort an", prompt:"Nur ein Wort passt. Die falschen werden durchgestrichen.", lines:[
+      "Der Körper eines Fisches lässt sich in Kopf, {*Rumpf|Flosse} und Schwanz einteilen.",
+      "Die {Rückenflosse|*Schwanzflosse} dient dem Fisch als Hauptantrieb.",
+      "Brust- und Bauchflossen dienen dem Fisch zum {*Lenken|Atmen}.",
+      "Mit der Rückenflosse und der Afterflosse hält der Fisch das {Tempo|*Gleichgewicht}.",
+      "Das Seitenlinienorgan zieht sich vom {*Kopf|Bauch} bis zur Schwanzflosse.",
+      "Die Schuppen liegen {nebeneinander|*dachziegelartig} übereinander.",
+      "Die Schleimschicht sorgt für {mehr|*weniger} Reibung.",
+      "Fische sind {gleichwarme|*wechselwarme} Tiere."
+    ]},
+    { type:"label", id:"a8", title:"Beschrifte den Fisch – ohne Hilfe", diagram:"fish", mode:"write" },
+    { type:"write", id:"a9", title:"Versuchsprotokoll: Warum haben fast alle Fische eine ähnliche Form?", prompt:"Erkläre mit eigenen Worten: Was habt ihr im Versuch gemacht, was ist passiert und was bedeutet das für die Form der Fische?", keywords:["Knete","Rohr mit Wasser","spindelförmig","am schnellsten","Wasserwiderstand"],
+      muster:"Wir haben Figuren aus Knete in verschiedenen Formen in ein Rohr mit Wasser fallen lassen. Die spindelförmige Figur ist am schnellsten gesunken. Diese Form hat den geringsten Wasserwiderstand. Deshalb haben fast alle Fische eine stromlinienförmige Gestalt – so gleiten sie ohne viel Widerstand durchs Wasser." }
+  ],
+  cards: [
+    ["Kopf, Rumpf, Schwanz", "Die drei Körperabschnitte des Fisches."],
+    ["stromlinienförmig", "Spindelförmige Gestalt – der Fisch gleitet ohne viel Widerstand durchs Wasser."],
+    ["Schwanzflosse", "Hauptantrieb: drückt das Wasser zur Seite und bewegt den Fisch vorwärts."],
+    ["Brust- und Bauchflossen", "Steuerung: Sie lenken den Fisch. Sie sind paarig (doppelt) vorhanden."],
+    ["Rücken- und Afterflosse", "Gleichgewicht: Sie verhindern, dass der Fisch seitlich umkippt."],
+    ["Seitenlinienorgan", "Linie aus feinen Poren vom Kopf bis zur Schwanzflosse; nimmt kleinste Bewegungen im Wasser wahr."],
+    ["Sinneszellen", "Liegen unter der Haut am Ende der Poren des Seitenlinienorgans und werden durch Bewegungen im Wasser gereizt."],
+    ["Schuppen", "Liegen dachziegelartig entgegen der Schwimmrichtung und schützen den Körper vor Verletzungen."],
+    ["Schleimschicht", "Bedeckt die Schuppen – weniger Reibung, weniger Wasserwiderstand."],
+    ["Kiemendeckel", "Harte Deckel, die die empfindlichen Kiemen schützen."],
+    ["Augen der Forelle", "Seitlich am Kopf – gute Sicht nach vorn und nach hinten."],
+    ["wechselwarm", "Die Körpertemperatur hängt von der Wassertemperatur ab."],
+    ["Kältestarre", "Im Winter am Grund des Gewässers: Die Körpertemperatur sinkt stark ab."]
+  ],
+  test: [
+    { t:"open", q:"Nenne die drei Körperabschnitte des Fisches.", keys:[["kopf"],["rumpf","koerper"],["schwanz"]], muster:"Kopf, Rumpf und Schwanz." },
+    { t:"open", q:"Welche Aufgabe hat die Schwanzflosse?", keys:[["antrieb","vorwaerts","vorantreib","schwimm","bewegt","antreib"]], muster:"Sie ist der Hauptantrieb – sie bewegt den Fisch vorwärts." },
+    { t:"open", q:"Welche Flossen sind paarig vorhanden?", keys:[["brust"],["bauch"]], muster:"Brustflossen und Bauchflossen." },
+    { t:"open", q:"Wie heißt das Sinnesorgan, mit dem Fische kleinste Bewegungen im Wasser wahrnehmen?", keys:[["seitenlini"]], muster:"Das Seitenlinienorgan." },
+    { t:"open", q:"Wie nennt man Tiere, deren Körpertemperatur von der Umgebung abhängt?", keys:[["wechselwarm"]], muster:"Wechselwarme Tiere." },
+    { t:"mc", q:"Wozu dienen Rückenflosse und Afterflosse?", opts:["Zum Lenken","Für das Gleichgewicht","Als Antrieb","Zum Atmen"], a:1 },
+    { t:"mc", q:"Wozu dienen Brust- und Bauchflossen?", opts:["Zum Steuern","Für das Gleichgewicht","Als Hauptantrieb","Zum Schutz der Kiemen"], a:0 },
+    { t:"mc", q:"Warum gibt es durch die Schleimschicht weniger Wasserwiderstand?", opts:["Weil sie warm hält","Weil sie die Reibung verringert","Weil sie die Schuppen schwerer macht","Weil sie Sauerstoff speichert"], a:1 },
+    { t:"mc", q:"Wie zeigen die Schuppen?", opts:["Entgegen der Schwimmrichtung (dachziegelartig)","In Schwimmrichtung nach vorn","Alle nach oben","Gar nicht – Fische haben keine Schuppen"], a:0 },
+    { t:"mc", q:"Wohin führen die Poren des Seitenlinienorgans?", opts:["Zu den Kiemen","Zu Sinneszellen unter der Haut","Zum Herzen","Ins Maul"], a:1 }
+  ]
+},
+// ================================================================ 2
+{
+  id: "atmung", emoji: "🫧", color: "#2f6fd0", title: "Atmung",
+  short: "Wie Fische unter Wasser atmen",
+  learn: `
+  <div class="box def">Im Gegensatz zu uns Menschen können Fische <b>unter Wasser atmen</b>. Sie nehmen den Sauerstoff nicht aus der Luft, sondern <b>filtern ihn aus dem Wasser</b> – es ist der im Wasser gelöste Sauerstoff.</div>
+
+  <h3>Kiemen statt Lunge</h3>
+  <p>Anstelle einer Lunge haben Fische <b>Kiemen</b>. Sie liegen <b>an beiden Seiten hinter dem Kopf</b> und werden von harten <b>Kiemendeckeln</b> geschützt, die sich öffnen und schließen lassen.</p>
+  <p>Die Kiemen bestehen aus knöchernen <b>Kiemenbögen</b>. An ihnen sind <b>hunderte hauchdünne, stark durchblutete Kiemenblättchen</b> befestigt. In den Kiemenblättchen verlaufen <b>Blutgefäße</b>.</p>
+  <div class="dg" data-d="gillClose"></div>
+  <p class="small">Ein Kiemenbogen mit vielen Kiemenblättchen. Rot: Blutgefäß mit sauerstoffreichem Blut · Blau: Blutgefäß mit sauerstoffarmem Blut.</p>
+
+  <h3>Ein- und Ausatmen</h3>
+  <p>So sieht der Kopf des Fisches von oben aus, wenn man ihn aufschneidet. Tippe auf die Knöpfe:</p>
+  <div data-w="breath"></div>
+  <table class="tbl fintbl">
+    <tr><th></th><th>Maul</th><th>Kiemendeckel</th><th>Wasser</th></tr>
+    <tr><td>Einströmen (Einatmen)</td><td>geöffnet</td><td>geschlossen</td><td>sauerstoff<b>reiches</b> Wasser strömt <b>in die</b> Kiemen</td></tr>
+    <tr><td>Ausstoßen (Ausatmen)</td><td>geschlossen</td><td>geöffnet</td><td>sauerstoff<b>armes</b> Wasser strömt <b>aus den</b> Kiemen</td></tr>
+  </table>
+  <div class="box tip">💡 Merke: <b>Maul auf – Deckel zu.</b> <b>Maul zu – Deckel auf.</b><br>Das Ein- und Ausatmen geschieht in einem ständigen Kreislauf. Anders als bei uns Menschen kann der Fisch gleichzeitig ein- und ausatmen.</div>
+
+  <h3>Der Gasaustausch</h3>
+  <ol>
+    <li>Beim Atmen öffnet und schließt der Fisch ständig sein Maul.</li>
+    <li>Wenn der Fisch sein Maul öffnet, strömt Wasser durch die <b>Mundhöhle</b> zu den <b>Kiemenblättchen</b>.</li>
+    <li>Dort wird <b>Sauerstoff</b>, der im Wasser gelöst ist, vom <b>Blut</b> aufgenommen. Das Blut verteilt den Sauerstoff im ganzen Körper.</li>
+    <li>Im Blut gelöstes <b>Kohlenstoffdioxid</b> wird an das Wasser abgegeben. Diesen Vorgang nennt man <b>Gasaustausch</b>.</li>
+    <li>Schließt der Fisch sein Maul wieder, wird das Wasser mit dem Kohlenstoffdioxid an den Kiemenblättchen vorbei nach außen gedrückt.</li>
+  </ol>
+
+  <h3>Warum sind die Kiemenblättchen so dünn und so viele?</h3>
+  <ul>
+    <li><b>Hauchdünn und stark durchblutet:</b> Der Sauerstoff hat nur einen ganz kurzen Weg vom Wasser ins Blut. So gelangt er leicht hinein.</li>
+    <li><b>Viele Kiemenblättchen übereinander:</b> Zusammen haben sie eine riesige Oberfläche. An einer großen Fläche kann viel Sauerstoff auf einmal aufgenommen werden. Das nennt man <b>Oberflächenvergrößerung</b>.</li>
+  </ul>
+  <p class="small">Diese Erklärungen ergänzen die Aufgaben 3 und 4 auf der Buchseite „Kiemenatmung“.</p>`,
+  practice: [
+    { type:"label", id:"b1", title:"Beschrifte den Fischkopf", diagram:"gills", state:"in", items:["mund","kh","kb","kbl"], prompt:"Wie auf dem Arbeitsblatt: Tippe einen Begriff an und dann die passende Nummer." },
+    { type:"label", id:"b2", title:"Bau der Kieme", diagram:"gillClose", prompt:"Tippe einen Begriff an und dann die passende Nummer." },
+    { type:"pick", id:"b3", title:"Streiche durch, was nicht passt", prompt:"Wie auf dem Arbeitsblatt: Tippe das richtige Wort an – das falsche wird durchgestrichen.", lines:[
+      "Bild 1 – Einströmen: {*Sauerstoffreiches|Sauerstoffarmes} Wasser strömt {*in die|aus den} Kiemen. Kiemendeckel {*geschlossen|geöffnet}.",
+      "Bild 2 – Ausstoßen: {Sauerstoffreiches|*Sauerstoffarmes} Wasser strömt {in die|*aus den} Kiemen. Kiemendeckel {geschlossen|*geöffnet}.",
+      "Wenn der Fisch sein Maul {*öffnet|schließt}, strömt Wasser in die Mundhöhle.",
+      "Fische nehmen den Sauerstoff aus {der Luft|*dem Wasser} auf.",
+      "Anstelle einer {*Lunge|Leber} haben Fische Kiemen."
+    ]},
+    { type:"order", id:"b4", title:"Atmungsvorgänge in die richtige Reihenfolge", prompt:"Der Text ist durcheinandergeraten. Tippe die Sätze in der richtigen Reihenfolge an.", items:[
+      "Beim Atmen öffnet und schließt der Fisch ständig sein Maul.",
+      "Wenn der Fisch sein Maul öffnet, strömt Wasser durch die Mundhöhle zu den Kiemenblättchen.",
+      "Dort wird Sauerstoff, der im Wasser gelöst ist, vom Blut aufgenommen.",
+      "Im Blut gelöstes Kohlenstoffdioxid wird an das Wasser abgegeben. Diesen Vorgang nennt man Gasaustausch.",
+      "Schließt der Fisch sein Maul anschließend wieder, wird das Wasser mit dem Kohlenstoffdioxid an den Kiemenblättchen vorbei nach außen gedrückt."
+    ]},
+    { type:"sort", id:"b5", title:"Einströmen oder Ausstoßen?", prompt:"Gehört der Satz zum Einströmen (Einatmen) oder zum Ausstoßen (Ausatmen)?",
+      cats:[["in","Einströmen (Einatmen)"],["out","Ausstoßen (Ausatmen)"]],
+      items:[["Das Maul ist geöffnet.","in"],["Die Kiemendeckel sind geschlossen.","in"],["Sauerstoffreiches Wasser strömt in die Kiemen.","in"],["Wasser strömt durch die Mundhöhle zu den Kiemenblättchen.","in"],["Das Maul ist geschlossen.","out"],["Die Kiemendeckel sind geöffnet.","out"],["Sauerstoffarmes Wasser strömt aus den Kiemen.","out"],["Wasser mit Kohlenstoffdioxid wird nach außen gedrückt.","out"]] },
+    { type:"quiz", id:"b6", title:"Fragen zur Atmung", questions:[
+      { t:"open", q:"Womit atmen Fische?", keys:[["kieme"]], muster:"Mit Kiemen." },
+      { t:"mc", q:"Woher nehmen Fische ihren Sauerstoff?", opts:["Aus der Luft über dem Wasser","Aus dem Wasser – es ist darin gelöst","Aus ihrer Nahrung","Aus der Schwimmblase"], a:1 },
+      { t:"open", q:"Wo befinden sich die Kiemen?", keys:[["kopf"]], muster:"An beiden Seiten hinter dem Kopf." },
+      { t:"mc", q:"Was passiert, wenn der Fisch sein Maul öffnet?", opts:["Die Kiemendeckel öffnen sich","Sauerstoffreiches Wasser strömt in die Kiemen","Wasser strömt aus den Kiemen","Der Fisch hört auf zu atmen"], a:1 },
+      { t:"open", q:"Sind die Kiemendeckel beim Einströmen geöffnet oder geschlossen?", keys:[["geschlossen","zu"]], muster:"Geschlossen." },
+      { t:"mc", q:"Welches Gas gibt der Fisch über die Kiemen an das Wasser ab?", opts:["Sauerstoff","Kohlenstoffdioxid","Stickstoff","Wasserdampf"], a:1 },
+      { t:"open", q:"Wie nennt man den Vorgang, bei dem Sauerstoff ins Blut gelangt und Kohlenstoffdioxid an das Wasser abgegeben wird?", keys:[["gasaustausch"]], muster:"Gasaustausch." },
+      { t:"mc", q:"Wie ist das Wasser, das beim Ausstoßen aus den Kiemen strömt?", opts:["Sauerstoffreich","Sauerstoffarm","Salzig","Warm"], a:1 },
+      { t:"open", q:"Was ist beim Atmen anders als bei uns Menschen? Nenne einen Unterschied.", keys:[["kieme","wasser","gleichzeitig","lunge"]], muster:"Fische atmen mit Kiemen statt mit einer Lunge und nehmen den Sauerstoff aus dem Wasser. Sie können gleichzeitig ein- und ausatmen." },
+      { t:"mc", q:"Was nimmt das Blut in den Kiemenblättchen auf?", opts:["Sauerstoff","Kohlenstoffdioxid","Wasser","Nahrung"], a:0 }
+    ]},
+    { type:"quiz", id:"b7", title:"Bau der Kiemen", questions:[
+      { t:"open", q:"Woraus bestehen die Kiemen? Nenne die zwei Teile.", keys:[["bogen","boegen"],["blaettchen","blattchen"]], muster:"Aus knöchernen Kiemenbögen und vielen Kiemenblättchen." },
+      { t:"mc", q:"Wie viele Kiemenblättchen sitzen an den Kiemenbögen?", opts:["Eins","Zwei","Hunderte","Gar keine"], a:2 },
+      { t:"open", q:"Was verläuft in den Kiemenblättchen?", keys:[["blut"]], muster:"Blutgefäße – die Kiemenblättchen sind stark durchblutet." },
+      { t:"mc", q:"Warum sind die Kiemenblättchen hauchdünn?", opts:["Damit sie leicht sind","Damit der Sauerstoff leicht ins Blut gelangt","Damit sie schön aussehen","Damit sie nicht schmutzig werden"], a:1 },
+      { t:"open", q:"Was schützt die empfindlichen Kiemen?", keys:[["kiemendeck","deckel"]], muster:"Die harten Kiemendeckel." },
+      { t:"mc", q:"Warum sind viele Kiemenblättchen übereinandergestapelt?", opts:["Damit die Fläche groß wird und viel Sauerstoff aufgenommen werden kann","Damit der Fisch schwerer wird","Damit Wasser nicht hindurchfließt","Damit der Fisch besser sieht"], a:0 },
+      { t:"open", q:"Wie heißt das Prinzip, wenn viele dünne Blättchen zusammen eine große Fläche bilden?", keys:[["oberflaechenvergroesser","oberflaech","oberflach"]], muster:"Oberflächenvergrößerung." },
+      { t:"mc", q:"Aus welchem Material sind die Kiemenbögen?", opts:["Aus Knochen (knöchern)","Aus Schuppen","Aus Schleim","Aus Gas"], a:0 }
+    ]},
+    { type:"label", id:"b8", title:"Beschrifte den Fischkopf – ohne Hilfe", diagram:"gills", state:"in", mode:"write" },
+    { type:"write", id:"b9", title:"Beschreibe das Ein- und Ausatmen", prompt:"Beschreibe das Ein- und Ausatmen des Fisches. Beachte dabei das Maul und die Kiemendeckel.", keywords:["Maul geöffnet","Kiemendeckel geschlossen","sauerstoffreiches Wasser","Kiemenblättchen","Maul geschlossen","Kiemendeckel geöffnet","sauerstoffarmes Wasser"],
+      muster:"Beim Einatmen öffnet der Fisch sein Maul. Die Kiemendeckel sind dabei geschlossen. Sauerstoffreiches Wasser strömt durch die Mundhöhle an den Kiemenblättchen vorbei und der Sauerstoff gelangt ins Blut. Beim Ausatmen schließt der Fisch sein Maul und die Kiemendeckel öffnen sich. Das sauerstoffarme Wasser mit dem Kohlenstoffdioxid wird an der Seite des Kopfes nach außen gedrückt." }
+  ],
+  cards: [
+    ["Kiemen", "Atmungsorgane der Fische, an beiden Seiten hinter dem Kopf."],
+    ["Kiemendeckel", "Harte Deckel, die die Kiemen schützen. Sie lassen sich öffnen und schließen."],
+    ["Kiemenbogen", "Knöcherner Bogen, an dem die Kiemenblättchen befestigt sind."],
+    ["Kiemenblättchen", "Hunderte hauchdünne, stark durchblutete Blättchen – hier gelangt der Sauerstoff ins Blut."],
+    ["Mundhöhle", "Durch sie strömt das Wasser zu den Kiemen, wenn der Fisch das Maul öffnet."],
+    ["Kiemenhöhle", "Der Raum bei den Kiemen unter dem Kiemendeckel."],
+    ["Einströmen", "Maul offen, Kiemendeckel geschlossen – sauerstoffreiches Wasser strömt in die Kiemen."],
+    ["Ausstoßen", "Maul geschlossen, Kiemendeckel geöffnet – sauerstoffarmes Wasser strömt hinaus."],
+    ["Gasaustausch", "Sauerstoff geht vom Wasser ins Blut, Kohlenstoffdioxid vom Blut ins Wasser."],
+    ["Kohlenstoffdioxid", "Gas, das der Fisch über die Kiemen an das Wasser abgibt."],
+    ["Oberflächenvergrößerung", "Viele dünne Kiemenblättchen ergeben eine riesige Fläche – so kann viel Sauerstoff aufgenommen werden."]
+  ],
+  test: [
+    { t:"open", q:"Womit atmen Fische?", keys:[["kieme"]], muster:"Mit Kiemen." },
+    { t:"open", q:"Woraus nehmen Fische den Sauerstoff auf?", keys:[["wasser"]], muster:"Aus dem Wasser (gelöster Sauerstoff)." },
+    { t:"open", q:"Was ist beim Ausstoßen geöffnet: das Maul oder die Kiemendeckel?", keys:[["kiemendeck","deckel"]], muster:"Die Kiemendeckel (das Maul ist geschlossen)." },
+    { t:"open", q:"Wie heißt der Vorgang, bei dem Sauerstoff und Kohlenstoffdioxid ausgetauscht werden?", keys:[["gasaustausch"]], muster:"Gasaustausch." },
+    { t:"open", q:"Woran sind die Kiemenblättchen befestigt?", keys:[["kiemenbog","bogen","boegen"]], muster:"An den knöchernen Kiemenbögen." },
+    { t:"mc", q:"Was gilt beim Einströmen?", opts:["Maul offen, Kiemendeckel geschlossen","Maul geschlossen, Kiemendeckel offen","Maul und Kiemendeckel offen","Maul und Kiemendeckel geschlossen"], a:0 },
+    { t:"mc", q:"Welches Wasser strömt in die Kiemen?", opts:["Sauerstoffarmes","Sauerstoffreiches","Wasser ohne Sauerstoff","Salzwasser"], a:1 },
+    { t:"mc", q:"Was wird vom Blut an das Wasser abgegeben?", opts:["Sauerstoff","Kohlenstoffdioxid","Nährstoffe","Schleim"], a:1 },
+    { t:"mc", q:"Warum sind die Kiemenblättchen stark durchblutet?", opts:["Damit viel Sauerstoff ins Blut aufgenommen werden kann","Damit der Fisch rot aussieht","Damit sie warm bleiben","Damit sie nicht brechen"], a:0 },
+    { t:"mc", q:"Was stimmt?", opts:["Fische haben eine Lunge","Fische atmen nur an der Wasseroberfläche","Fische können gleichzeitig ein- und ausatmen","Fische atmen durch die Schuppen"], a:2 }
+  ]
+},
+// ================================================================ 3
+{
+  id: "schwimmblase", emoji: "🎈", color: "#7a5cc4", title: "Die Schwimmblase",
+  short: "Steigen, schweben und sinken",
+  learn: `
+  <div class="box def">Wie schaffen es Fische, sich im Wasser nach oben oder unten zu bewegen? Die meisten Fische haben dafür eine <b>Schwimmblase</b>. Sie befindet sich im Körper und ist <b>mit Gas gefüllt</b>.</div>
+  <p>Bei der Forelle liegt die Schwimmblase <b>direkt unter der Wirbelsäule</b>. Es ist ein mit Gas gefüllter Sack.</p>
+  <div class="dg" data-d="fishBladder"></div>
+
+  <h3>So funktioniert die Schwimmblase</h3>
+  <p>Je nach Bedarf können die Fische ihre Schwimmblase mit Gas <b>füllen</b> oder <b>entleeren</b>. Die Gase gelangen <b>über das Blut</b> in die Schwimmblase und so auch wieder hinaus. Mit der Schwimmblase können Fische also entscheiden, in welcher Wassertiefe sie schwimmen wollen.</p>
+  <div data-w="bladder"></div>
+  <table class="tbl fintbl">
+    <tr><th>Der Fisch will …</th><th>Was passiert mit der Schwimmblase?</th></tr>
+    <tr><td>⬆ steigen</td><td>Sie füllt sich mit Gas und wird <b>größer</b>. Der Fisch bekommt <b>Auftrieb</b>.</td></tr>
+    <tr><td>↔ schweben</td><td>Die Gasmenge bleibt <b>gleich</b>.</td></tr>
+    <tr><td>⬇ sinken</td><td>Gas wird aus der Schwimmblase entlassen (an das Blut abgegeben). Sie wird <b>kleiner</b>.</td></tr>
+  </table>
+  <p>Außerdem dient die Schwimmblase der <b>Lagestabilisierung</b>: Der Fisch liegt so immer aufrecht im Wasser.</p>
+  <p class="small">Im Buch steht außerdem: Je tiefer der Fisch schwimmt, desto höher ist der Schweredruck des Wassers. In manchen Texten steht „Luft“ statt „Gas“ – gemeint ist dasselbe.</p>
+
+  <h3>Der Modellversuch</h3>
+  <p>Im Buch gibt es einen Modellversuch zur Schwimmblase:</p>
+  <ul>
+    <li><b>Material:</b> eine mit Wasser gefüllte Plastikflasche, ein Luftballon, ein Gummischlauch und ein Gefäß mit Wasser.</li>
+    <li><b>A:</b> Die Flasche ist mit Wasser gefüllt und liegt unten im Gefäß.</li>
+    <li><b>B:</b> Man pustet durch den Schlauch Luft hinein. Die Luft verdrängt das Wasser – die Flasche <b>steigt nach oben</b>.</li>
+    <li>Damit die Flasche in halber Höhe <b>schwebt</b>, muss man genau so viel Luft hineinpusten (oder wieder herauslassen), bis sie weder steigt noch sinkt.</li>
+  </ul>
+  <details class="check"><summary>Was im Modell wofür steht (mögliche Lösung)</summary>
+    <p>Plastikflasche = Körper des Fisches · Luft im Luftballon bzw. in der Flasche = Gas in der Schwimmblase · Gummischlauch = Weg, auf dem das Gas hinein- und hinausgelangt (beim Fisch: über das Blut) · Gefäß mit Wasser = Gewässer, in dem der Fisch lebt.</p>
+    <p>Das Modell zeigt nicht alles: Beim Fisch kommt das Gas aus dem Blut und nicht von außen. Und die Lagestabilisierung zeigt das Modell auch nicht.</p>
+  </details>`,
+  practice: [
+    { type:"sort", id:"c1", title:"Steigen, schweben oder sinken?", prompt:"Ordne jeden Satz zu: Steigt, schwebt oder sinkt der Fisch?",
+      cats:[["up","⬆ steigen"],["keep","↔ schweben"],["down","⬇ sinken"]],
+      items:[["Die Schwimmblase füllt sich mit Gas.","up"],["Die Schwimmblase wird größer.","up"],["Gas gelangt aus dem Blut in die Schwimmblase.","up"],["Die Gasmenge bleibt gleich.","keep"],["Der Fisch bleibt in seiner Wassertiefe.","keep"],["Gas wird aus der Schwimmblase entlassen.","down"],["Die Schwimmblase wird kleiner.","down"],["Die Schwimmblase gibt Gas an das Blut ab.","down"]] },
+    { type:"pick", id:"c2", title:"Lückentext: sinken, steigen, schweben", prompt:"Wie auf dem Arbeitsblatt: Tippe das passende Wort an.", lines:[
+      "Um zu {sinken|*steigen|schweben}, füllt sich die Schwimmblase mit Gas.",
+      "Um zu {sinken|steigen|*schweben}, bleibt die Gasmenge gleich.",
+      "Um zu {*sinken|steigen|schweben}, wird Gas aus der Schwimmblase entlassen."
+    ]},
+    { type:"pick", id:"c3", title:"Wie groß ist die Schwimmblase?", prompt:"Wie auf dem Arbeitsblatt: Welche Größe hat die Schwimmblase bei den drei Fischen?", lines:[
+      "Der Fisch, der steigt, hat eine {*große|mittlere|kleine} Schwimmblase.",
+      "Der Fisch, der schwebt, hat eine {große|*mittlere|kleine} Schwimmblase.",
+      "Der Fisch, der sinkt, hat eine {große|mittlere|*kleine} Schwimmblase."
+    ]},
+    { type:"quiz", id:"c4", title:"Fragen zur Schwimmblase", questions:[
+      { t:"open", q:"Womit ist die Schwimmblase gefüllt?", keys:[["=gas","gas","luft"]], muster:"Mit Gas." },
+      { t:"mc", q:"Wo liegt die Schwimmblase bei der Forelle?", opts:["Im Kopf","Direkt unter der Wirbelsäule","In der Schwanzflosse","Außen auf der Haut"], a:1 },
+      { t:"open", q:"Was passiert mit dem Fisch, wenn sich die Schwimmblase mit Gas füllt?", keys:[["steig","oben","auftrieb","hoch"]], muster:"Er bekommt Auftrieb und steigt nach oben." },
+      { t:"mc", q:"Was passiert, wenn der Fisch Gas aus der Schwimmblase hinauslässt?", opts:["Er steigt","Er sinkt","Er schwebt","Er dreht sich um"], a:1 },
+      { t:"open", q:"Auf welchem Weg gelangt das Gas in die Schwimmblase und wieder hinaus?", keys:[["blut"]], muster:"Über das Blut." },
+      { t:"mc", q:"Was passiert mit der Schwimmblase, wenn der Fisch sinkt?", opts:["Sie wird größer","Sie wird kleiner","Sie platzt","Sie bleibt genau gleich"], a:1 },
+      { t:"open", q:"Was muss mit der Gasmenge passieren, damit der Fisch schwebt?", keys:[["gleich"]], muster:"Die Gasmenge bleibt gleich." },
+      { t:"mc", q:"Welche zweite Aufgabe hat die Schwimmblase?", opts:["Sie hilft beim Atmen","Lagestabilisierung – der Fisch liegt immer aufrecht","Sie speichert Nahrung","Sie wärmt den Fisch"], a:1 },
+      { t:"open", q:"Erkläre, warum ein Fisch in unterschiedlichen Wassertiefen schweben kann.", keys:[["gas","luft"]], muster:"Er kann die Gasmenge in seiner Schwimmblase verändern. Hat er die passende Menge Gas, bleibt die Menge gleich und er schwebt in dieser Tiefe." },
+      { t:"mc", q:"Wie viele Fische haben eine Schwimmblase?", opts:["Kein Fisch","Die meisten Fische","Nur Haie","Nur Fische im Meer"], a:1 }
+    ]},
+    { type:"sort", id:"c5", title:"Modellversuch: Was steht wofür?", prompt:"Ordne die Teile des Modellversuchs den Teilen beim Fisch zu.",
+      cats:[["koerper","Körper des Fisches"],["blase","Gas in der Schwimmblase"],["blut","Weg des Gases (beim Fisch: das Blut)"],["lebensraum","Gewässer (Lebensraum)"]],
+      items:[["Plastikflasche","koerper"],["Luft im Luftballon","blase"],["Gummischlauch","blut"],["Gefäß mit Wasser","lebensraum"]] },
+    { type:"quiz", id:"c6", title:"Fragen zum Modellversuch", questions:[
+      { t:"open", q:"Welches Material braucht man für den Modellversuch? Nenne zwei Dinge.", keys:[["flasche","ballon","schlauch","gefaess","gefass","wasser"]], min:2, muster:"Plastikflasche mit Wasser, Luftballon, Gummischlauch, Gefäß mit Wasser." },
+      { t:"mc", q:"Wo liegt die mit Wasser gefüllte Flasche am Anfang (Bild A)?", opts:["Sie schwimmt oben","Sie liegt unten im Gefäß","Sie schwebt in der Mitte","Sie liegt neben dem Gefäß"], a:1 },
+      { t:"open", q:"Was passiert mit der Flasche, wenn man durch den Schlauch Luft hineinpustet?", keys:[["steig","oben","hoch","auftrieb"]], muster:"Sie steigt nach oben." },
+      { t:"mc", q:"Wofür steht der Luftballon mit der Luft?", opts:["Für die Kiemen","Für die Schwimmblase","Für das Maul","Für die Schuppen"], a:1 },
+      { t:"open", q:"Was musst du tun, damit die Flasche in halber Höhe schwebt?", keys:[["luft","gas","puste"]], muster:"Genau so viel Luft hineinpusten (oder herauslassen), bis die Flasche weder steigt noch sinkt." },
+      { t:"mc", q:"Was zeigt der Modellversuch NICHT?", opts:["Dass Gas Auftrieb gibt","Dass mehr Gas zum Steigen führt","Dass das Gas beim Fisch aus dem Blut kommt","Dass die Flasche mit wenig Luft unten liegt"], a:2 }
+    ]},
+    { type:"write", id:"c7", title:"Beschreibe die Aufgabe der Schwimmblase", prompt:"Beschreibe mit eigenen Worten, wie der Fisch mit seiner Schwimmblase steigt, schwebt und sinkt.", keywords:["Gas","steigen","schweben","sinken","Blut","größer","kleiner"],
+      muster:"Die Schwimmblase ist mit Gas gefüllt. Will der Fisch steigen, gelangt mehr Gas über das Blut in die Schwimmblase. Sie wird größer und der Fisch bekommt Auftrieb. Will er schweben, bleibt die Gasmenge gleich. Will er sinken, gibt die Schwimmblase Gas an das Blut ab und wird kleiner. Außerdem sorgt die Schwimmblase dafür, dass der Fisch immer aufrecht im Wasser liegt." }
+  ],
+  cards: [
+    ["Schwimmblase", "Mit Gas gefüllter Sack im Körper der meisten Fische (bei der Forelle direkt unter der Wirbelsäule)."],
+    ["steigen", "Die Schwimmblase füllt sich mit Gas und wird größer – Auftrieb."],
+    ["schweben", "Die Gasmenge in der Schwimmblase bleibt gleich."],
+    ["sinken", "Gas wird aus der Schwimmblase entlassen – sie wird kleiner."],
+    ["Auftrieb", "Kraft, die den Fisch nach oben bringt, wenn die Schwimmblase mehr Gas enthält."],
+    ["Blut und Schwimmblase", "Die Gase gelangen über das Blut in die Schwimmblase und wieder hinaus."],
+    ["Lagestabilisierung", "Die Schwimmblase sorgt dafür, dass der Fisch immer aufrecht im Wasser liegt."],
+    ["Modellversuch", "Flasche mit Wasser, Luftballon, Schlauch, Gefäß: Pustet man Luft hinein, steigt die Flasche."]
+  ],
+  test: [
+    { t:"open", q:"Womit ist die Schwimmblase gefüllt?", keys:[["=gas","gas","luft"]], muster:"Mit Gas." },
+    { t:"open", q:"Was passiert mit dem Fisch, wenn mehr Gas in die Schwimmblase gelangt?", keys:[["steig","oben","auftrieb","hoch"]], muster:"Er steigt nach oben (Auftrieb)." },
+    { t:"open", q:"Wie bleibt der Fisch in einer bestimmten Wassertiefe (schwebt)?", keys:[["gleich"]], muster:"Die Gasmenge in der Schwimmblase bleibt gleich." },
+    { t:"open", q:"Worüber gelangt das Gas in die Schwimmblase?", keys:[["blut"]], muster:"Über das Blut." },
+    { t:"open", q:"Was passiert im Modellversuch mit der Flasche, wenn Luft hineingepustet wird?", keys:[["steig","oben","hoch"]], muster:"Sie steigt nach oben." },
+    { t:"mc", q:"Der Fisch will sinken. Was passiert?", opts:["Die Schwimmblase füllt sich mit Gas","Gas wird aus der Schwimmblase entlassen","Die Gasmenge bleibt gleich","Die Kiemendeckel öffnen sich"], a:1 },
+    { t:"mc", q:"Die Schwimmblase wird größer. Was macht der Fisch?", opts:["Er sinkt","Er steigt","Er schwebt","Er atmet aus"], a:1 },
+    { t:"mc", q:"Wo liegt die Schwimmblase der Forelle?", opts:["Direkt unter der Wirbelsäule","Im Kopf","In der Rückenflosse","Hinter dem Auge"], a:0 },
+    { t:"mc", q:"Wofür sorgt die Schwimmblase außerdem?", opts:["Dass der Fisch immer aufrecht im Wasser liegt","Dass der Fisch schneller schwimmt","Dass der Fisch besser sieht","Dass der Fisch Eier legt"], a:0 },
+    { t:"mc", q:"Welcher Fisch hat die kleinste Schwimmblase?", opts:["Der Fisch, der steigt","Der Fisch, der schwebt","Der Fisch, der sinkt","Alle gleich"], a:2 }
+  ]
+},
+// ================================================================ 4
+{
+  id: "fortpflanzung", emoji: "🥚", color: "#e0793a", title: "Fortpflanzung",
+  short: "Laichen, Befruchtung und Entwicklung",
+  learn: `
+  <div class="box def">Bei der Fortpflanzung der Fische reifen im <b>Weibchen</b> sehr viele <b>Fischeier</b> heran. Das Weibchen legt die Eier auf Wasserpflanzen oder auf den Wassergrund ab. Diesen Vorgang nennt man <b>Laichen</b>. Die unbefruchteten Fischeier heißen <b>Laich</b>.</div>
+  <p>Wie viele Eier es sind, hängt von der Fischart ab: Im Arbeitsheft steht „bis zu einer Million“. Das Forellenweibchen legt bis zu 1500 Eier ab.</p>
+
+  <h3>Die Befruchtung</h3>
+  <p>Im Anschluss <b>besamt das Männchen die Eier</b>: Es gibt sein Sperma, eine milchige Flüssigkeit, über den Eiern ab. Die Spermienzellen darin „schwimmen“ zu den Eiern und befruchten sie. Weil das <b>außerhalb des Körpers</b> des Weibchens passiert, spricht man von <b>äußerer Befruchtung</b>. Die Fische müssen sich dabei nicht berühren.</p>
+  <div class="box tip">🐟 <b>Die Forelle:</b> Mit der Schwanzflosse schlägt das Forellenweibchen mehrmals ins Bachbett. In diese Grube legt es seine Eier. Bei der Paarung schwimmen Weibchen und Männchen ganz dicht zusammen – so treffen die Spermienzellen die Eier. Nach der Befruchtung bedeckt das Weibchen die Eier mit Kies und überlässt sie sich selbst.</div>
+
+  <h3>Die Entwicklung der Forelle</h3>
+  <div class="dg" data-d="cycle"></div>
+  <ol>
+    <li><b>Paarung und Laichen:</b> Das Weibchen legt den Laich ab, das Männchen gibt die Spermienflüssigkeit dazu.</li>
+    <li><b>Befruchtete Eizelle:</b> Eizelle und Spermienzelle verschmelzen. Das nennt man Befruchtung.</li>
+    <li><b>Embryo:</b> Im befruchteten Ei entwickelt sich ein Embryo.</li>
+    <li><b>Larve:</b> Nach einigen Wochen (bei der Forelle nach etwa zwei Monaten) schlüpfen die <b>Larven</b>. Sie sind fast durchsichtig und nur wenige Millimeter groß. Sie ernähren sich zuerst von den Nährstoffen im <b>Dottersack</b> an ihrer Bauchseite. Der Dottersack wird dadurch nach und nach aufgebraucht und kleiner. Die Larven verstecken sich zwischen den Kieselsteinen, damit sie nicht von Fressfeinden gefressen werden.</li>
+    <li><b>Jungforelle:</b> Wenn der Dottersack fast aufgebraucht ist, verlässt sie das Bachbett und sucht im offenen Wasser nach Nahrung, zum Beispiel kleinen Wassertieren. Am Ende des ersten Jahres ist sie etwa 10 bis 12 cm groß.</li>
+    <li><b>Erwachsene Forelle:</b> Nach ungefähr drei Jahren (im Buch: zwei bis vier Jahre) ist sie etwa 30 cm groß und <b>geschlechtsreif</b>. Jetzt kann sie sich selbst fortpflanzen.</li>
+  </ol>
+  <p class="small">Die Zeitangaben sind im Heft und im Buch etwas unterschiedlich. Merk dir: Die Larven schlüpfen nach einigen Wochen; geschlechtsreif sind Fische nach ungefähr drei Jahren.</p>
+
+  <h3>Wichtige Begriffe</h3>
+  <table class="tbl fintbl">
+    <tr><td>Laich</td><td>unbefruchtete Fischeier</td></tr>
+    <tr><td>Eizelle</td><td>weibliche Geschlechtszelle</td></tr>
+    <tr><td>Spermienzelle</td><td>männliche Geschlechtszelle</td></tr>
+    <tr><td>Zygote</td><td>befruchtete Eizelle</td></tr>
+    <tr><td>Paarung</td><td>Weibchen und Männchen treffen sich zur Abgabe der Geschlechtszellen</td></tr>
+    <tr><td>äußere Befruchtung</td><td>Befruchtung außerhalb des Körpers</td></tr>
+    <tr><td>geschlechtliche Fortpflanzung</td><td>Fortpflanzung durch Geschlechtszellen</td></tr>
+    <tr><td>Larve</td><td>Entwicklungsstadium eines Fisches</td></tr>
+  </table>
+
+  <div class="box tip">💡 <b>Warum so viele Eier?</b> Die Eier und Larven werden allein gelassen und viele davon werden gefressen. Wenn das Weibchen sehr viele Eier legt, überleben trotzdem genug, damit neue Fische heranwachsen.</div>
+  <div class="box def">🦈 Es gibt auch Fische, die ihre Nachkommen <b>lebend gebären</b>, zum Beispiel der <b>Weiße Hai</b>. Wenn die Haijungen geboren werden, sind sie sofort selbstständig überlebensfähig.</div>`,
+  practice: [
+    { type:"sort", id:"d1", title:"Richtig oder falsch?", prompt:"Wie auf dem Arbeitsblatt: Ist die Aussage richtig oder falsch?",
+      cats:[["r","✅ Richtig"],["f","❌ Falsch"]],
+      items:[["Bei den Fischen findet eine äußere Befruchtung statt.","r"],["Fische müssen sich zur Fortpflanzung berühren.","f"],["Das Ablegen der Eier durch das Weibchen nennt man Laichen.","r"],["Das Männchen verteilt sein Sperma über die Eier, nachdem das Weibchen sie abgelegt hat.","r"],["Das Männchen legt die Eier ab.","f"],["Die Larven ernähren sich zuerst vom Dottersack.","r"],["Fische sind schon nach wenigen Wochen geschlechtsreif.","f"],["Der Weiße Hai bringt lebende Junge zur Welt.","r"]] },
+    { type:"order", id:"d2", title:"Bringe die Sätze in die richtige Reihenfolge", prompt:"Wie auf dem Arbeitsblatt: Tippe die Sätze zur Fortpflanzung in der richtigen Reihenfolge an.", items:[
+      "Das Weibchen legt viele tausende, manchmal auch bis zu einer Million Eier ab.",
+      "Das Männchen besamt die Eier, indem es sein Sperma über den Eiern verteilt. Weil dies außerhalb des Weibchens erfolgt, spricht man von äußerer Befruchtung.",
+      "Die Fischlarven schlüpfen innerhalb von einigen Wochen aus den Eiern. Sie ernähren sich von den Nährstoffen im Dottersack.",
+      "Die Nachkommen sind nach etwa drei Jahren geschlechtsreif und können sich selbst fortpflanzen."
+    ]},
+    { type:"label", id:"d3", title:"Entwicklung der Forelle beschriften", diagram:"cycle", prompt:"Tippe ein Stadium an und dann die passende Nummer im Bild." },
+    { type:"order", id:"d4", title:"Vom Ei zur Forelle", prompt:"Tippe die Stadien der Forelle in der richtigen Reihenfolge an.", items:["Paarung und Laichen","befruchtete Eizelle","Embryo im Ei","Larve mit Dottersack","Jungforelle","erwachsene Forelle"] },
+    { type:"sort", id:"d5", title:"Begriffe verbinden", prompt:"Tippe einen Begriff an und dann die passende Erklärung.",
+      cats:[["laich","unbefruchtete Fischeier"],["zyg","befruchtete Eizelle"],["aeuss","Befruchtung außerhalb des Körpers"],["geschl","Fortpflanzung durch Geschlechtszellen"],["larve","Entwicklungsstadium eines Fisches"],["paar","Weibchen und Männchen treffen sich zur Abgabe der Geschlechtszellen"],["sperm","männliche Geschlechtszelle"],["ei","weibliche Geschlechtszelle"]],
+      items:[["Laich","laich"],["Zygote","zyg"],["äußere Befruchtung","aeuss"],["geschlechtliche Fortpflanzung","geschl"],["Larve","larve"],["Paarung","paar"],["Spermienzelle","sperm"],["Eizelle","ei"]] },
+    { type:"quiz", id:"d6", title:"Fragen zur Fortpflanzung", questions:[
+      { t:"open", q:"Wie nennt man das Ablegen der Eier durch das Weibchen?", keys:[["laich"]], muster:"Laichen." },
+      { t:"mc", q:"Wo legt das Weibchen die Eier ab?", opts:["In einem Nest an Land","Auf Wasserpflanzen oder auf den Wassergrund","Im Maul des Männchens","An der Wasseroberfläche in der Luft"], a:1 },
+      { t:"open", q:"Was macht das Männchen nach dem Laichen?", keys:[["sperma","samen","besamt","spermi","milch"]], muster:"Es gibt sein Sperma über den Eiern ab und besamt sie so." },
+      { t:"mc", q:"Warum spricht man bei Fischen von äußerer Befruchtung?", opts:["Weil die Befruchtung außerhalb des Körpers des Weibchens stattfindet","Weil die Fische draußen an Land sind","Weil das Männchen außen Schuppen hat","Weil die Eier eine harte Schale haben"], a:0 },
+      { t:"open", q:"Wie nennt man die unbefruchteten Fischeier?", keys:[["laich"]], muster:"Laich." },
+      { t:"mc", q:"Wie viele Eier kann ein Fischweibchen laut Arbeitsheft ablegen?", opts:["Genau eins","Etwa zehn","Bis zu einer Million","Höchstens hundert"], a:2 },
+      { t:"open", q:"Wie heißt die weibliche Geschlechtszelle?", keys:[["eizelle"]], muster:"Eizelle." },
+      { t:"mc", q:"Wie heißt die männliche Geschlechtszelle?", opts:["Eizelle","Spermienzelle","Dottersack","Larve"], a:1 },
+      { t:"open", q:"Welcher Fisch bringt seine Jungen lebend zur Welt? Nenne ein Beispiel aus dem Heft.", keys:[["hai"]], muster:"Der Weiße Hai." },
+      { t:"mc", q:"Was ist eine Zygote?", opts:["Eine unbefruchtete Eizelle","Eine befruchtete Eizelle","Eine junge Forelle","Ein Teil der Kieme"], a:1 }
+    ]},
+    { type:"quiz", id:"d7", title:"Fragen zur Entwicklung der Forelle", questions:[
+      { t:"open", q:"Was entwickelt sich im befruchteten Ei?", keys:[["embryo"]], muster:"Ein Embryo." },
+      { t:"mc", q:"Wie macht das Forellenweibchen die Grube für die Eier?", opts:["Mit dem Maul","Es schlägt mit der Schwanzflosse ins Bachbett","Mit den Brustflossen","Es sucht ein Loch im Stein"], a:1 },
+      { t:"open", q:"Wie heißen die Jungtiere, die aus den Eiern schlüpfen?", keys:[["larve"]], muster:"Larven." },
+      { t:"mc", q:"Wovon ernähren sich die Larven zuerst?", opts:["Von kleinen Wassertieren","Von Wasserpflanzen","Von den Nährstoffen im Dottersack","Von anderen Larven"], a:2 },
+      { t:"open", q:"Warum wird der Dottersack während der Entwicklung immer kleiner?", keys:[["naehrstoff","nahrung","aufgebraucht","verbraucht","ernaehr","isst","frisst"]], muster:"Die Larve ernährt sich von seinen Nährstoffen – er wird nach und nach aufgebraucht." },
+      { t:"mc", q:"Warum schwimmt die Larve zwischen den Kieselsteinen?", opts:["Damit sie nicht von Fressfeinden entdeckt wird","Weil es dort wärmer ist","Weil sie dort atmen kann","Weil sie Steine frisst"], a:0 },
+      { t:"open", q:"Nach wie vielen Jahren sind Fische ungefähr geschlechtsreif?", keys:[["drei","zwei","vier","3","2","4"]], muster:"Nach ungefähr drei Jahren (Forelle: zwei bis vier Jahre)." },
+      { t:"mc", q:"Was macht die Jungforelle, wenn der Dottersack fast aufgebraucht ist?", opts:["Sie bleibt im Ei","Sie verlässt das Bachbett und sucht im offenen Wasser nach Nahrung","Sie legt sofort Eier","Sie verfällt in Kältestarre"], a:1 }
+    ]},
+    { type:"label", id:"d8", title:"Entwicklung der Forelle – ohne Hilfe", diagram:"cycle", mode:"write" },
+    { type:"write", id:"d9", title:"Von der Larve zur erwachsenen Forelle", prompt:"Beschreibe die Entwicklung der Forelle von der Larve zur erwachsenen Forelle.", keywords:["Larve","Dottersack","Kieselsteine","Jungforelle","Nahrung","geschlechtsreif"],
+      muster:"Aus den befruchteten Eiern schlüpfen die Larven. Sie sind fast durchsichtig und nur wenige Millimeter groß. Zuerst ernähren sie sich von ihrem Dottersack und verstecken sich zwischen den Kieselsteinen vor Fressfeinden. Wenn der Dottersack fast aufgebraucht ist, verlässt die Jungforelle das Bachbett und sucht im offenen Wasser nach Nahrung. Nach ungefähr drei Jahren ist die Forelle erwachsen und geschlechtsreif. Dann kann sie sich selbst fortpflanzen." }
+  ],
+  cards: [
+    ["Laichen", "Das Weibchen legt die Eier auf Wasserpflanzen oder auf den Wassergrund ab."],
+    ["Laich", "Die unbefruchteten Fischeier."],
+    ["äußere Befruchtung", "Das Männchen gibt sein Sperma über die Eier – die Befruchtung passiert außerhalb des Körpers des Weibchens."],
+    ["Eizelle", "Weibliche Geschlechtszelle."],
+    ["Spermienzelle", "Männliche Geschlechtszelle."],
+    ["Zygote", "Befruchtete Eizelle."],
+    ["Embryo", "Entwickelt sich im befruchteten Ei."],
+    ["Larve", "Jungtier, das aus dem Ei schlüpft. Fast durchsichtig, wenige Millimeter groß."],
+    ["Dottersack", "Nährstoffvorrat an der Bauchseite der Larve – wird nach und nach aufgebraucht."],
+    ["Jungforelle", "Verlässt das Bachbett, wenn der Dottersack fast aufgebraucht ist, und sucht selbst Nahrung."],
+    ["geschlechtsreif", "Nach ungefähr drei Jahren kann der Fisch sich selbst fortpflanzen."],
+    ["lebend gebären", "Manche Fische, z. B. der Weiße Hai, bringen lebende Junge zur Welt."]
+  ],
+  test: [
+    { t:"open", q:"Wie nennt man das Ablegen der Eier?", keys:[["laich"]], muster:"Laichen." },
+    { t:"open", q:"Was entwickelt sich im befruchteten Ei?", keys:[["embryo"]], muster:"Ein Embryo." },
+    { t:"open", q:"Wie heißt das Jungtier, das aus dem Ei schlüpft?", keys:[["larve"]], muster:"Larve." },
+    { t:"open", q:"Wovon ernähren sich die Larven zuerst?", keys:[["dotter"]], muster:"Von den Nährstoffen im Dottersack." },
+    { t:"open", q:"Erkläre, was „äußere Befruchtung“ bedeutet.", keys:[["ausserhalb","aussen","draussen","im wasser","nicht im"]], muster:"Die Eier werden außerhalb des Körpers des Weibchens befruchtet – im Wasser." },
+    { t:"mc", q:"Wer legt die Eier ab?", opts:["Das Männchen","Das Weibchen","Beide zusammen","Die Larve"], a:1 },
+    { t:"mc", q:"Müssen sich Fische zur Fortpflanzung berühren?", opts:["Ja, immer","Nein","Nur im Winter","Nur Forellen"], a:1 },
+    { t:"mc", q:"Was ist Laich?", opts:["Befruchtete Eier","Unbefruchtete Fischeier","Junge Fische","Das Sperma des Männchens"], a:1 },
+    { t:"mc", q:"Nach etwa wie vielen Jahren sind Fische geschlechtsreif?", opts:["Nach einer Woche","Nach etwa drei Jahren","Nach zehn Jahren","Nach einem Monat"], a:1 },
+    { t:"mc", q:"Welcher Fisch bringt lebende Junge zur Welt?", opts:["Die Forelle","Der Weiße Hai","Der Karpfen","Kein Fisch"], a:1 }
+  ]
+}
+];
+
+// ================= GROSSER ABSCHLUSSTEST =================
+const FINAL_EXAM = {
+  minutes: 35,
+  grades: [[96,1,"sehr gut"],[80,2,"gut"],[60,3,"befriedigend"],[45,4,"ausreichend"],[16,5,"mangelhaft"],[0,6,"ungenügend"]],
+  sections: [
+  { title:"Aufbau und Flossen", emoji:"🐟", tasks:[
+    { t:"label", pts:5, q:"Schreibe zu jeder Nummer den Namen der Flosse.", diagram:"fish", items:["ruecken","schwanz","after","bauch","brust"] },
+    { t:"open", pts:3, q:"Nenne die drei Körperabschnitte des Fisches.", keys:[["kopf"],["rumpf","koerper"],["schwanz"]], muster:"Kopf, Rumpf und Schwanz." },
+    { t:"mc", pts:1, q:"Welche Flosse ist der Hauptantrieb?", opts:["Rückenflosse","Brustflosse","Schwanzflosse","Afterflosse"], a:2 },
+    { t:"open", pts:2, q:"Welche zwei Flossenarten dienen zum Lenken (Steuern)?", keys:[["brust"],["bauch"]], muster:"Brustflossen und Bauchflossen." },
+    { t:"mc", pts:1, q:"Wofür sind Rückenflosse und Afterflosse zuständig?", opts:["Antrieb","Gleichgewicht","Atmung","Steuerung"], a:1 },
+    { t:"open", pts:1, q:"Wie heißt das Sinnesorgan, mit dem Fische kleinste Bewegungen im Wasser wahrnehmen?", keys:[["seitenlini"]], muster:"Das Seitenlinienorgan." },
+    { t:"mc", pts:1, q:"Wozu führen die Poren des Seitenlinienorgans?", opts:["Zu den Kiemen","Zu Sinneszellen unter der Haut","Zur Schwimmblase","Zu den Augen"], a:1 },
+    { t:"open", pts:1, q:"Wegen welcher Körperform gleiten Fische ohne viel Widerstand durchs Wasser?", keys:[["stromlini","spindel"]], muster:"Wegen ihrer stromlinienförmigen (spindelförmigen) Gestalt." },
+    { t:"mc", pts:1, q:"Wie sind die Schuppen angeordnet?", opts:["Dachziegelartig, entgegen der Schwimmrichtung","Nebeneinander wie Fliesen","In Schwimmrichtung nach vorn","Nur am Bauch"], a:0 },
+    { t:"open", pts:1, q:"Welchen Vorteil hat die Schleimschicht auf den Schuppen?", keys:[["reibung","widerstand","gleit","rutsch"]], muster:"Weniger Reibung – weniger Wasserwiderstand." },
+    { t:"mc", pts:1, q:"Warum kann die Forelle gut nach vorn und hinten sehen?", opts:["Sie hat vier Augen","Ihre Augen sitzen seitlich am Kopf","Sie dreht den Kopf","Mit dem Seitenlinienorgan"], a:1 },
+    { t:"open", pts:1, q:"Was passiert mit Fischen im Winter am Grund des Gewässers?", keys:[["kaeltestarr","starre","starr"]], muster:"Sie verfallen in eine Kältestarre." },
+    { t:"mc", pts:1, q:"Fische sind wechselwarm. Das heißt:", opts:["Ihre Körpertemperatur hängt von der Wassertemperatur ab","Sie sind immer warm","Sie wechseln das Gewässer","Sie sind tagsüber warm und nachts kalt"], a:0 },
+    { t:"sort", pts:3, q:"Ordne jedem Körperteil seine Aufgabe zu.", cats:[["a","Antrieb"],["s","Steuerung"],["g","Gleichgewicht"],["sch","Schutz"]],
+      items:[["Schwanzflosse","a"],["Brustflossen","s"],["Rückenflosse","g"],["Afterflosse","g"],["Schuppen","sch"],["Kiemendeckel","sch"]] }
+  ]},
+  { title:"Atmung", emoji:"🫧", tasks:[
+    { t:"open", pts:1, q:"Womit atmen Fische?", keys:[["kieme"]], muster:"Mit Kiemen." },
+    { t:"mc", pts:1, q:"Woher nehmen Fische den Sauerstoff?", opts:["Aus der Luft","Aus dem Wasser","Aus der Schwimmblase","Aus der Nahrung"], a:1 },
+    { t:"label", pts:4, q:"Beschrifte den Fischkopf. Schreibe zu jeder Nummer den richtigen Begriff.", diagram:"gills", state:"in", items:["mund","kh","kb","kbl"] },
+    { t:"mc", pts:1, q:"Was gilt beim Einströmen?", opts:["Maul offen, Kiemendeckel geschlossen","Maul zu, Kiemendeckel offen","Beides offen","Beides geschlossen"], a:0 },
+    { t:"pick", pts:3, q:"Ausstoßen: Tippe jeweils das richtige Wort an.", lines:["{Sauerstoffreiches|*Sauerstoffarmes} Wasser strömt {in die|*aus den} Kiemen. Die Kiemendeckel sind {geschlossen|*geöffnet}."] },
+    { t:"open", pts:1, q:"Wie heißt der Vorgang, bei dem Sauerstoff ins Blut und Kohlenstoffdioxid ins Wasser gelangt?", keys:[["gasaustausch"]], muster:"Gasaustausch." },
+    { t:"mc", pts:1, q:"Welches Gas gibt der Fisch an das Wasser ab?", opts:["Sauerstoff","Kohlenstoffdioxid","Stickstoff","Helium"], a:1 },
+    { t:"order", pts:2, q:"Bringe die Atmungsvorgänge in die richtige Reihenfolge.", items:["Der Fisch öffnet sein Maul.","Wasser strömt durch die Mundhöhle zu den Kiemenblättchen.","Sauerstoff wird vom Blut aufgenommen.","Kohlenstoffdioxid wird an das Wasser abgegeben.","Der Fisch schließt sein Maul und das Wasser wird nach außen gedrückt."] },
+    { t:"open", pts:2, q:"Woraus bestehen die Kiemen? Nenne die zwei Teile.", keys:[["bogen","boegen"],["blaettchen","blattchen"]], muster:"Aus Kiemenbögen und Kiemenblättchen." },
+    { t:"mc", pts:1, q:"Warum sind die Kiemenblättchen hauchdünn und stark durchblutet?", opts:["Damit der Sauerstoff leicht ins Blut gelangt","Damit der Fisch leichter ist","Damit sie bunt aussehen","Damit kein Wasser hindurchkommt"], a:0 },
+    { t:"open", pts:1, q:"Was schützt die empfindlichen Kiemen?", keys:[["kiemendeck","deckel"]], muster:"Die Kiemendeckel." },
+    { t:"mc", pts:1, q:"Was ist beim Fisch anders als beim Menschen?", opts:["Er kann gleichzeitig ein- und ausatmen","Er atmet mit einer Lunge","Er atmet nur nachts","Er braucht keinen Sauerstoff"], a:0 }
+  ]},
+  { title:"Schwimmblase", emoji:"🎈", tasks:[
+    { t:"open", pts:1, q:"Womit ist die Schwimmblase gefüllt?", keys:[["=gas","gas","luft"]], muster:"Mit Gas." },
+    { t:"mc", pts:1, q:"Wo liegt die Schwimmblase bei der Forelle?", opts:["Direkt unter der Wirbelsäule","Im Kopf","In der Schwanzflosse","Am Maul"], a:0 },
+    { t:"pick", pts:3, q:"Lückentext: Tippe das passende Wort an.", lines:["Um zu {sinken|*steigen|schweben}, füllt sich die Schwimmblase mit Gas.","Um zu {sinken|steigen|*schweben}, bleibt die Gasmenge gleich.","Um zu {*sinken|steigen|schweben}, wird Gas aus der Schwimmblase entlassen."] },
+    { t:"open", pts:1, q:"Die Schwimmblase füllt sich mit Gas. Was passiert mit dem Fisch?", keys:[["steig","oben","auftrieb","hoch"]], muster:"Er bekommt Auftrieb und steigt." },
+    { t:"mc", pts:1, q:"Die Schwimmblase wird kleiner. Was passiert?", opts:["Der Fisch steigt","Der Fisch sinkt","Der Fisch schwebt","Nichts"], a:1 },
+    { t:"mc", pts:1, q:"Wie gelangen die Gase in die Schwimmblase?", opts:["Über das Maul","Über das Blut","Über die Schuppen","Über die Flossen"], a:1 },
+    { t:"open", pts:1, q:"Welche zweite Aufgabe hat die Schwimmblase?", keys:[["aufrecht","lage","stabil","gleichgewicht"]], muster:"Lagestabilisierung – der Fisch liegt immer aufrecht im Wasser." },
+    { t:"mc", pts:1, q:"Der Fisch schwebt. Was gilt für die Gasmenge?", opts:["Sie wird größer","Sie wird kleiner","Sie bleibt gleich","Sie ist null"], a:2 },
+    { t:"sort", pts:2, q:"Modellversuch: Ordne die Teile zu.", cats:[["k","Körper des Fisches"],["b","Gas in der Schwimmblase"],["l","Gewässer"]], items:[["Plastikflasche","k"],["Luft im Luftballon","b"],["Gefäß mit Wasser","l"]] },
+    { t:"open", pts:1, q:"Im Modellversuch pustet man Luft in die Flasche. Was passiert?", keys:[["steig","oben","hoch","auftrieb"]], muster:"Die Flasche steigt nach oben." },
+    { t:"mc", pts:1, q:"Was stimmt laut Buch?", opts:["Je tiefer, desto höher ist der Schweredruck des Wassers","Je tiefer, desto weniger Druck","Der Druck ist überall gleich","Im Wasser gibt es keinen Druck"], a:0 }
+  ]},
+  { title:"Fortpflanzung", emoji:"🥚", tasks:[
+    { t:"open", pts:1, q:"Wie nennt man das Ablegen der Eier durch das Weibchen?", keys:[["laich"]], muster:"Laichen." },
+    { t:"mc", pts:1, q:"Wie viele Eier kann ein Fischweibchen laut Arbeitsheft ablegen?", opts:["Ein paar","Etwa zehn","Bis zu einer Million","Genau hundert"], a:2 },
+    { t:"open", pts:1, q:"Erkläre: Was bedeutet äußere Befruchtung?", keys:[["ausserhalb","aussen","draussen","im wasser","nicht im"]], muster:"Die Befruchtung findet außerhalb des Körpers des Weibchens statt." },
+    { t:"sort", pts:2, q:"Richtig oder falsch?", cats:[["r","Richtig"],["f","Falsch"]], items:[["Bei Fischen findet eine äußere Befruchtung statt.","r"],["Fische müssen sich zur Fortpflanzung berühren.","f"],["Das Ablegen der Eier nennt man Laichen.","r"],["Das Männchen legt die Eier ab.","f"]] },
+    { t:"order", pts:2, q:"Bringe die Entwicklung der Forelle in die richtige Reihenfolge.", items:["befruchtete Eizelle","Embryo im Ei","Larve mit Dottersack","Jungforelle","erwachsene Forelle"] },
+    { t:"mc", pts:1, q:"Wovon ernähren sich die Larven zuerst?", opts:["Von Wasserpflanzen","Vom Dottersack","Von Insekten","Von Laich"], a:1 },
+    { t:"open", pts:1, q:"Wie heißt das Jungtier, das aus dem Ei schlüpft?", keys:[["larve"]], muster:"Larve." },
+    { t:"mc", pts:1, q:"Was entwickelt sich im befruchteten Ei?", opts:["Ein Embryo","Ein Dottersack","Eine Schwimmblase","Laich"], a:0 },
+    { t:"label", pts:3, q:"Schreibe zu jeder Nummer das Entwicklungsstadium der Forelle.", diagram:"cycle", items:["ei","embryo","larve","jung","adult"] },
+    { t:"open", pts:1, q:"Wie heißt die weibliche Geschlechtszelle?", keys:[["eizelle"]], muster:"Eizelle." },
+    { t:"mc", pts:1, q:"Welcher Fisch bringt lebende Junge zur Welt?", opts:["Forelle","Weißer Hai","Karpfen","Hering"], a:1 },
+    { t:"open", pts:1, q:"Nach ungefähr wie vielen Jahren sind Fische geschlechtsreif?", keys:[["drei","zwei","vier","3","2","4"]], muster:"Nach ungefähr drei Jahren (Forelle: zwei bis vier)." },
+    { t:"mc", pts:1, q:"Was macht das Forellenweibchen vor dem Ablegen der Eier?", opts:["Es baut ein Nest aus Pflanzen","Es schlägt mit der Schwanzflosse eine Grube ins Bachbett","Es sucht ein Schneckenhaus","Es schwimmt ins Meer"], a:1 }
+  ]}
+  ]
+};
+</script>
+<script>(function(){
+"use strict";
+// ================= Speicher =================
+const KEY = "nawi-fische-v1";
+let P = {};
+try { P = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch(e) { P = {}; }
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(P)); } catch(e) {} }
+function chP(id){ if(!P[id]) P[id] = { ex:{}, stars:0, notes:{} }; if(!P[id].notes) P[id].notes={}; return P[id]; }
+function markEx(ch, ex){ const p = chP(ch); if(!p.ex[ex]){ p.ex[ex] = true; save(); } }
+
+// ================= Hilfen =================
+const $ = (s, r=document) => r.querySelector(s);
+const el = (tag, attrs={}, html) => { const e = document.createElement(tag); for(const k in attrs){ if(k==="class") e.className=attrs[k]; else if(k.startsWith("on")) e.addEventListener(k.slice(2), attrs[k]); else e.setAttribute(k, attrs[k]); } if(html!=null) e.innerHTML = html; return e; };
+const shuffle = a => { a = a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function norm(s){
+  return String(s).toLowerCase().replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss")
+    .replace(/[^a-z0-9,\. ]+/g," ").replace(/\s+/g," ").trim();
+}
+function lev(a,b){ const m=a.length,n=b.length; if(Math.abs(m-n)>2) return 9; let prev=Array.from({length:n+1},(_,i)=>i);
+  for(let i=1;i<=m;i++){ const cur=[i]; for(let j=1;j<=n;j++){ cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1)); } prev=cur; } return prev[n]; }
+// Findet eine Alternative im Text; liefert Position oder -1
+function findAlt(ans, alt){
+  if(alt.startsWith("=")) { const a = norm(alt.slice(1)); const toks = ans.split(/[ ,\.]+/); return toks.indexOf(a) >= 0 ? Math.max(0, ans.indexOf(a)) : -1; }
+  const a = norm(alt); if(!a) return -1;
+  const i = ans.indexOf(a); if(i >= 0) return i;
+  if(a.includes(" ") || a.length < 5) return -1;
+  const tol = a.length >= 9 ? 2 : 1;
+  let pos = 0;
+  for(const w of ans.split(" ")){
+    if(w.length >= a.length - tol){
+      if(lev(w.slice(0, a.length), a) <= tol || lev(w, a) <= tol) return pos;
+      for(let k=1; k+a.length <= w.length+1 && k<=w.length-3; k++){ if(lev(w.slice(k, k+a.length), a) <= tol-0 && tol>1) return pos+k; }
+    }
+    pos += w.length + 1;
+  }
+  return -1;
+}
+function checkOpen(q, answer){
+  const ans = norm(answer);
+  if(ans.length === 0) return false;
+  if(q.min){
+    const pool = q.pool || q.keys[0];
+    const hits = new Set(); pool.forEach(a => { if(findAlt(ans, a) >= 0) hits.add(norm(a)); });
+    return hits.size >= q.min;
+  }
+  let last = -1;
+  for(const group of q.keys){
+    let best = -1;
+    for(const alt of group){ const p = findAlt(ans, alt); if(p >= 0 && (best < 0 || p < best)) best = p; }
+    if(best < 0) return false;
+    if(q.ordered){ if(best < last) return false; last = best; }
+  }
+  return true;
+}
+
+// ================= Navigation =================
+const app = $("#app");
+let current = null;
+function route(){
+  const h = (location.hash || "").replace("#","");
+  const ch = CHAPTERS.find(c => c.id === h);
+  window.scrollTo(0,0);
+  if(examTimer){ clearInterval(examTimer); examTimer = null; }
+  if(h === "abschlusstest") renderExam();
+  else if(ch) renderChapter(ch); else renderHome();
+}
+window.addEventListener("hashchange", route);
+
+function starsHtml(n){ return [1,2,3].map(i => `<span class="star ${i<=n?"on":""}">★</span>`).join(""); }
+
+function renderHome(){
+  current = null;
+  const total = CHAPTERS.reduce((s,c)=>s+3,0);
+  const got = CHAPTERS.reduce((s,c)=>s+(chP(c.id).stars||0),0);
+  app.innerHTML = `
+  <header class="hero">
+    <div class="hero-in">
+      <div class="pill">Klasse 5 · Naturwissenschaften</div>
+      <h1>NaWi-Lernwelt</h1><div class="topic">🐟 Thema: Die Fische</div>
+      <p>Lerne, übe und teste dich in ${CHAPTERS.length} Kapiteln. Für jeden Test bekommst du bis zu drei Sterne.</p>
+      <div class="total"><span>${got} von ${total} Sternen</span><div class="bar"><i style="width:${Math.round(got/total*100)}%"></i></div></div>
+    </div>
+  </header>
+  <main class="grid" id="chapters"></main>
+  <footer class="foot">Dein Fortschritt wird nur in diesem Browser gespeichert. <button class="link" id="reset">Fortschritt löschen</button></footer>`;
+  const g = $("#chapters");
+  CHAPTERS.forEach((c, i) => {
+    const p = chP(c.id); const exDone = Object.keys(p.ex).length; const exAll = c.practice.length;
+    const a = el("a", { class:"chcard", href:"#"+c.id, style:`--c:${c.color}` }, `
+      <div class="chnum">${i+1}</div><div class="chemoji">${c.emoji}</div>
+      <div class="chtxt"><b>${c.title}</b><span>${c.short}</span>
+      <div class="chmeta"><span class="stars">${starsHtml(p.stars||0)}</span><span class="exc">${exDone}/${exAll} Übungen</span></div></div>`);
+    g.appendChild(a);
+  });
+  const ex = examState(); const last = ex && ex.result;
+  const card = el("a", { class:"examcard", href:"#abschlusstest" }, `<div class="chemoji">🎓</div><div class="chtxt"><b>Großer Abschlusstest</b><span>${EXAM_TASKS.length} Aufgaben · ${FINAL_EXAM.minutes} Minuten · mit Note</span>${last?`<div class="chmeta"><span class="exc">Letztes Ergebnis: ${esc(last.name)} – Note ${last.grade} (${last.points}/${last.max} Punkte)</span></div>`:(ex&&ex.start&&!ex.done?`<div class="chmeta"><span class="exc">⏳ Test läuft gerade</span></div>`:"")}</div>`);
+  g.appendChild(card);
+  $("#reset").onclick = () => { const b = $("#reset"); if(b.dataset.sure){ P = {}; save(); renderHome(); } else { b.dataset.sure = "1"; b.textContent = "Wirklich alles löschen? Nochmal tippen."; } };
+}
+
+function renderChapter(ch){
+  current = ch;
+  const idx = CHAPTERS.indexOf(ch);
+  app.innerHTML = `
+  <div class="chhead" style="--c:${ch.color}">
+    <a class="back" href="#">← Übersicht</a>
+    <div class="chtitle"><span class="chemoji">${ch.emoji}</span><div><small>Kapitel ${idx+1}</small><h1>${ch.title}</h1></div></div>
+    <nav class="tabs" role="tablist">
+      <button data-tab="learn" class="on">📖 Lernen</button><button data-tab="practice">✏️ Üben</button><button data-tab="cards">🃏 Karten</button><button data-tab="test">🏆 Test</button>
+    </nav>
+  </div>
+  <main class="content" id="tabc" style="--c:${ch.color}"></main>
+  <div class="chnav">${idx>0?`<a href="#${CHAPTERS[idx-1].id}">← ${CHAPTERS[idx-1].title}</a>`:"<span></span>"}${idx<CHAPTERS.length-1?`<a href="#${CHAPTERS[idx+1].id}">${CHAPTERS[idx+1].title} →</a>`:""}</div>`;
+  const tabs = app.querySelectorAll(".tabs button");
+  tabs.forEach(b => b.onclick = () => { tabs.forEach(x=>x.classList.toggle("on", x===b)); showTab(ch, b.dataset.tab); });
+  showTab(ch, "learn");
+}
+
+function showTab(ch, tab){
+  const c = $("#tabc"); c.innerHTML = "";
+  if(tab === "learn") renderLearn(ch, c);
+  if(tab === "practice") renderPracticeList(ch, c);
+  if(tab === "cards") renderCards(ch, c);
+  if(tab === "test") renderTest(ch, c);
+}
+
+// ================= Lernen =================
+function renderLearn(ch, c){
+  c.innerHTML = `<article class="learn">${ch.learn}</article><div class="next"><button class="btn" id="toPractice">Weiter zum Üben ✏️</button></div>`;
+  $("#toPractice").onclick = () => app.querySelector('.tabs [data-tab="practice"]').click();
+  mountDiagrams(c);
+}
+
+// ================= Üben =================
+function renderPracticeList(ch, c){
+  const p = chP(ch.id);
+  const list = el("div", { class:"exlist" });
+  ch.practice.forEach((ex, i) => {
+    const done = p.ex[ex.id];
+    const b = el("button", { class:"exitem" + (done?" done":""), onclick:()=>openExercise(ch, ex, c) },
+      `<span class="exn">${done?"✓":i+1}</span><span class="ext"><b>${ex.title}</b><small>${exKind(ex)}</small></span><span class="go">›</span>`);
+    list.appendChild(b);
+  });
+  c.appendChild(list);
+}
+function exKind(ex){ if(ex.type==="label" && ex.mode==="write") return "Bild beschriften (schreiben)"; return ({ quiz:"Fragen – viele offene Antworten", sort:"Zuordnen", order:"Reihenfolge", label:"Bild beschriften", labelw:"Bild beschriften (schreiben)", pick:"Richtiges Wort wählen", write:"Schreibaufgabe" })[ex.type] || ""; }
+
+function exShell(ch, ex, c){
+  c.innerHTML = "";
+  const top = el("div", { class:"exhead" }, `<button class="back2">← Alle Übungen</button><h2>${ex.title}</h2>`);
+  top.querySelector("button").onclick = () => renderPracticeList(ch, (c.innerHTML="", c));
+  c.appendChild(top);
+  const body = el("div", { class:"exbody" }); c.appendChild(body);
+  return body;
+}
+function finishBox(body, ch, ex, msg){
+  markEx(ch.id, ex.id);
+  const f = el("div", { class:"finish" }, `<div class="big">🎉</div><b>${msg||"Übung geschafft!"}</b>`);
+  const again = el("button", { class:"btn ghost", onclick:()=>openExercise(ch, ex, $("#tabc")) }, "Nochmal");
+  const back = el("button", { class:"btn", onclick:()=>renderPracticeList(ch, ($("#tabc").innerHTML="", $("#tabc"))) }, "Zur nächsten Übung");
+  const row = el("div", { class:"row" }); row.append(again, back); f.appendChild(row);
+  body.appendChild(f); f.scrollIntoView({ behavior:"smooth", block:"center" });
+}
+
+function openExercise(ch, ex, c){
+  const body = exShell(ch, ex, c);
+  ({ quiz:exQuiz, sort:exSort, order:exOrder, label:exLabel, pick:exPick, write:exWrite })[ex.type](ch, ex, body);
+}
+
+// ---------- Fragen (offen + Auswahl) ----------
+function questionWidget(q, onDone){
+  const w = el("div", { class:"q" });
+  w.appendChild(el("div", { class:"qtext" }, esc(q.q)));
+  if(q.t === "mc"){
+    const opts = shuffle(q.opts.map((o,i)=>({o,i})));
+    const box = el("div", { class:"opts" });
+    opts.forEach(({o,i}) => {
+      const b = el("button", { class:"opt" }, esc(o));
+      b.onclick = () => {
+        if(w.dataset.done) return; w.dataset.done = "1";
+        const ok = i === q.a;
+        b.classList.add(ok ? "ok" : "bad");
+        if(!ok) box.querySelectorAll(".opt")[opts.findIndex(x=>x.i===q.a)].classList.add("ok");
+        w.appendChild(el("div", { class:"fb " + (ok?"ok":"bad") }, ok ? "Richtig! 👍" : "Nicht ganz – die richtige Antwort ist grün markiert."));
+        onDone(ok);
+      };
+      box.appendChild(b);
+    });
+    w.appendChild(box);
+  } else {
+    const ta = el("textarea", { rows:"2", placeholder:"Deine Antwort …", class:"ans" });
+    const btn = el("button", { class:"btn small" }, "Antwort prüfen");
+    w.append(ta, btn);
+    btn.onclick = () => {
+      if(w.dataset.done) return;
+      if(!ta.value.trim()){ ta.focus(); ta.classList.add("shake"); setTimeout(()=>ta.classList.remove("shake"), 400); return; }
+      w.dataset.done = "1"; ta.readOnly = true; btn.remove();
+      if(checkOpen(q, ta.value)){
+        w.appendChild(el("div", { class:"fb ok" }, `Richtig! 👍<div class="muster"><small>Musterlösung:</small> ${esc(q.muster)}</div>`));
+        onDone(true);
+      } else {
+        const fb = el("div", { class:"fb maybe" }, `<div class="muster"><small>Vergleiche mit der Musterlösung:</small> ${esc(q.muster)}</div><div class="self">Hast du das Gleiche gemeint?</div>`);
+        const row = el("div", { class:"row" });
+        const yes = el("button", { class:"btn small ghost" }, "✅ Ja, stimmt");
+        const no = el("button", { class:"btn small ghost" }, "❌ Nein, noch nicht");
+        yes.onclick = () => { row.remove(); fb.className = "fb ok"; fb.insertAdjacentHTML("afterbegin","Gut gemacht! 👍"); onDone(true); };
+        no.onclick = () => { row.remove(); fb.className = "fb bad"; fb.insertAdjacentHTML("afterbegin","Merk dir die Musterlösung. 💪"); onDone(false); };
+        row.append(yes, no); fb.appendChild(row); w.appendChild(fb);
+      }
+    };
+  }
+  return w;
+}
+function exQuiz(ch, ex, body){
+  const qs = shuffle(ex.questions);
+  if(ex.note) body.appendChild(el("p", { class:"note" }, ex.note));
+  let i = 0, right = 0;
+  const holder = el("div"); body.appendChild(holder);
+  const prog = el("div", { class:"prog" }); body.insertBefore(prog, holder);
+  const next = () => {
+    prog.textContent = `Frage ${Math.min(i+1, qs.length)} von ${qs.length}`;
+    if(i >= qs.length){ finishBox(body, ch, ex, `${right} von ${qs.length} richtig!`); return; }
+    const w = questionWidget(qs[i], ok => {
+      if(ok) right++;
+      const b = el("button", { class:"btn" }, i+1 < qs.length ? "Nächste Frage →" : "Fertig");
+      b.onclick = () => { b.remove(); i++; next(); };
+      w.appendChild(b);
+    });
+    holder.appendChild(w); w.scrollIntoView({ behavior:"smooth", block:"start" });
+    const t = w.querySelector("textarea"); if(t) setTimeout(()=>t.focus({preventScroll:true}), 300);
+  };
+  next();
+}
+
+// ---------- Zuordnen ----------
+function exSort(ch, ex, body){
+  body.appendChild(el("p", { class:"note" }, ex.prompt));
+  const pool = el("div", { class:"chips" });
+  const cats = el("div", { class:"cats n" + ex.cats.length });
+  let sel = null, left = ex.items.length, errors = 0;
+  const catEls = {};
+  ex.cats.forEach(([k, label]) => {
+    const ce = el("div", { class:"cat" }, `<div class="cath">${label}</div><div class="catb"></div>`);
+    ce.onclick = () => {
+      if(!sel) { ce.classList.add("nudge"); setTimeout(()=>ce.classList.remove("nudge"),300); return; }
+      if(sel.dataset.cat === k){
+        sel.classList.remove("sel"); sel.classList.add("placed"); ce.querySelector(".catb").appendChild(sel); sel.onclick = null; sel = null; left--;
+        if(left === 0) finishBox(body, ch, ex, errors===0 ? "Alles richtig zugeordnet – ohne Fehler!" : `Geschafft! (${errors} Fehlversuch${errors===1?"":"e"})`);
+      } else { errors++; sel.classList.add("wrong"); const s = sel; setTimeout(()=>s.classList.remove("wrong"), 500); }
+    };
+    catEls[k] = ce; cats.appendChild(ce);
+  });
+  shuffle(ex.items).forEach(([t, k]) => {
+    const chip = el("button", { class:"chip" }, esc(t)); chip.dataset.cat = k;
+    chip.onclick = () => { if(sel) sel.classList.remove("sel"); sel = chip === sel ? null : chip; if(sel) sel.classList.add("sel"); };
+    pool.appendChild(chip);
+  });
+  body.append(pool, cats);
+}
+
+// ---------- Reihenfolge ----------
+function exOrder(ch, ex, body){
+  body.appendChild(el("p", { class:"note" }, ex.prompt));
+  const pool = el("div", { class:"chips" });
+  const list = el("ol", { class:"olist" });
+  let n = 0, errors = 0;
+  shuffle(ex.items).forEach(t => {
+    const chip = el("button", { class:"chip" }, esc(t));
+    chip.onclick = () => {
+      if(t === ex.items[n]){ chip.remove(); list.appendChild(el("li", {}, esc(t))); n++;
+        if(n === ex.items.length) finishBox(body, ch, ex, errors===0 ? "Perfekte Reihenfolge!" : `Geschafft! (${errors} Fehlversuch${errors===1?"":"e"})`); }
+      else { errors++; chip.classList.add("wrong"); setTimeout(()=>chip.classList.remove("wrong"), 500); }
+    };
+    pool.appendChild(chip);
+  });
+  body.append(pool, list);
+}
+
+// ---------- Zeichnungen in Lerntexten ----------
+function mountDiagrams(root){
+  root.querySelectorAll("[data-d]").forEach(e => { e.innerHTML = diagramSvg(e.dataset.d, e.dataset.mode || "names", { state:e.dataset.state, items: e.dataset.items ? e.dataset.items.split(",") : null }); });
+  root.querySelectorAll("[data-w]").forEach(e => ({ bladder:wBladder, breath:wBreath })[e.dataset.w](e));
+}
+function wBreath(host){
+  host.innerHTML = `<div class="dg" id="brSvg"></div><div class="row center"><button class="btn" data-s="in">1 · Einströmen</button><button class="btn ghost" data-s="out">2 · Ausstoßen</button></div><div class="fb brcap"></div>`;
+  const caps = { in:"<b>Einströmen:</b> Das Maul ist <b>offen</b>, die Kiemendeckel sind <b>geschlossen</b>. Sauerstoffreiches Wasser (rot) strömt durch die Mundhöhle <b>in die Kiemen</b>.",
+                 out:"<b>Ausstoßen:</b> Das Maul ist <b>geschlossen</b>, die Kiemendeckel sind <b>geöffnet</b>. Sauerstoffarmes Wasser (blau) strömt <b>aus den Kiemen</b> wieder hinaus." };
+  const set = st => { $("#brSvg", host).innerHTML = diagramSvg("gills", "plain", { state:st }); const cap = $(".brcap", host); cap.innerHTML = caps[st]; cap.className = "fb brcap " + (st==="in"?"red":"blue");
+    host.querySelectorAll("[data-s]").forEach(b => b.className = "btn" + (b.dataset.s===st ? "" : " ghost")); };
+  host.querySelectorAll("[data-s]").forEach(b => b.onclick = () => set(b.dataset.s));
+  set("in");
+}
+function wBladder(host){
+  const Y = [300, 190, 80], S = [0.45, 0.85, 1.3];
+  let lvl = 1;
+  host.innerHTML = `<div class="dg tank"><svg class="diag" viewBox="0 0 600 420"><defs><linearGradient id="wgr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cdeaf3"/><stop offset="1" stop-color="#5d9ec0"/></linearGradient></defs>
+    <rect width="600" height="420" rx="18" fill="url(#wgr)"/>
+    <path d="M0,390 Q80,366 160,388 T320,386 T480,388 T600,382 L600,420 L0,420 Z" fill="#d9c79f"/>
+    <path d="M70,390 C60,350 80,330 70,300 M80,390 C95,355 85,335 100,310 M520,388 C510,345 530,330 520,296 M532,388 C545,350 538,330 552,312" stroke="#4f8a5a" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <text x="300" y="24" text-anchor="middle" class="d-small">Wasseroberfläche</text><text x="300" y="410" text-anchor="middle" class="d-small">Grund des Gewässers</text>
+    <g class="bfish">${miniFish(300, 0, 0.62, false, { bladder:1, spots:true })}</g></svg></div>
+    <div class="row center"><button class="btn" data-a="1">⬆ Gas hinein</button><button class="btn ghost" data-a="0">= Gasmenge gleich</button><button class="btn" data-a="-1">⬇ Gas hinaus</button></div>
+    <div class="fb maybe bstat">Probiere es aus: Tippe auf einen Knopf.</div>`;
+  const g = $(".bfish", host), bl = $(".bladder", host), st = $(".bstat", host);
+  const draw = () => { g.style.transform = `translate(0px, ${Y[lvl]}px)`; bl.style.transform = `scale(${S[lvl]})`; };
+  draw();
+  host.querySelectorAll("[data-a]").forEach(b => b.onclick = () => {
+    const a = +b.dataset.a;
+    if(a === 0){ st.className = "fb ok bstat"; st.innerHTML = "Die Gasmenge bleibt <b>gleich</b>. Der Fisch <b>schwebt</b> in seiner Wassertiefe."; return; }
+    if(lvl + a > 2){ st.className = "fb maybe bstat"; st.innerHTML = "Der Fisch ist schon ganz oben. Lass erst wieder Gas hinaus."; return; }
+    if(lvl + a < 0){ st.className = "fb maybe bstat"; st.innerHTML = "Der Fisch ist schon unten am Grund. Fülle die Schwimmblase wieder mit Gas."; return; }
+    lvl += a; draw();
+    st.className = "fb ok bstat";
+    st.innerHTML = a > 0 ? "Gas gelangt über das Blut in die Schwimmblase. Sie wird <b>größer</b> – der Fisch bekommt Auftrieb und <b>steigt</b>."
+                         : "Die Schwimmblase gibt Gas an das Blut ab. Sie wird <b>kleiner</b> – der Fisch <b>sinkt</b>.";
+  });
+}
+
+// ---------- Bild beschriften ----------
+function labelItems(t){ const d = DIAGRAMS[t.diagram]; return t.items ? t.items.map(id => d.items.find(x => x.id === id)) : d.items; }
+function labelSvg(t){ const d = DIAGRAMS[t.diagram]; return `<svg class="diag" viewBox="${d.vb}" xmlns="http://www.w3.org/2000/svg">${d.draw(t.state)}${markerSvg(labelItems(t), "numbers")}</svg>`; }
+function exLabel(ch, ex, body){
+  const items = labelItems(ex);
+  body.appendChild(el("p", { class:"note" }, ex.prompt || (ex.mode==="write" ? "Schreibe zu jeder Nummer den richtigen Begriff." : "Tippe unten einen Begriff an und dann die passende Nummer im Bild.")));
+  const wrap = el("div", { class:"dg" }, labelSvg(ex)); body.appendChild(wrap);
+  if(ex.mode === "write"){
+    const form = el("div", { class:"lblform" });
+    const inputs = items.map((it, i) => { const row = el("label", { class:"lblrow" }, `<span class="lnum">${i+1}</span>`); const inp = el("input", { type:"text", autocomplete:"off", autocapitalize:"words", spellcheck:"false", placeholder:"…" }); row.appendChild(inp); form.appendChild(row); return inp; });
+    const btn = el("button", { class:"btn" }, "Prüfen"), sol = el("button", { class:"btn ghost" }, "Lösung zeigen");
+    const row = el("div", { class:"row" }); row.append(btn, sol);
+    const fb = el("div", { class:"fb hidden" });
+    body.append(form, row, fb);
+    btn.onclick = () => {
+      let right = 0;
+      items.forEach((it, i) => { const ok = checkOpen({ keys:[it.keys] }, inputs[i].value); inputs[i].parentNode.classList.toggle("ok", ok); inputs[i].parentNode.classList.toggle("bad", !ok && inputs[i].value.trim()!==""); if(ok) right++; });
+      fb.classList.remove("hidden");
+      if(right === items.length){ fb.className = "fb ok"; fb.textContent = "Alles richtig beschriftet! 🐟"; btn.remove(); sol.remove(); finishBox(body, ch, ex, "Bild komplett beschriftet!"); }
+      else { fb.className = "fb maybe"; fb.textContent = `${right} von ${items.length} richtig. Die grünen stimmen schon – versuch die anderen nochmal.`; }
+    };
+    sol.onclick = () => { items.forEach((it,i)=>{ const p = inputs[i].parentNode; if(!p.classList.contains("ok")){ p.classList.add("shown"); inputs[i].value = it.name; inputs[i].readOnly = true; } }); fb.classList.remove("hidden"); fb.className="fb maybe"; fb.textContent = "Schau dir die Lösung genau an und probiere die Übung später noch einmal."; };
+    return;
+  }
+  const chips = el("div", { class:"chips center" }); body.appendChild(chips);
+  let sel = null, left = items.length, errors = 0;
+  shuffle(items.map((it,i)=>i)).forEach(i => { const c = el("button", { class:"chip" }, esc(items[i].name)); c.dataset.i = i; c.onclick = () => { if(sel) sel.classList.remove("sel"); sel = c === sel ? null : c; if(sel) sel.classList.add("sel"); }; chips.appendChild(c); });
+  wrap.querySelectorAll(".d-mark").forEach(m => m.addEventListener("click", () => {
+    if(m.classList.contains("filled")) return;
+    if(!sel){ chips.classList.add("nudge"); setTimeout(()=>chips.classList.remove("nudge"), 300); return; }
+    if(sel.dataset.i === m.dataset.i){
+      m.classList.add("filled"); m.querySelector(".d-name").textContent = items[+m.dataset.i].name; m.parentNode.appendChild(m);
+      sel.remove(); sel = null; left--;
+      if(left === 0) finishBox(body, ch, ex, errors===0 ? "Alles richtig – ohne Fehler!" : `Geschafft! (${errors} Fehlversuch${errors===1?"":"e"})`);
+    } else { errors++; m.classList.add("wrong"); setTimeout(()=>m.classList.remove("wrong"), 500); }
+  }));
+}
+
+// ---------- Richtiges Wort wählen (Durchstreichen / Lückentext) ----------
+function pickParse(lines){
+  return lines.map(ln => { const parts = []; let last = 0;
+    ln.replace(/\{([^}]+)\}/g, (m, inner, pos) => { parts.push({ txt: ln.slice(last, pos) }); const o = inner.split("|"); parts.push({ gap:true, opts:o.map(x=>x.replace(/^\*/,"")), right:o.findIndex(x=>x.startsWith("*")) }); last = pos + m.length; return m; });
+    parts.push({ txt: ln.slice(last) }); return parts; });
+}
+function pickGaps(t){ return pickParse(t.lines).flat().filter(p => p.gap); }
+function pickNode(t, onPick){
+  const box = el("div", { class:"pickbox" }); let gi = 0;
+  pickParse(t.lines).forEach(parts => {
+    const p = el("p", { class:"pickline" });
+    parts.forEach(pt => {
+      if(!pt.gap){ p.appendChild(document.createTextNode(pt.txt)); return; }
+      const g = el("span", { class:"pickg" }); const myIndex = gi++;
+      pt.opts.forEach((o, k) => { if(k) g.appendChild(el("span", { class:"pksep" }, "/")); const b = el("button", { class:"pk" }, esc(o)); b.onclick = () => onPick(myIndex, k, b, g, pt); g.appendChild(b); });
+      p.appendChild(g);
+    });
+    box.appendChild(p);
+  });
+  return box;
+}
+function exPick(ch, ex, body){
+  body.appendChild(el("p", { class:"note" }, ex.prompt));
+  if(ex.diagram) body.appendChild(el("div", { class:"dg" }, diagramSvg(ex.diagram, ex.dmode || "names", { state:ex.state })));
+  let left = pickGaps(ex).length, errors = 0;
+  body.appendChild(pickNode(ex, (gi, k, b, g, pt) => {
+    if(g.dataset.done) return;
+    if(k === pt.right){ g.dataset.done = "1"; g.querySelectorAll(".pk").forEach((x, j) => x.classList.add(j === k ? "ok" : "struck")); left--;
+      if(left === 0) finishBox(body, ch, ex, errors===0 ? "Alles richtig – ohne Fehler!" : `Geschafft! (${errors} Fehlversuch${errors===1?"":"e"})`); }
+    else { errors++; b.classList.add("wrong"); setTimeout(()=>b.classList.remove("wrong"), 500); }
+  }));
+}
+
+// ---------- Schreibaufgabe ----------
+function exWrite(ch, ex, body){
+  const p = chP(ch.id);
+  body.appendChild(el("p", { class:"note" }, esc(ex.prompt)));
+  if(ex.keywords) body.appendChild(el("div", { class:"kw" }, ex.keywords.map(k=>`<span>${esc(k)}</span>`).join("")));
+  const ta = el("textarea", { rows:"8", class:"ans big", placeholder:"Schreibe hier deinen Text …" }); ta.value = p.notes[ex.id] || "";
+  ta.oninput = () => { p.notes[ex.id] = ta.value; save(); };
+  const btn = el("button", { class:"btn" }, "Fertig – Musterlösung zeigen");
+  body.append(ta, btn);
+  btn.onclick = () => {
+    if(ta.value.trim().split(/\s+/).length < 8){ body.appendChild(el("div", { class:"fb bad" }, "Schreib noch ein bisschen mehr – mindestens zwei, drei Sätze. ✍️")); return; }
+    btn.remove();
+    const used = ex.keywords ? ex.keywords.filter(k => { const parts = norm(k).split(/[ ,]+/).filter(w=>w.length>=5); return parts.some(w => findAlt(norm(ta.value), w) >= 0); }).length : null;
+    body.appendChild(el("div", { class:"fb maybe" }, `${used!==null?`Du hast <b>${used} von ${ex.keywords.length}</b> Stichwörtern verwendet.<br>`:""}<div class="muster"><small>So könnte ein Text aussehen:</small> ${esc(ex.muster)}</div><div class="self">Vergleiche: Fehlt in deinem Text etwas Wichtiges? Dann ergänze es. Dein Text bleibt gespeichert.</div>`));
+    finishBox(body, ch, ex, "Schreibaufgabe erledigt!");
+  };
+}
+
+// ================= Lernkarten =================
+function renderCards(ch, c){
+  let deck = shuffle(ch.cards.map((x,i)=>i)); let k = 0, known = 0;
+  const wrap = el("div", { class:"fcwrap" });
+  c.appendChild(el("p", { class:"note" }, "Lies den Begriff, überlege die Erklärung und tippe dann auf die Karte zum Umdrehen."));
+  c.appendChild(wrap);
+  function show(){
+    wrap.innerHTML = "";
+    if(k >= deck.length){
+      wrap.appendChild(el("div", { class:"finish" }, `<div class="big">🃏</div><b>Runde fertig! ${known} von ${deck.length} gewusst.</b>`));
+      const b = el("button", { class:"btn" }, "Neue Runde"); b.onclick = () => { deck = shuffle(deck); k = 0; known = 0; show(); }; wrap.querySelector(".finish").appendChild(b); return;
+    }
+    const [front, back] = ch.cards[deck[k]];
+    wrap.appendChild(el("div", { class:"fcprog" }, `Karte ${k+1} von ${deck.length}`));
+    const card = el("button", { class:"fc" }, `<div class="fc-in"><div class="fc-f"><span>${esc(front)}</span><small>antippen zum Umdrehen</small></div><div class="fc-b"><b>${esc(front)}</b><span>${esc(back)}</span></div></div>`);
+    const row = el("div", { class:"row hidden" });
+    const no = el("button", { class:"btn ghost" }, "🔁 Nochmal üben"); const yes = el("button", { class:"btn" }, "✅ Gewusst");
+    no.onclick = () => { deck.push(deck[k]); k++; show(); };
+    yes.onclick = () => { known++; k++; show(); };
+    row.append(no, yes);
+    card.onclick = () => { card.classList.toggle("flip"); row.classList.remove("hidden"); };
+    wrap.append(card, row);
+  }
+  show();
+}
+
+// ================= Test =================
+function renderTest(ch, c){
+  const p = chP(ch.id);
+  const intro = el("div", { class:"testintro" }, `<div class="big">🏆</div><h2>Abschlusstest: ${ch.title}</h2>
+    <p>${ch.test.length} Fragen – die Hälfte beantwortest du mit eigenen Worten, die andere Hälfte durch Auswählen. Ab ${Math.ceil(ch.test.length/2)+1} richtigen Antworten gibt es Sterne.</p>
+    <div class="stars big">${starsHtml(p.stars||0)}</div><p class="small">${p.stars?"Dein bisher bestes Ergebnis.":"Noch kein Ergebnis."}</p>`);
+  const b = el("button", { class:"btn" }, "Test starten"); intro.appendChild(b); c.appendChild(intro);
+  b.onclick = () => {
+    c.innerHTML = "";
+    const qs = shuffle(ch.test); let i = 0, right = 0;
+    const prog = el("div", { class:"prog" }); const holder = el("div"); c.append(prog, holder);
+    const next = () => {
+      if(i >= qs.length){
+        const n = qs.length; const stars = right >= n ? 3 : right >= n-2 ? 2 : right >= Math.ceil(n/2)+1 ? 1 : 0;
+        if(stars > (p.stars||0)){ p.stars = stars; save(); }
+        prog.textContent = "";
+        const r = el("div", { class:"finish" }, `<div class="big">${stars===3?"🥇":stars===2?"🥈":stars===1?"🥉":"💪"}</div><b>${right} von ${n} richtig</b><div class="stars big">${starsHtml(stars)}</div><p>${stars===3?"Super! Du bist Expertin bzw. Experte für dieses Thema.":stars>0?"Gut gemacht! Mit den Lernkarten schaffst du noch mehr.":"Schau dir das Kapitel noch einmal an und versuche es dann erneut."}</p>`);
+        const row = el("div", { class:"row" });
+        const again = el("button", { class:"btn ghost" }, "Test wiederholen"); again.onclick = () => { c.innerHTML=""; renderTest(ch, c); };
+        const home = el("a", { class:"btn", href:"#" }, "Zur Übersicht");
+        row.append(again, home); r.appendChild(row); c.appendChild(r); r.scrollIntoView({ behavior:"smooth" });
+        return;
+      }
+      prog.textContent = `Frage ${i+1} von ${qs.length}`;
+      const w = questionWidget(qs[i], ok => {
+        if(ok) right++;
+        const nb = el("button", { class:"btn" }, i+1 < qs.length ? "Nächste Frage →" : "Ergebnis anzeigen");
+        nb.onclick = () => { nb.remove(); i++; next(); };
+        w.appendChild(nb);
+      });
+      holder.appendChild(w); w.scrollIntoView({ behavior:"smooth", block:"start" });
+    };
+    next();
+  };
+}
+
+// ================= GROSSER ABSCHLUSSTEST =================
+const EXAM_KEY = "nawi-fische-abschlusstest-v1";
+var examTimer = null;
+const EXAM_TASKS = [];
+FINAL_EXAM.sections.forEach((sec, si) => sec.tasks.forEach((t, ti) => EXAM_TASKS.push(Object.assign({ sec: si, id: "s"+si+"t"+ti }, t))));
+const EXAM_MAX = EXAM_TASKS.reduce((s,t)=>s+t.pts, 0);
+function newOrder(){ const o = []; FINAL_EXAM.sections.forEach((sec, si) => { const idx = EXAM_TASKS.map((t,k)=>k).filter(k => EXAM_TASKS[k].sec === si); shuffle(idx).forEach(k => o.push(k)); }); return o; }
+function seq(S){ return (S.order && S.order.length === EXAM_TASKS.length ? S.order : EXAM_TASKS.map((t,k)=>k)).map(k => EXAM_TASKS[k]); }
+
+function examState(){ try { return JSON.parse(localStorage.getItem(EXAM_KEY) || "null"); } catch(e) { return window.__examMem || null; } }
+function examSave(S){ window.__examMem = S; try { localStorage.setItem(EXAM_KEY, JSON.stringify(S)); } catch(e) {} }
+function examLoad(){ const s = examState(); return s || window.__examMem || null; }
+
+function gradeFor(points, max){
+  const pct = max ? points / max * 100 : 0;
+  for(const [min, g, word] of FINAL_EXAM.grades) if(pct >= min - 1e-9) return { grade:g, word, pct };
+  return { grade:6, word:"ungenügend", pct };
+}
+function pointsTable(){
+  const g = FINAL_EXAM.grades;
+  return g.map(([min, n, w], i) => {
+    const lo = Math.ceil(EXAM_MAX * min / 100 - 1e-9);
+    const hi = i === 0 ? EXAM_MAX : Math.ceil(EXAM_MAX * g[i-1][0] / 100 - 1e-9) - 1;
+    return `<tr><td><b>${n}</b> – ${w}</td><td>${i===0?"ab ":""}${min} %${i===0?"":` – ${g[i-1][0]-1} %`}</td><td>${lo}–${hi}</td></tr>`;
+  }).join("");
+}
+
+// ---------- Bewertung ----------
+function scoreTask(t, v){
+  if(v == null) return 0;
+  if(t.t === "mc") return v === t.a ? t.pts : 0;
+  if(t.t === "open"){
+    const ans = norm(v); if(!ans) return 0;
+    if(t.min){
+      const pool = t.pool || t.keys[0]; const hits = new Set();
+      pool.forEach(a => { if(findAlt(ans, a) >= 0) hits.add(norm(a)); });
+      return Math.floor(Math.min(hits.size, t.min) * t.pts / t.min);
+    }
+    let m = 0; t.keys.forEach(g => { if(g.some(a => findAlt(ans, a) >= 0)) m++; });
+    return Math.floor(m * t.pts / t.keys.length + 1e-9);
+  }
+  if(t.t === "sort"){ let c = 0; t.items.forEach(([txt, k], i) => { if(v[i] === k) c++; }); return Math.floor(c * t.pts / t.items.length + 1e-9); }
+  if(t.t === "order"){ let c = 0; t.items.forEach((x, i) => { if(v[i] === x) c++; }); return Math.floor(c * t.pts / t.items.length + 1e-9); }
+  if(t.t === "label"){ const its = labelItems(t); let c = 0; its.forEach((it, i) => { if(checkOpen({ keys:[it.keys] }, v[i] || "")) c++; }); return Math.floor(c * t.pts / its.length + 1e-9); }
+  if(t.t === "pick"){ const g = pickGaps(t); let c = 0; g.forEach((x, i) => { if(v[i] === x.right) c++; }); return Math.floor(c * t.pts / g.length + 1e-9); }
+  return 0;
+}
+function answerText(t, v){
+  if(v == null) return "<i>keine Antwort</i>";
+  if(t.t === "mc") return esc(t.opts[v]);
+  if(t.t === "open") return esc(v);
+  if(t.t === "sort") return t.items.map(([x], i) => `${esc(x)} → ${esc((t.cats.find(c=>c[0]===v[i])||["","?"])[1])}`).join("<br>");
+  if(t.t === "order") return v.map(esc).join(" → ");
+  if(t.t === "label") return labelItems(t).map((it, i) => `${i+1}: ${esc(v[i] || "–")}`).join("<br>");
+  if(t.t === "pick") return pickGaps(t).map((x, i) => esc(x.opts[v[i]] || "–")).join(" · ");
+  return "";
+}
+function solutionText(t){
+  if(t.t === "mc") return esc(t.opts[t.a]);
+  if(t.t === "open") return esc(t.muster);
+  if(t.t === "sort") return t.items.map(([x, k]) => `${esc(x)} → ${esc(t.cats.find(c=>c[0]===k)[1])}`).join("<br>");
+  if(t.t === "order") return t.items.map(esc).join(" → ");
+  if(t.t === "label") return labelItems(t).map((it, i) => `${i+1}: ${esc(it.name)}`).join("<br>");
+  if(t.t === "pick") return pickGaps(t).map(x => esc(x.opts[x.right])).join(" · ");
+  return "";
+}
+
+// ---------- Ablauf ----------
+function renderExam(){
+  const S = examLoad();
+  if(S && S.done) return renderExamResult(S);
+  if(S && S.start) return renderExamRun(S);
+  renderExamIntro();
+}
+function renderExamIntro(){
+  app.innerHTML = `
+  <div class="chhead exam-head" style="--c:#25232b"><a class="back" href="#">← Übersicht</a>
+    <div class="chtitle"><span class="chemoji">🎓</span><div><small>Klassenarbeit</small><h1>Großer Abschlusstest</h1></div></div></div>
+  <main class="content" style="--c:#2f7fb8">
+    <div class="examintro">
+      <p>In diesem Test zeigst du, was du gelernt hast. Er funktioniert wie eine richtige Klassenarbeit. Themen: ${FINAL_EXAM.sections.map(s=>s.title).join(", ")}.</p>
+      <ul class="rules">
+        <li>⏱️ Du hast <b>${FINAL_EXAM.minutes} Minuten</b> Zeit. Danach wird der Test automatisch abgegeben.</li>
+        <li>📝 <b>${EXAM_TASKS.length} Aufgaben</b> mit insgesamt <b>${EXAM_MAX} Punkten</b> – viele davon beantwortest du mit eigenen Worten.</li>
+        <li>🔒 Jede Antwort musst du <b>bestätigen</b>. Eine bestätigte Antwort kann <b>nicht mehr geändert</b> werden. Überlege also gut!</li>
+        <li>↔️ Du darfst Aufgaben überspringen und später wiederkommen. Nicht bestätigte Antworten zählen nicht.</li>
+        <li>🏅 Am Ende bekommst du deine Punkte und die Note, die es dafür in der Schule gäbe.</li>
+      </ul>
+      <details class="key"><summary>Notenschlüssel ansehen</summary><table class="tbl"><tr><th>Note</th><th>Prozent</th><th>Punkte</th></tr>${pointsTable()}</table></details>
+      <label class="namefield"><span>Dein Name</span><input id="exName" type="text" autocomplete="off" autocapitalize="words" maxlength="40" placeholder="Vor- und Nachname"></label>
+      <div class="fb bad hidden" id="nameErr">Bitte trage zuerst deinen Namen ein.</div>
+      <button class="btn" id="exStart">Test starten</button>
+    </div>
+  </main>`;
+  $("#exStart").onclick = () => {
+    const name = $("#exName").value.trim();
+    if(name.length < 2){ $("#nameErr").classList.remove("hidden"); $("#exName").focus(); return; }
+    const S = { name, start: Date.now(), answers:{}, cur:0, done:false, order: newOrder() };
+    examSave(S); renderExamRun(S);
+  };
+}
+function timeLeft(S){ return Math.max(0, S.start + FINAL_EXAM.minutes*60000 - Date.now()); }
+function fmt(ms){ const s = Math.ceil(ms/1000); return `${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`; }
+
+function renderExamRun(S){
+  if(timeLeft(S) <= 0) return finishExam(S, true);
+  app.innerHTML = `
+  <div class="chhead exam-head" style="--c:#25232b">
+    <div class="exbar"><span class="exname">👤 ${esc(S.name)}</span><span class="extimer" id="exTimer">⏱️ ${fmt(timeLeft(S))}</span></div>
+    <div class="exnav" id="exNav"></div>
+  </div>
+  <main class="content" style="--c:#2f7fb8" id="exMain"></main>`;
+  if(examTimer) clearInterval(examTimer);
+  examTimer = setInterval(() => {
+    const t = $("#exTimer"); if(!t){ clearInterval(examTimer); examTimer = null; return; }
+    const left = timeLeft(S); t.textContent = "⏱️ " + fmt(left); t.classList.toggle("warn", left < 5*60000);
+    if(left <= 0){ clearInterval(examTimer); examTimer = null; finishExam(S, true); }
+  }, 1000);
+  showExamTask(S, S.cur || 0);
+}
+function renderExamNav(S, cur){
+  const nav = $("#exNav"); nav.innerHTML = "";
+  seq(S).forEach((t, i) => {
+    const b = el("button", { class:"exdot" + (S.answers[t.id] ? " done" : "") + (i===cur ? " cur" : ""), "aria-label":"Aufgabe "+(i+1) }, String(i+1));
+    b.onclick = () => showExamTask(S, i);
+    nav.appendChild(b);
+  });
+  const sub = el("button", { class:"exdot submit" }, "Abgeben");
+  sub.onclick = () => showSubmit(S);
+  nav.appendChild(sub);
+  const c = nav.querySelector(".cur"); if(c) c.scrollIntoView({ inline:"center", block:"nearest" });
+}
+function showExamTask(S, i){
+  S.cur = i; examSave(S);
+  renderExamNav(S, i);
+  const T = seq(S); const t = T[i], sec = FINAL_EXAM.sections[t.sec];
+  const main = $("#exMain"); main.innerHTML = "";
+  window.scrollTo(0,0);
+  const locked = !!S.answers[t.id];
+  const box = el("div", { class:"q extask" + (locked ? " locked" : "") });
+  box.appendChild(el("div", { class:"exsec" }, `${sec.emoji} ${esc(sec.title)} · Aufgabe ${i+1} von ${EXAM_TASKS.length} · <b>${t.pts} ${t.pts===1?"Punkt":"Punkte"}</b>`));
+  box.appendChild(el("div", { class:"qtext" }, esc(t.q)));
+  const w = examWidget(t, locked ? S.answers[t.id].v : undefined, locked);
+  box.appendChild(w.node);
+  const msg = el("div", { class:"fb hidden" });
+  box.appendChild(msg);
+  const row = el("div", { class:"row exrow" });
+  if(locked){
+    box.appendChild(el("div", { class:"lockinfo" }, "🔒 Antwort bestätigt – sie kann nicht mehr geändert werden."));
+  } else {
+    const conf = el("button", { class:"btn" }, "✔ Antwort bestätigen");
+    conf.onclick = () => {
+      const v = w.value();
+      if(v == null){ msg.className = "fb bad"; msg.textContent = w.emptyMsg || "Du hast noch nichts beantwortet."; return; }
+      S.answers[t.id] = { v, at: Date.now() }; examSave(S);
+      const nextOpen = T.findIndex((x, k) => k > i && !S.answers[x.id]);
+      const anyOpen = T.findIndex(x => !S.answers[x.id]);
+      if(nextOpen >= 0) showExamTask(S, nextOpen); else if(anyOpen >= 0) showExamTask(S, anyOpen); else showSubmit(S);
+    };
+    row.appendChild(conf);
+  }
+  const prev = el("button", { class:"btn ghost" }, "← Zurück"); prev.disabled = i === 0; prev.onclick = () => showExamTask(S, i-1);
+  const next = el("button", { class:"btn ghost" }, i < EXAM_TASKS.length-1 ? (locked ? "Weiter →" : "Überspringen →") : "Zur Abgabe →");
+  next.onclick = () => i < EXAM_TASKS.length-1 ? showExamTask(S, i+1) : showSubmit(S);
+  row.append(prev, next);
+  box.appendChild(row);
+  main.appendChild(box);
+}
+function showSubmit(S){
+  renderExamNav(S, -1);
+  const open = EXAM_TASKS.filter(t => !S.answers[t.id]).length;
+  const main = $("#exMain");
+  main.innerHTML = `<div class="q extask"><div class="qtext">Test abgeben?</div>
+    <p>${open === 0 ? "Du hast alle Aufgaben beantwortet. 👍" : `Noch <b>${open}</b> Aufgabe${open===1?" ist":"n sind"} nicht bestätigt. Diese zählen dann <b>0 Punkte</b>.`}</p>
+    <p>Nach dem Abgeben kannst du nichts mehr ändern.</p></div>`;
+  const row = el("div", { class:"row" });
+  if(open){ const back = el("button", { class:"btn ghost" }, "Zurück zu offenen Aufgaben"); back.onclick = () => showExamTask(S, seq(S).findIndex(t => !S.answers[t.id])); row.appendChild(back); }
+  const sub = el("button", { class:"btn" }, "Endgültig abgeben"); sub.onclick = () => finishExam(S, false);
+  row.appendChild(sub); main.querySelector(".extask").appendChild(row);
+}
+function finishExam(S, timeout){
+  if(examTimer){ clearInterval(examTimer); examTimer = null; }
+  S.done = true; S.end = Math.min(Date.now(), S.start + FINAL_EXAM.minutes*60000); S.timeout = timeout;
+  S.scores = {}; EXAM_TASKS.forEach(t => { S.scores[t.id] = S.answers[t.id] ? scoreTask(t, S.answers[t.id].v) : 0; });
+  S.adjust = {};
+  examResult(S); examSave(S);
+  renderExamResult(S);
+}
+function examResult(S){
+  if(S.done){ S.scores = {}; EXAM_TASKS.forEach(t => { S.scores[t.id] = S.answers[t.id] ? scoreTask(t, S.answers[t.id].v) : 0; }); }
+  const pts = EXAM_TASKS.reduce((s, t) => s + Math.max(0, Math.min(t.pts, (S.scores[t.id]||0) + ((S.adjust||{})[t.id]||0))), 0);
+  const g = gradeFor(pts, EXAM_MAX);
+  S.result = { name:S.name, points:pts, max:EXAM_MAX, grade:g.grade, word:g.word, pct:Math.round(g.pct) };
+  return S.result;
+}
+function renderExamResult(S){
+  const r = examResult(S);
+  const mins = Math.max(1, Math.round((S.end - S.start)/60000));
+  const d = new Date(S.start);
+  const secRows = FINAL_EXAM.sections.map((sec, si) => {
+    const ts = EXAM_TASKS.filter(t => t.sec === si);
+    const got = ts.reduce((s,t)=>s+Math.max(0,Math.min(t.pts,(S.scores[t.id]||0)+((S.adjust||{})[t.id]||0))),0), max = ts.reduce((s,t)=>s+t.pts,0);
+    return `<tr><td>${sec.emoji} ${esc(sec.title)}</td><td>${got} / ${max}</td><td><div class="minibar"><i style="width:${Math.round(got/max*100)}%"></i></div></td></tr>`;
+  }).join("");
+  app.innerHTML = `
+  <div class="chhead exam-head" style="--c:#25232b"><a class="back" href="#">← Übersicht</a>
+    <div class="chtitle"><span class="chemoji">🎓</span><div><small>Ergebnis</small><h1>Großer Abschlusstest</h1></div></div></div>
+  <main class="content" style="--c:#2f7fb8">
+    <div class="examresult">
+      <div class="resname">${esc(S.name)}</div>
+      <div class="resdate">${d.toLocaleDateString("de-DE")} · Bearbeitungszeit: ${mins} Min.${S.timeout?" · Zeit abgelaufen":""}</div>
+      <div class="gradebig g${r.grade}"><span>${r.grade}</span><small>${r.word}</small></div>
+      <div class="respts"><b>${r.points}</b> von ${r.max} Punkten (${r.pct} %)</div>
+    </div>
+    <h3>Punkte nach Themen</h3>
+    <table class="tbl">${secRows}</table>
+    <details class="key"><summary>Notenschlüssel</summary><table class="tbl"><tr><th>Note</th><th>Prozent</th><th>Punkte</th></tr>${pointsTable()}</table></details>
+    <h3>Alle Aufgaben mit Lösungen</h3>
+    <label class="adjtoggle"><input type="checkbox" id="adjOn"> Korrektur durch Lehrkraft oder Eltern: Punkte bei offenen Antworten anpassen</label>
+    <div id="review"></div>
+    <div class="row" style="margin-top:16px"><button class="btn ghost" id="exNew">Neuen Versuch starten</button><a class="btn" href="#">Zur Übersicht</a></div>
+  </main>`;
+  const rev = $("#review");
+  const drawReview = () => {
+    const adj = $("#adjOn").checked;
+    rev.innerHTML = "";
+    seq(S).forEach((t, i) => {
+      const base = S.scores[t.id] || 0, delta = (S.adjust||{})[t.id] || 0, got = Math.max(0, Math.min(t.pts, base + delta));
+      const cls = got === t.pts ? "ok" : got > 0 ? "part" : "bad";
+      const it = el("div", { class:"revitem " + cls }, `<div class="revh"><span>Aufgabe ${i+1}</span><b>${got} / ${t.pts} P.</b></div>
+        <div class="revq">${esc(t.q)}</div>
+        <div class="reva"><small>Deine Antwort:</small>${answerText(t, S.answers[t.id] ? S.answers[t.id].v : null)}</div>
+        <div class="revs"><small>Lösung:</small>${solutionText(t)}</div>`);
+      if(adj && S.answers[t.id]){
+        const r2 = el("div", { class:"adjrow" });
+        const minus = el("button", { class:"btn small ghost" }, "− 1 Punkt"), plus = el("button", { class:"btn small ghost" }, "+ 1 Punkt");
+        minus.disabled = got <= 0; plus.disabled = got >= t.pts;
+        minus.onclick = () => { S.adjust[t.id] = delta - 1; examResult(S); examSave(S); renderExamResultKeep(S); };
+        plus.onclick = () => { S.adjust[t.id] = delta + 1; examResult(S); examSave(S); renderExamResultKeep(S); };
+        r2.append(minus, plus); if(delta) r2.appendChild(el("span", { class:"small" }, ` (korrigiert: ${delta>0?"+":""}${delta})`));
+        it.appendChild(r2);
+      }
+      rev.appendChild(it);
+    });
+  };
+  $("#adjOn").checked = !!S.adjOpen;
+  $("#adjOn").onchange = () => { S.adjOpen = $("#adjOn").checked; examSave(S); drawReview(); };
+  drawReview();
+  $("#exNew").onclick = () => { const b = $("#exNew"); if(b.dataset.sure){ examSave(null); try{ localStorage.removeItem(EXAM_KEY); }catch(e){} window.__examMem = null; renderExamIntro(); } else { b.dataset.sure = "1"; b.textContent = "Ergebnis wird gelöscht – nochmal tippen"; } };
+}
+function renderExamResultKeep(S){ const y = window.scrollY; renderExamResult(S); window.scrollTo(0, y); }
+
+// ---------- Aufgaben-Bausteine ----------
+function examWidget(t, val, locked){
+  const node = el("div", { class:"exw" });
+  if(t.t === "mc"){
+    let sel = val; const order = locked ? t.opts.map((o,i)=>i) : shuffle(t.opts.map((o,i)=>i));
+    const box = el("div", { class:"opts" });
+    order.forEach(i => { const b = el("button", { class:"opt" + (sel===i?" chosen":"") }, esc(t.opts[i])); b.disabled = locked;
+      b.onclick = () => { sel = i; box.querySelectorAll(".opt").forEach(x=>x.classList.remove("chosen")); b.classList.add("chosen"); }; box.appendChild(b); });
+    node.appendChild(box);
+    return { node, value: () => sel == null ? null : sel, emptyMsg:"Wähle zuerst eine Antwort aus." };
+  }
+  if(t.t === "open"){
+    const ta = el("textarea", { rows:"3", class:"ans", placeholder:"Deine Antwort …" }); ta.value = val || ""; ta.readOnly = locked;
+    node.appendChild(ta);
+    return { node, value: () => ta.value.trim() ? ta.value.trim() : null, emptyMsg:"Schreibe zuerst eine Antwort." };
+  }
+  if(t.t === "sort"){
+    const v = val ? val.slice() : t.items.map(() => null);
+    t.items.forEach(([txt], i) => {
+      const r = el("div", { class:"sortrow" }, `<div class="sortitem">${esc(txt)}</div>`);
+      const seg = el("div", { class:"seg" });
+      t.cats.forEach(([k, label]) => { const b = el("button", { class:"segb" + (v[i]===k?" on":"") }, esc(label)); b.disabled = locked;
+        b.onclick = () => { v[i] = k; seg.querySelectorAll(".segb").forEach(x=>x.classList.remove("on")); b.classList.add("on"); }; seg.appendChild(b); });
+      r.appendChild(seg); node.appendChild(r);
+    });
+    return { node, value: () => v.every(x => x) ? v.slice() : null, emptyMsg:"Ordne zuerst jedes Feld zu." };
+  }
+  if(t.t === "order"){
+    let v = val ? val.slice() : [];
+    const list = el("ol", { class:"olist" }); const pool = el("div", { class:"chips" });
+    const reset = el("button", { class:"btn small ghost" }, "↺ Neu ordnen");
+    const draw = () => {
+      list.innerHTML = v.map(x => `<li>${esc(x)}</li>`).join("") || `<li class="ph">Tippe die Begriffe unten in der richtigen Reihenfolge an.</li>`;
+      pool.innerHTML = "";
+      if(!locked) shuffledItems.filter(x => !v.includes(x)).forEach(x => { const c = el("button", { class:"chip" }, esc(x)); c.onclick = () => { v.push(x); draw(); }; pool.appendChild(c); });
+    };
+    const shuffledItems = shuffle(t.items);
+    reset.onclick = () => { v = []; draw(); };
+    node.append(list, pool); if(!locked) node.appendChild(reset);
+    draw();
+    return { node, value: () => v.length === t.items.length ? v.slice() : null, emptyMsg:"Bringe zuerst alle Begriffe in eine Reihenfolge." };
+  }
+  if(t.t === "label"){
+    const items = labelItems(t);
+    node.appendChild(el("div", { class:"dg" }, labelSvg(t)));
+    const form = el("div", { class:"lblform" });
+    const inputs = items.map((it, i) => { const r = el("label", { class:"lblrow" }, `<span class="lnum">${i+1}</span>`); const inp = el("input", { type:"text", autocomplete:"off", spellcheck:"false", placeholder:"…" }); inp.value = val ? (val[i]||"") : ""; inp.readOnly = locked; r.appendChild(inp); form.appendChild(r); return inp; });
+    node.appendChild(form);
+    return { node, value: () => inputs.some(x => x.value.trim()) ? inputs.map(x => x.value.trim()) : null, emptyMsg:"Schreibe zuerst mindestens einen Begriff." };
+  }
+  if(t.t === "pick"){
+    const n = pickGaps(t).length; const v = val ? val.slice() : Array(n).fill(null);
+    if(t.diagram) node.appendChild(el("div", { class:"dg" }, diagramSvg(t.diagram, "names", { state:t.state })));
+    const box = pickNode(t, (gi, k, b, g) => { if(locked) return; v[gi] = k; g.querySelectorAll(".pk").forEach((x, j) => { x.classList.toggle("chosen", j === k); x.classList.toggle("struck", j !== k); }); });
+    if(val) box.querySelectorAll(".pickg").forEach((g, gi) => g.querySelectorAll(".pk").forEach((x, j) => { if(val[gi] != null){ x.classList.toggle("chosen", j === val[gi]); x.classList.toggle("struck", j !== val[gi]); } }));
+    node.appendChild(box);
+    if(!locked) node.appendChild(el("p", { class:"small" }, "Tippe jeweils das richtige Wort an. Die falschen werden durchgestrichen."));
+    return { node, value: () => v.every(x => x != null) ? v.slice() : null, emptyMsg:"Wähle zuerst in jeder Lücke ein Wort." };
+  }
+  return { node, value: () => null };
+}
+
+route();
+})();
+</script>
+</body>
+</html>
