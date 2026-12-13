@@ -1051,9 +1051,11 @@ function speak(text, btn){
   if(wasBusy) setTimeout(() => say(0), 120); else say(0);
 }
 function toast(msg){ const old = document.querySelector(".toast"); if(old) old.remove(); const t = el("div", { class:"toast" }, esc(msg)); const x = el("button", { class:"tx" }, "✕"); x.onclick = () => t.remove(); t.appendChild(x); document.body.appendChild(t); setTimeout(() => t.remove(), 12000); }
-function spk(getText, extra){ const b = el("button", { class:"spk" + (extra ? " " + extra : ""), "aria-label":"Vorlesen", title:"Vorlesen", type:"button" }, "🔊"); if(!TTS.ok) b.classList.add("hidden"); b.onclick = e => { e.preventDefault(); e.stopPropagation(); speak(typeof getText === "function" ? getText() : getText, b); }; return b; }
+const READ_ALOUD = false; // Vorlesefunktion an/aus
+function spk(getText, extra){ if(!READ_ALOUD) return document.createTextNode(""); const b = el("button", { class:"spk" + (extra ? " " + extra : ""), "aria-label":"Vorlesen", title:"Vorlesen", type:"button" }, "🔊"); if(!TTS.ok) b.classList.add("hidden"); b.onclick = e => { e.preventDefault(); e.stopPropagation(); speak(typeof getText === "function" ? getText() : getText, b); }; return b; }
 function textOf(n){ if(n.matches && n.matches(".dg,[data-w],.spk")) return ""; const c = n.cloneNode(true); c.querySelectorAll(".spk,.dg,[data-w],svg").forEach(x => x.remove()); return c.innerText || c.textContent || ""; }
 function addLearnSpeakers(art){
+  if(!READ_ALOUD) return;
   const groups = []; let cur = { head:null, nodes:[] };
   [...art.children].forEach(n => { if(n.tagName === "H3"){ groups.push(cur); cur = { head:n, nodes:[] }; } else cur.nodes.push(n); });
   groups.push(cur);
@@ -1209,10 +1211,9 @@ function renderParents(){
       <h3>Großer Abschlusstest</h3>
       <p>${examUnlocked(D) ? (EXAM_LOCK ? "✅ Freigeschaltet – alle Pflichtübungen und Kapiteltests sind erledigt." : "✅ Jederzeit freigegeben.") : "🔒 Noch gesperrt. Dafür fehlen noch: " + CHAPTERS.filter(ch => !chapterReady(ch, D).ok).map(ch => { const r = chapterReady(ch, D); return esc(ch.title) + " (" + [r.exDone < r.exAll ? (r.exAll - r.exDone) + " Pflichtübungen" : "", r.test ? "" : "Kapiteltest"].filter(Boolean).join(", ") + ")"; }).join("; ")}</p>
       ${hist.length ? `<table class="tbl"><tr><th>Datum</th><th>Punkte</th><th>Note</th></tr>${hist.slice().reverse().map(h => `<tr><td>${new Date(h.at).toLocaleDateString("de-DE")}</td><td>${h.points} / ${h.max}</td><td><b>${h.grade}</b> (${h.word})</td></tr>`).join("")}</table>` : `<p class="small">Noch nicht geschrieben.</p>`}
-      <h3>🔊 Vorlesestimme (für dieses Gerät)</h3>
-      <div class="voicebox" id="vbox"></div>
+      ${READ_ALOUD ? `<h3>🔊 Vorlesestimme (für dieses Gerät)</h3><div class="voicebox" id="vbox"></div>` : ""}
       <details class="check"><summary>Profil verwalten</summary><div class="row"><button class="btn ghost small" id="pren">Umbenennen</button><button class="btn ghost small" id="pdel">Profil von ${esc(name)} löschen</button></div></details>`;
-    drawVoiceBox($("#vbox"));
+    if(READ_ALOUD) drawVoiceBox($("#vbox"));
     $("#pren").onclick = () => { const n = prompt("Neuer Name:", name); if(n && n.trim()){ PROF.list.find(p => p.id === sel).name = n.trim(); saveProf(); draw(); } };
     $("#pdel").onclick = () => { const b = $("#pdel"); if(!b.dataset.sure){ b.dataset.sure = "1"; b.textContent = "Wirklich löschen? Alles von " + name + " geht verloren. Nochmal tippen."; return; }
       try { localStorage.removeItem(progKey(sel)); localStorage.removeItem(EXAM_KEY + ":" + sel); } catch(e) {}

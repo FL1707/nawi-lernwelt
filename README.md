@@ -11,7 +11,7 @@ Jedes Kapitel hat einen Lernteil mit Zeichnungen, Pflicht- und Zusatzübungen, L
 **Weitere Funktionen:**
 - **Profile:** Jedes Kind hat seinen eigenen Fortschritt.
 - **Elternansicht:** Trefferquote je Kapitel, häufigste Fehler und Ergebnisse des Abschlusstests.
-- **Vorlesen und Diktieren:** Lerntexte und Fragen können vorgelesen werden, Antworten lassen sich einsprechen.
+- **Diktieren:** Antworten lassen sich über das Mikrofon der iPad-Tastatur einsprechen.
 
 **Zur Seite:** https://fl1707.github.io/nawi-lernwelt/
 
