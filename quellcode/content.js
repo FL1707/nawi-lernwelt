@@ -1,448 +1,291 @@
-// ================= INHALTE: NaWi – Die Fische =================
-// Quelle: Arbeitshefte, Arbeitsblätter und Schulbuchseiten der Kinder (Klasse 5/6).
-// Fragetypen: mc = Auswahl, open = offene Frage (keys: alle Gruppen müssen vorkommen; Alternative mit "=" am Anfang = exaktes Wort)
-// Übungstypen: quiz, sort, order, label (Bild beschriften), pick (richtiges Wort wählen / durchstreichen), write
+// ================= INHALTE: NaWi – Die Vögel =================
+// Quelle: Schulbuch S. 120/121 „Die Vögel“ und Arbeitsblatt „Leichtbauweise von Vögeln“ (S. 25).
+// Fragetypen: mc = Auswahl, open = offene Frage (keys: alle Gruppen müssen vorkommen; "=" am Anfang = exaktes Wort)
+// Übungstypen: quiz, sort, order, label (Bild beschriften), pick (richtiges Wort wählen), write. extra:true = Zusatzübung
+
+const TOPIC = { title:"Die Vögel", emoji:"🐦", key:"voegel" };
 
 const CHAPTERS = [
 // ================================================================ 1
 {
-  id: "aufbau", emoji: "🐟", color: "#1f8a9e", title: "Aufbau des Fisches und die Flossen",
-  short: "Körperbau, Flossen, Haut und Sinnesorgane",
+  id: "koerperbau", emoji: "🐦", color: "#1f8a9e", title: "Körperbau und Skelett",
+  short: "Stromlinienform, Wirbelsäule, Brustbein, Federkleid",
   learn: `
-  <div class="box def">Der Körper eines Fisches lässt sich in drei Abschnitte einteilen: <b>Kopf</b>, <b>Rumpf</b> und <b>Schwanz</b>.</div>
-  <div class="dg" data-d="fishSections"></div>
-  <p class="small">Auf einem Arbeitsblatt heißt der mittlere Abschnitt „Körper“ – gemeint ist dasselbe wie „Rumpf“.</p>
+  <div class="box def">Die <b>Kohlmeise</b> ist ein kleiner Flugkünstler. Aber warum können Vögel überhaupt fliegen? Das liegt an ihrem besonderen Körperbau.</div>
 
-  <h3>Die stromlinienförmige Gestalt</h3>
-  <p>Fische haben eine <b>stromlinienförmige</b> (spindelförmige) Gestalt. Dadurch können sie <b>ohne viel Widerstand</b> durchs Wasser gleiten.</p>
-  <div class="box tip">🧪 <b>Euer Versuch:</b> Warum haben fast alle Fische eine ähnliche Form? Ihr habt Figuren aus Knete in verschiedenen Formen in ein Rohr mit Wasser fallen lassen. Ergebnis: Die <b>spindelförmige</b> Figur sinkt am schnellsten, weil sie den geringsten Wasserwiderstand hat.</div>
+  <h3>Stromlinienförmig</h3>
+  <p>Der Körper der Kohlmeise ist wie bei allen Vögeln <b>stromlinienförmig</b>. Diese Stromlinienform erleichtert ihr das Fliegen, denn sie bietet der <b>Luft wenig Widerstand</b>.</p>
 
-  <h3>Die Flossen und ihre Aufgaben</h3>
-  <div class="dg" data-d="fish" data-items="ruecken,schwanz,after,bauch,brust"></div>
+  <h3>Vögel sind Wirbeltiere</h3>
+  <p>Den Körper der Kohlmeise durchzieht eine <b>Wirbelsäule</b>. Vögel sind deshalb <b>Wirbeltiere</b>.</p>
+  <p>Das Skelett der Kohlmeise ist <b>starr</b>: Bis auf die <b>Halswirbel</b> sind alle Wirbelknochen <b>miteinander verwachsen</b>. Die Wirbelsäule bildet so eine starre Achse. Der Körper bleibt dadurch beim Fliegen <b>stabil</b>.</p>
+
+  <h3>Brustbein und Flugmuskeln</h3>
+  <p>Die Rippen sind fest mit dem großen <b>Brustbein</b> verbunden. Am Brustbein setzen die großen, kräftigen <b>Flugmuskeln</b> an. So behält der Körper bei jedem kräftigen Flügelschlag seine Stabilität.</p>
+
+  <h3>Das Federkleid</h3>
+  <p>Die Kohlmeise besitzt wie alle Vögel ein <b>Federkleid</b>. Nur die <b>Füße</b> und der <b>Schnabel</b> sind nicht mit Federn bedeckt.</p>
+
+  <h3>Das Skelett der Kohlmeise</h3>
+  <div class="dg" data-d="skeleton"></div>
   <table class="tbl fintbl">
-    <tr><th>Flosse</th><th>Aufgabe</th></tr>
-    <tr><td>Schwanzflosse</td><td><b>Antrieb</b> (Hauptantrieb): Sie drückt das Wasser zur Seite und bewegt den Fisch so vorwärts. Der Fisch wird schlängelnd vorwärts getrieben.</td></tr>
-    <tr><td>Brustflossen und Bauchflossen</td><td><b>Steuerung</b>: Sie lenken den Fisch durch das Wasser.</td></tr>
-    <tr><td>Rückenflosse und Afterflosse</td><td><b>Gleichgewicht</b>: Sie verhindern, dass der Fisch seitlich „umkippt“.</td></tr>
+    <tr><th>Körperteil</th><th>Knochen</th></tr>
+    <tr><td>Kopf</td><td>Schädel, Hornschnabel</td></tr>
+    <tr><td>Rumpf</td><td>Wirbelsäule, Gabelbein, Brustbein, Becken</td></tr>
+    <tr><td>Flügel</td><td>Oberarmknochen, Elle, Speiche, Handwurzelknochen, Mittelhandknochen, Fingerknochen</td></tr>
+    <tr><td>Bein</td><td>Oberschenkelknochen, Unterschenkelknochen, Mittelfußknochen, Zehenknochen</td></tr>
   </table>
-  <div class="box tip">💡 Merkhilfe: <b>Schwanz</b> = Motor · <b>Brust und Bauch</b> = Lenkrad · <b>Rücken und After</b> = Gleichgewicht.<br>Die <b>Brustflossen</b> und <b>Bauchflossen</b> sind <b>doppelt (paarig)</b> vorhanden – auf jeder Körperseite eine.</div>
 
-  <h3>Das Seitenlinienorgan</h3>
-  <p>An beiden Seiten des Körpers haben Fische eine Linie aus feinen Poren. Sie zieht sich vom Kopf bis zur Schwanzflosse und heißt <b>Seitenlinienorgan</b>. Die Poren führen zu <b>Sinneszellen</b> unter der Haut.</p>
-  <p>Bewegt sich etwas im Wasser, werden die Sinneszellen gereizt. So nehmen Fische schon <b>kleinste Bewegungen in der Wasserströmung</b> wahr (sie spüren Druckveränderungen). Damit können sie <b>Beute oder Feinde erkennen</b> und <b>Hindernissen ausweichen</b> – auch in trübem Wasser.</p>
-
-  <h3>Weitere Sinnesorgane</h3>
-  <ul>
-    <li>Die <b>Augen</b> sitzen seitlich am Kopf. So kann der Fisch gut nach vorn und nach hinten sehen.</li>
-    <li>Mit den <b>Geschmacksknospen am Mund</b> spürt der Fisch seine Nahrung im Wasser auf.</li>
-  </ul>
-
-  <h3>Die Haut: Schuppen und Schleim</h3>
-  <div class="dg" data-d="fish" data-items="schuppen,seitenlinie,kiemendeckel"></div>
-  <ul>
-    <li>Die <b>Schuppen</b> liegen <b>dachziegelartig</b> übereinander und zeigen <b>entgegen der Schwimmrichtung</b> nach hinten. Sie schützen den Körper vor Verletzungen.</li>
-    <li>Die Schuppen sind von einer <b>Schleimschicht</b> bedeckt. Dadurch gibt es <b>weniger Reibung</b> und der Wasserwiderstand wird verringert.</li>
-    <li>Die harten <b>Kiemendeckel</b> schützen die empfindlichen Kiemen vor Verletzungen.</li>
-  </ul>
-
-  <h3>Fische sind wechselwarm</h3>
-  <p>Die Körpertemperatur der Fische hängt von der <b>Wassertemperatur</b> ab. Im Winter verfallen die Fische am Grund des Gewässers in eine <b>Kältestarre</b>; ihre Körpertemperatur sinkt stark ab. Man nennt Fische deshalb <b>wechselwarme Tiere</b>.</p>
-
-  <h3>Alles auf einen Blick</h3>
-  <div class="dg" data-d="fish"></div>
-  <h3>⭐ Das Wichtigste für Montag</h3>
-  <div class="box sum"><ul><li>Der Fischkörper hat drei Abschnitte: <b>Kopf, Rumpf und Schwanz</b>. Die <b>stromlinienförmige</b> Gestalt sorgt für wenig Wasserwiderstand.</li><li><b>Schwanzflosse</b> = Antrieb · <b>Brust- und Bauchflossen</b> (paarig) = Steuerung · <b>Rücken- und Afterflosse</b> = Gleichgewicht.</li><li><b>Seitenlinienorgan</b>: Poren führen zu Sinneszellen – der Fisch spürt kleinste Bewegungen im Wasser (Beute, Feinde, Hindernisse).</li><li><b>Schuppen</b> liegen dachziegelartig und schützen; der <b>Schleim</b> verringert die Reibung. <b>Kiemendeckel</b> schützen die Kiemen.</li><li>Fische sind <b>wechselwarm</b>; im Winter fallen sie am Grund in <b>Kältestarre</b>.</li></ul></div>`,
+  <h3>⭐ Das Wichtigste</h3>
+  <div class="box sum"><ul>
+    <li>Vögel sind <b>stromlinienförmig</b> – die Luft bietet ihnen wenig Widerstand.</li>
+    <li>Vögel haben eine <b>Wirbelsäule</b> – sie sind <b>Wirbeltiere</b>.</li>
+    <li>Das Skelett ist <b>starr</b>: Bis auf die Halswirbel sind die Wirbel verwachsen. So bleibt der Körper beim Fliegen stabil.</li>
+    <li>Am großen <b>Brustbein</b> setzen die kräftigen <b>Flugmuskeln</b> an.</li>
+    <li>Vögel haben ein <b>Federkleid</b>. Nur Füße und Schnabel haben keine Federn.</li>
+  </ul></div>`,
   practice: [
-    { type:"label", id:"a1", title:"Beschrifte den Fisch", diagram:"fish" },
-    { type:"label", id:"a2", title:"Kopf, Rumpf und Schwanz", diagram:"fishSections" },
-    { type:"sort", id:"a3", title:"Welche Aufgabe hat …?", prompt:"Tippe einen Körperteil an und dann die passende Aufgabe.",
-      cats:[["steuer","Sie sind für die Steuerung des Körpers zuständig."],["umkipp","Sie verhindern, dass der Fisch seitlich „umkippt“."],["antrieb","Damit wird der Fisch schlängelnd vorwärts getrieben."],["sinn","Damit kann der Fisch Beute oder Feinde erkennen."],["schutz","Sie schützen den Körper des Fisches vor Verletzungen."],["kiemen","Sie schützen die empfindlichen Kiemen vor Verletzungen."]],
-      items:[["Rückenflosse","umkipp"],["Afterflosse","umkipp"],["Brustflossen","steuer"],["Bauchflossen","steuer"],["Schwanzflosse","antrieb"],["Seitenlinienorgan","sinn"],["Schuppen","schutz"],["Kiemendeckel","kiemen"]] },
-    { type:"sort", id:"a4", extra:true, title:"Antrieb, Steuerung oder Gleichgewicht?", prompt:"Wie auf dem Arbeitsblatt: Ordne jede Flosse ihrer Aufgabe zu.",
-      cats:[["a","Antrieb"],["s","Steuerung"],["g","Gleichgewicht"]],
-      items:[["Schwanzflosse","a"],["Brustflosse","s"],["Bauchflosse","s"],["Rückenflosse","g"],["Afterflosse","g"]] },
-    { type:"quiz", id:"a5", title:"Fragen zum Körperbau", questions:[
-      { t:"open", q:"In welche drei Abschnitte lässt sich der Körper eines Fisches einteilen?", keys:[["kopf"],["rumpf","koerper"],["schwanz"]], muster:"Kopf, Rumpf und Schwanz." },
-      { t:"mc", q:"Warum kann ein Fisch ohne viel Widerstand durchs Wasser gleiten?", opts:["Weil er sehr schwer ist","Wegen seiner stromlinienförmigen Gestalt","Weil er viele Flossen hat","Weil er Kiemen hat"], a:1 },
-      { t:"open", q:"Welche Flosse ist der Hauptantrieb des Fisches?", keys:[["schwanzflos"]], muster:"Die Schwanzflosse." },
-      { t:"mc", q:"Wie bewegt die Schwanzflosse den Fisch vorwärts?", opts:["Sie drückt das Wasser zur Seite","Sie saugt Wasser an","Sie dreht sich wie ein Propeller","Sie stößt Luft aus"], a:0 },
-      { t:"open", q:"Welche Flossen sind doppelt (paarig) vorhanden?", keys:[["brust"],["bauch"]], muster:"Die Brustflossen und die Bauchflossen." },
-      { t:"mc", q:"Wozu dienen die Brustflossen und die Bauchflossen?", opts:["Zum Atmen","Zum Lenken (Steuern)","Als Hauptantrieb","Zum Fressen"], a:1 },
-      { t:"open", q:"Mit welchen zwei Flossen hält der Fisch das Gleichgewicht?", keys:[["rueckenflos","rueckenflos","ruecken"],["afterflos","after"]], muster:"Mit der Rückenflosse und der Afterflosse." },
-      { t:"mc", q:"Was würde passieren, wenn ein Fisch keine Rücken- und Afterflosse hätte?", opts:["Er könnte nicht mehr atmen","Er würde seitlich umkippen","Er könnte nicht mehr sehen","Er würde schneller schwimmen"], a:1 },
-      { t:"open", q:"Euer Versuch mit Knete: Welche Form sank im Wasser am schnellsten?", keys:[["spindel","stromlini","fischform"]], muster:"Die spindelförmige (stromlinienförmige) Form." },
-      { t:"mc", q:"Wo liegt die Afterflosse?", opts:["Oben auf dem Rücken","Hinten am Schwanz","Unten am Bauch, kurz vor dem Schwanz","Direkt hinter dem Kopf"], a:2 }
+    { type:"label", id:"k1", title:"Skelett: Kopf und Rumpf", diagram:"skeleton", items:["schnabel","schaedel","wirbel","gabel","brust","becken"] },
+    { type:"label", id:"k2", title:"Skelett: Flügel und Beine", diagram:"skeleton", items:["speiche","elle","oberarm","finger","mittelhand","handwurzel","oberschenkel","unterschenkel","mittelfuss","zehen"] },
+    { type:"sort", id:"k3", title:"Wo gehört der Knochen hin?", prompt:"Ordne jeden Knochen dem richtigen Körperteil zu.",
+      cats:[["kopf","Kopf"],["rumpf","Rumpf"],["fluegel","Flügel"],["bein","Bein"]],
+      items:[["Schädel","kopf"],["Hornschnabel","kopf"],["Wirbelsäule","rumpf"],["Brustbein","rumpf"],["Gabelbein","rumpf"],["Becken","rumpf"],["Oberarmknochen","fluegel"],["Elle","fluegel"],["Speiche","fluegel"],["Fingerknochen","fluegel"],["Oberschenkelknochen","bein"],["Unterschenkelknochen","bein"],["Mittelfußknochen","bein"],["Zehenknochen","bein"]] },
+    { type:"quiz", id:"k4", title:"Fragen zum Körperbau", questions:[
+      { t:"open", q:"Welche Körperform haben Vögel?", keys:[["stromlini","spindel"]], muster:"Sie sind stromlinienförmig." },
+      { t:"mc", q:"Warum erleichtert die Stromlinienform das Fliegen?", opts:["Sie bietet der Luft wenig Widerstand","Sie macht den Vogel schwerer","Sie hält den Vogel warm","Sie hilft beim Atmen"], a:0 },
+      { t:"open", q:"Was durchzieht den Körper der Kohlmeise und macht sie zum Wirbeltier?", keys:[["wirbelsaeul","wirbelsaul"]], muster:"Eine Wirbelsäule." },
+      { t:"mc", q:"Zu welcher Tiergruppe gehören Vögel, weil sie eine Wirbelsäule haben?", opts:["Zu den Insekten","Zu den Wirbeltieren","Zu den Weichtieren","Zu den Würmern"], a:1 },
+      { t:"open", q:"Welche Wirbel sind beim Vogel NICHT miteinander verwachsen?", keys:[["hals"]], muster:"Die Halswirbel." },
+      { t:"mc", q:"Warum ist das Skelett der Kohlmeise starr?", opts:["Weil fast alle Wirbelknochen miteinander verwachsen sind","Weil sie keine Knochen hat","Weil ihre Knochen aus Horn sind","Weil sie keine Halswirbel hat"], a:0 },
+      { t:"open", q:"An welchem Knochen setzen die großen Flugmuskeln an?", keys:[["brustbein"]], muster:"Am großen Brustbein." },
+      { t:"mc", q:"Womit sind die Rippen fest verbunden?", opts:["Mit dem Schädel","Mit dem Brustbein","Mit dem Becken","Mit den Flügeln"], a:1 },
+      { t:"open", q:"Welche Körperteile des Vogels sind NICHT mit Federn bedeckt?", keys:[["fuesse","fuss","fuesse","beine","fues"],["schnabel"]], muster:"Die Füße und der Schnabel." },
+      { t:"mc", q:"Wozu ist es gut, dass die Wirbelsäule eine starre Achse bildet?", opts:["Der Körper bleibt beim Fliegen stabil","Der Vogel kann den Kopf nicht drehen","Der Vogel wird schwerer","Der Vogel kann besser schwimmen"], a:0 }
     ]},
-    { type:"quiz", id:"a6", title:"Haut, Sinne und Körpertemperatur", questions:[
-      { t:"open", q:"Wie heißt die Linie aus feinen Poren an beiden Körperseiten des Fisches?", keys:[["seitenlini"]], muster:"Das Seitenlinienorgan." },
-      { t:"mc", q:"Wozu führen die Poren des Seitenlinienorgans?", opts:["Zu den Kiemen","Zu Sinneszellen unter der Haut","Zur Schwimmblase","Zum Magen"], a:1 },
-      { t:"open", q:"Wozu dient den Fischen das Seitenlinienorgan?", keys:[["bewegung","stroemung","druck","reiz","beute","feind","hindernis","wahrnehm","spuer"]], muster:"Damit nimmt der Fisch kleinste Bewegungen (Druckveränderungen) im Wasser wahr – so erkennt er Beute, Feinde und Hindernisse." },
-      { t:"mc", q:"Wie sind die Schuppen eines Fisches angeordnet?", opts:["Kreuz und quer","Dachziegelartig, entgegen der Schwimmrichtung","Nebeneinander wie ein Schachbrett","Nur am Kopf"], a:1 },
-      { t:"open", q:"Welchen Vorteil hat die Schleimschicht auf den Schuppen?", keys:[["reibung","widerstand","gleit","rutsch"]], muster:"Sie verringert die Reibung – der Wasserwiderstand wird kleiner." },
-      { t:"mc", q:"Was schützen die harten Kiemendeckel?", opts:["Die Augen","Die empfindlichen Kiemen","Die Schwimmblase","Die Eier"], a:1 },
-      { t:"open", q:"Warum kann eine Forelle gut nach vorn und nach hinten sehen?", keys:[["seitlich","seite"]], muster:"Weil ihre Augen seitlich am Kopf sitzen." },
-      { t:"mc", q:"Womit spürt die Forelle ihre Nahrung im Wasser auf?", opts:["Mit der Afterflosse","Mit den Geschmacksknospen am Mund","Mit den Schuppen","Mit der Schwimmblase"], a:1 },
-      { t:"open", q:"Was passiert mit den Fischen im Winter?", keys:[["kaeltestarr","starre","starr"]], muster:"Sie verfallen am Grund des Gewässers in eine Kältestarre; ihre Körpertemperatur sinkt stark ab." },
-      { t:"mc", q:"Was bedeutet „wechselwarm“?", opts:["Die Körpertemperatur ist immer gleich","Die Körpertemperatur hängt von der Wassertemperatur ab","Der Fisch wechselt seine Farbe","Der Fisch schwimmt mal warm, mal kalt"], a:1 }
+    { type:"pick", id:"k5", title:"Tippe das richtige Wort an", prompt:"Nur ein Wort passt. Die falschen werden durchgestrichen.", lines:[
+      "Der Körper der Vögel ist {eckig|*stromlinienförmig}. Er bietet der Luft {viel|*wenig} Widerstand.",
+      "Vögel haben eine Wirbelsäule. Sie sind {*Wirbeltiere|Insekten}.",
+      "Bis auf die {*Halswirbel|Schwanzwirbel} sind alle Wirbelknochen miteinander verwachsen.",
+      "Die Rippen sind fest mit dem großen {Becken|*Brustbein} verbunden.",
+      "Am Brustbein setzen die kräftigen {*Flugmuskeln|Federn} an.",
+      "Nur die Füße und der {Flügel|*Schnabel} sind nicht mit Federn bedeckt."
     ]},
-    { type:"pick", id:"a7", title:"Tippe das richtige Wort an", prompt:"Nur ein Wort passt. Die falschen werden durchgestrichen.", lines:[
-      "Der Körper eines Fisches lässt sich in Kopf, {*Rumpf|Flosse} und Schwanz einteilen.",
-      "Die {Rückenflosse|*Schwanzflosse} dient dem Fisch als Hauptantrieb.",
-      "Brust- und Bauchflossen dienen dem Fisch zum {*Lenken|Atmen}.",
-      "Mit der Rückenflosse und der Afterflosse hält der Fisch das {Tempo|*Gleichgewicht}.",
-      "Das Seitenlinienorgan zieht sich vom {*Kopf|Bauch} bis zur Schwanzflosse.",
-      "Die Schuppen liegen {nebeneinander|*dachziegelartig} übereinander.",
-      "Die Schleimschicht sorgt für {mehr|*weniger} Reibung.",
-      "Fische sind {gleichwarme|*wechselwarme} Tiere."
-    ]},
-    { type:"label", id:"a8", extra:true, title:"Beschrifte den Fisch – ohne Hilfe", diagram:"fish", mode:"write" },
-    { type:"write", id:"a9", extra:true, title:"Versuchsprotokoll: Warum haben fast alle Fische eine ähnliche Form?", prompt:"Erkläre mit eigenen Worten: Was habt ihr im Versuch gemacht, was ist passiert und was bedeutet das für die Form der Fische?", keywords:["Knete","Rohr mit Wasser","spindelförmig","am schnellsten","Wasserwiderstand"],
-      muster:"Wir haben Figuren aus Knete in verschiedenen Formen in ein Rohr mit Wasser fallen lassen. Die spindelförmige Figur ist am schnellsten gesunken. Diese Form hat den geringsten Wasserwiderstand. Deshalb haben fast alle Fische eine stromlinienförmige Gestalt – so gleiten sie ohne viel Widerstand durchs Wasser." }
+    { type:"label", id:"k6", extra:true, title:"Skelett beschriften – ohne Hilfe", diagram:"skeleton", mode:"write", items:["schnabel","schaedel","wirbel","brust","becken","oberarm","elle","speiche"] },
+    { type:"write", id:"k7", extra:true, title:"Warum können Vögel fliegen?", prompt:"Erkläre mit eigenen Worten, wie der Körperbau der Kohlmeise ihr beim Fliegen hilft.", keywords:["stromlinienförmig","wenig Widerstand","starre Wirbelsäule","stabil","Brustbein","Flugmuskeln"],
+      muster:"Der Körper der Kohlmeise ist stromlinienförmig und bietet der Luft wenig Widerstand. Ihre Wirbelknochen sind bis auf die Halswirbel miteinander verwachsen. So bildet die Wirbelsäule eine starre Achse und der Körper bleibt beim Fliegen stabil. Am großen Brustbein setzen die kräftigen Flugmuskeln an." }
   ],
   cards: [
-    ["Kopf, Rumpf, Schwanz", "Die drei Körperabschnitte des Fisches."],
-    ["stromlinienförmig", "Spindelförmige Gestalt – der Fisch gleitet ohne viel Widerstand durchs Wasser."],
-    ["Schwanzflosse", "Hauptantrieb: drückt das Wasser zur Seite und bewegt den Fisch vorwärts."],
-    ["Brust- und Bauchflossen", "Steuerung: Sie lenken den Fisch. Sie sind paarig (doppelt) vorhanden."],
-    ["Rücken- und Afterflosse", "Gleichgewicht: Sie verhindern, dass der Fisch seitlich umkippt."],
-    ["Seitenlinienorgan", "Linie aus feinen Poren vom Kopf bis zur Schwanzflosse; nimmt kleinste Bewegungen im Wasser wahr."],
-    ["Sinneszellen", "Liegen unter der Haut am Ende der Poren des Seitenlinienorgans und werden durch Bewegungen im Wasser gereizt."],
-    ["Schuppen", "Liegen dachziegelartig entgegen der Schwimmrichtung und schützen den Körper vor Verletzungen."],
-    ["Schleimschicht", "Bedeckt die Schuppen – weniger Reibung, weniger Wasserwiderstand."],
-    ["Kiemendeckel", "Harte Deckel, die die empfindlichen Kiemen schützen."],
-    ["Augen der Forelle", "Seitlich am Kopf – gute Sicht nach vorn und nach hinten."],
-    ["wechselwarm", "Die Körpertemperatur hängt von der Wassertemperatur ab."],
-    ["Kältestarre", "Im Winter am Grund des Gewässers: Die Körpertemperatur sinkt stark ab."]
+    ["stromlinienförmig", "Körperform der Vögel – bietet der Luft wenig Widerstand."],
+    ["Wirbeltier", "Tier mit Wirbelsäule – Vögel sind Wirbeltiere."],
+    ["starres Skelett", "Bis auf die Halswirbel sind alle Wirbelknochen verwachsen – der Körper bleibt beim Fliegen stabil."],
+    ["Brustbein", "Großer Knochen, mit dem die Rippen verbunden sind. Hier setzen die Flugmuskeln an."],
+    ["Flugmuskeln", "Große, kräftige Muskeln, die am Brustbein ansetzen und die Flügel bewegen."],
+    ["Federkleid", "Alle Vögel haben Federn. Nur Füße und Schnabel sind nicht mit Federn bedeckt."],
+    ["Gabelbein", "Knochen im Rumpf des Vogels, zwischen den Schultern."],
+    ["Knochen des Beins", "Oberschenkelknochen, Unterschenkelknochen, Mittelfußknochen, Zehenknochen."],
+    ["Knochen des Kopfes", "Schädel und Hornschnabel."]
   ],
   test: [
-    { t:"open", q:"Nenne die drei Körperabschnitte des Fisches.", keys:[["kopf"],["rumpf","koerper"],["schwanz"]], muster:"Kopf, Rumpf und Schwanz." },
-    { t:"open", q:"Welche Aufgabe hat die Schwanzflosse?", keys:[["antrieb","vorwaerts","vorantreib","schwimm","bewegt","antreib"]], muster:"Sie ist der Hauptantrieb – sie bewegt den Fisch vorwärts." },
-    { t:"open", q:"Welche Flossen sind paarig vorhanden?", keys:[["brust"],["bauch"]], muster:"Brustflossen und Bauchflossen." },
-    { t:"open", q:"Wie heißt das Sinnesorgan, mit dem Fische kleinste Bewegungen im Wasser wahrnehmen?", keys:[["seitenlini"]], muster:"Das Seitenlinienorgan." },
-    { t:"open", q:"Wie nennt man Tiere, deren Körpertemperatur von der Umgebung abhängt?", keys:[["wechselwarm"]], muster:"Wechselwarme Tiere." },
-    { t:"mc", q:"Wozu dienen Rückenflosse und Afterflosse?", opts:["Zum Lenken","Für das Gleichgewicht","Als Antrieb","Zum Atmen"], a:1 },
-    { t:"mc", q:"Wozu dienen Brust- und Bauchflossen?", opts:["Zum Steuern","Für das Gleichgewicht","Als Hauptantrieb","Zum Schutz der Kiemen"], a:0 },
-    { t:"mc", q:"Warum gibt es durch die Schleimschicht weniger Wasserwiderstand?", opts:["Weil sie warm hält","Weil sie die Reibung verringert","Weil sie die Schuppen schwerer macht","Weil sie Sauerstoff speichert"], a:1 },
-    { t:"mc", q:"Wie zeigen die Schuppen?", opts:["Entgegen der Schwimmrichtung (dachziegelartig)","In Schwimmrichtung nach vorn","Alle nach oben","Gar nicht – Fische haben keine Schuppen"], a:0 },
-    { t:"mc", q:"Wohin führen die Poren des Seitenlinienorgans?", opts:["Zu den Kiemen","Zu Sinneszellen unter der Haut","Zum Herzen","Ins Maul"], a:1 }
+    { t:"open", q:"Welche Körperform haben alle Vögel?", keys:[["stromlini","spindel"]], muster:"Stromlinienförmig." },
+    { t:"open", q:"Warum sind Vögel Wirbeltiere?", keys:[["wirbelsaeul","wirbelsaul","wirbel"]], muster:"Weil sie eine Wirbelsäule haben." },
+    { t:"open", q:"An welchem Knochen setzen die Flugmuskeln an?", keys:[["brustbein"]], muster:"Am Brustbein." },
+    { t:"open", q:"Welche Wirbel sind nicht miteinander verwachsen?", keys:[["hals"]], muster:"Die Halswirbel." },
+    { t:"open", q:"Was bedeckt den Körper aller Vögel?", keys:[["feder"]], muster:"Ein Federkleid (Federn)." },
+    { t:"mc", q:"Was bewirkt die Stromlinienform?", opts:["Wenig Luftwiderstand","Mehr Gewicht","Bessere Sicht","Wärmere Federn"], a:0 },
+    { t:"mc", q:"Warum bleibt der Vogelkörper beim Fliegen stabil?", opts:["Weil die Wirbelsäule eine starre Achse bildet","Weil der Vogel sehr schwer ist","Weil er keine Knochen hat","Weil er den Kopf nicht bewegt"], a:0 },
+    { t:"mc", q:"Welcher Knochen gehört zum Kopf?", opts:["Becken","Schädel","Elle","Brustbein"], a:1 },
+    { t:"mc", q:"Welcher Knochen gehört zum Bein?", opts:["Speiche","Gabelbein","Mittelfußknochen","Schädel"], a:2 },
+    { t:"mc", q:"Welche Körperteile sind nicht mit Federn bedeckt?", opts:["Flügel und Schwanz","Füße und Schnabel","Kopf und Hals","Bauch und Rücken"], a:1 }
   ]
 },
 // ================================================================ 2
 {
-  id: "atmung", emoji: "🫧", color: "#2f6fd0", title: "Atmung",
-  short: "Wie Fische unter Wasser atmen",
+  id: "fluegel", emoji: "🕊️", color: "#e0793a", title: "Die Flügel",
+  short: "Knochen im Flügel und Vergleich mit dem Arm",
   learn: `
-  <div class="box def">Im Gegensatz zu uns Menschen können Fische <b>unter Wasser atmen</b>. Sie nehmen den Sauerstoff nicht aus der Luft, sondern <b>filtern ihn aus dem Wasser</b> – es ist der im Wasser gelöste Sauerstoff.</div>
+  <div class="box def">Die Flügel sind zu <b>Flugorganen umgewandelte Gliedmaßen</b>. Bei den Vögeln sind die <b>Vordergliedmaßen</b> zu Flügeln umgebildet.</div>
 
-  <h3>Kiemen statt Lunge</h3>
-  <p>Anstelle einer Lunge haben Fische <b>Kiemen</b>. Sie liegen <b>an beiden Seiten hinter dem Kopf</b> und werden von harten <b>Kiemendeckeln</b> geschützt, die sich öffnen und schließen lassen.</p>
-  <p>Die Kiemen bestehen aus knöchernen <b>Kiemenbögen</b>. An ihnen sind <b>hunderte hauchdünne, stark durchblutete Kiemenblättchen</b> befestigt. In den Kiemenblättchen verlaufen <b>Blutgefäße</b>.</p>
-  <div class="dg" data-d="gillClose"></div>
-  <p class="small">Ein Kiemenbogen mit vielen Kiemenblättchen. Rot: Blutgefäß mit sauerstoffreichem Blut · Blau: Blutgefäß mit sauerstoffarmem Blut.</p>
+  <h3>Die Knochen im Flügel</h3>
+  <p>Jeder Flügel besteht aus den <b>Oberarm-</b>, <b>Unterarm-</b>, <b>Hand-</b> und <b>Fingerknochen</b>. Zum Unterarm gehören die <b>Elle</b> und die <b>Speiche</b>, zur Hand die <b>Handwurzelknochen</b> und die <b>Mittelhandknochen</b>.</p>
+  <div class="dg" data-d="wing"></div>
 
-  <h3>Ein- und Ausatmen</h3>
-  <p>So sieht der Kopf des Fisches von oben aus, wenn man ihn aufschneidet. Tippe auf die Knöpfe:</p>
-  <div data-w="breath"></div>
+  <h3>Federn als Tragflächen</h3>
+  <p>Die <b>Flugfedern</b> stecken in der Haut der Flügel und bilden die <b>Tragflächen</b> für das Fliegen. Die Federn bestehen aus <b>Horn</b> – einem sehr leichten, festen Material.</p>
+
+  <h3>Vogelflügel und Menschenarm im Vergleich</h3>
+  <div class="dg" data-d="wingArm"></div>
   <table class="tbl fintbl">
-    <tr><th></th><th>Maul</th><th>Kiemendeckel</th><th>Wasser</th></tr>
-    <tr><td>Einströmen (Einatmen)</td><td>geöffnet</td><td>geschlossen</td><td>sauerstoff<b>reiches</b> Wasser strömt <b>in die</b> Kiemen</td></tr>
-    <tr><td>Ausstoßen (Ausatmen)</td><td>geschlossen</td><td>geöffnet</td><td>sauerstoff<b>armes</b> Wasser strömt <b>aus den</b> Kiemen</td></tr>
+    <tr><th></th><th>Vogelflügel</th><th>Arm des Menschen</th></tr>
+    <tr><td>Gleich</td><td colspan="2">Beide haben dieselben Knochen in derselben Reihenfolge: Oberarmknochen → Elle und Speiche → Handwurzelknochen → Mittelhandknochen → Fingerknochen.</td></tr>
+    <tr><td>Im Knochen</td><td>hohl, mit <b>Luft</b> gefüllt (Luftsack im Oberarmknochen)</td><td>mit <b>Knochenmark</b> gefüllt</td></tr>
+    <tr><td>Hand und Finger</td><td>wenige, kurze Finger; Knochen teilweise verwachsen</td><td>fünf bewegliche Finger</td></tr>
+    <tr><td>Aufgabe</td><td>Fliegen – die Federn bilden die Tragfläche</td><td>Greifen und Halten</td></tr>
   </table>
-  <div class="box tip">💡 Merke: <b>Maul auf – Deckel zu.</b> <b>Maul zu – Deckel auf.</b><br>Das Ein- und Ausatmen geschieht in einem ständigen Kreislauf. Anders als bei uns Menschen kann der Fisch gleichzeitig ein- und ausatmen.</div>
+  <p class="small">Die Zeilen „Hand und Finger“ und „Aufgabe“ habe ich nach der Abbildung M1 im Buch ergänzt – das Buch fragt nach Gemeinsamkeiten und Unterschieden.</p>
 
-  <h3>Der Gasaustausch</h3>
-  <ol>
-    <li>Beim Atmen öffnet und schließt der Fisch ständig sein Maul.</li>
-    <li>Wenn der Fisch sein Maul öffnet, strömt Wasser durch die <b>Mundhöhle</b> zu den <b>Kiemenblättchen</b>.</li>
-    <li>Dort wird <b>Sauerstoff</b>, der im Wasser gelöst ist, vom <b>Blut</b> aufgenommen. Das Blut verteilt den Sauerstoff im ganzen Körper.</li>
-    <li>Im Blut gelöstes <b>Kohlenstoffdioxid</b> wird an das Wasser abgegeben. Diesen Vorgang nennt man <b>Gasaustausch</b>.</li>
-    <li>Schließt der Fisch sein Maul wieder, wird das Wasser mit dem Kohlenstoffdioxid an den Kiemenblättchen vorbei nach außen gedrückt.</li>
-  </ol>
-
-  <h3>Warum sind die Kiemenblättchen so dünn und so viele?</h3>
-  <ul>
-    <li><b>Hauchdünn und stark durchblutet:</b> Der Sauerstoff hat nur einen ganz kurzen Weg vom Wasser ins Blut. So gelangt er leicht hinein.</li>
-    <li><b>Viele Kiemenblättchen übereinander:</b> Zusammen haben sie eine riesige Oberfläche. An einer großen Fläche kann viel Sauerstoff auf einmal aufgenommen werden. Das nennt man <b>Oberflächenvergrößerung</b>.</li>
-  </ul>
-  <p class="small">Diese Erklärungen ergänzen die Aufgaben 3 und 4 auf der Buchseite „Kiemenatmung“.</p>
-  <h3>⭐ Das Wichtigste für Montag</h3>
-  <div class="box sum"><ul><li>Fische atmen mit <b>Kiemen</b> statt einer Lunge. Den Sauerstoff holen sie <b>aus dem Wasser</b>.</li><li>Die Kiemen bestehen aus <b>Kiemenbögen</b> mit vielen dünnen, gut durchbluteten <b>Kiemenblättchen</b>.</li><li><b>Einströmen</b>: Maul auf, Kiemendeckel zu – sauerstoffreiches Wasser strömt in die Kiemen.</li><li><b>Ausstoßen</b>: Maul zu, Kiemendeckel auf – sauerstoffarmes Wasser strömt hinaus.</li><li><b>Gasaustausch</b>: Sauerstoff geht ins Blut, Kohlenstoffdioxid ins Wasser.</li></ul></div>`,
+  <h3>⭐ Das Wichtigste</h3>
+  <div class="box sum"><ul>
+    <li>Die <b>Vordergliedmaßen</b> sind zu <b>Flügeln</b> (Flugorganen) umgebildet.</li>
+    <li>Jeder Flügel hat <b>Oberarm-, Unterarm- (Elle und Speiche), Hand- und Fingerknochen</b>.</li>
+    <li>Die <b>Flugfedern</b> stecken in der Haut der Flügel und bilden die <b>Tragflächen</b>.</li>
+    <li>Flügel und Arm haben <b>dieselben Knochen</b>. Aber: Vogelknochen sind <b>hohl und mit Luft</b> gefüllt, unsere Knochen mit <b>Knochenmark</b>.</li>
+  </ul></div>`,
   practice: [
-    { type:"label", id:"b1", title:"Beschrifte den Fischkopf", diagram:"gills", state:"in", items:["mund","kh","kb","kbl"], prompt:"Wie auf dem Arbeitsblatt: Tippe einen Begriff an und dann die passende Nummer." },
-    { type:"label", id:"b2", extra:true, title:"Bau der Kieme", diagram:"gillClose", prompt:"Tippe einen Begriff an und dann die passende Nummer." },
-    { type:"pick", id:"b3", title:"Streiche durch, was nicht passt", prompt:"Wie auf dem Arbeitsblatt: Tippe das richtige Wort an – das falsche wird durchgestrichen.", lines:[
-      "Bild 1 – Einströmen: {*Sauerstoffreiches|Sauerstoffarmes} Wasser strömt {*in die|aus den} Kiemen. Kiemendeckel {*geschlossen|geöffnet}.",
-      "Bild 2 – Ausstoßen: {Sauerstoffreiches|*Sauerstoffarmes} Wasser strömt {in die|*aus den} Kiemen. Kiemendeckel {geschlossen|*geöffnet}.",
-      "Wenn der Fisch sein Maul {*öffnet|schließt}, strömt Wasser in die Mundhöhle.",
-      "Fische nehmen den Sauerstoff aus {der Luft|*dem Wasser} auf.",
-      "Anstelle einer {*Lunge|Leber} haben Fische Kiemen."
+    { type:"label", id:"f1", title:"Beschrifte den Vogelflügel", diagram:"wing" },
+    { type:"label", id:"f2", title:"Beschrifte den Arm des Menschen", diagram:"arm" },
+    { type:"order", id:"f3", title:"Von der Schulter bis zur Flügelspitze", prompt:"Tippe die Knochen in der richtigen Reihenfolge an – von der Schulter nach außen.", items:["Oberarmknochen","Elle und Speiche","Handwurzelknochen","Mittelhandknochen","Fingerknochen"] },
+    { type:"sort", id:"f4", title:"Vogel, Mensch oder beide?", prompt:"Gilt das nur für den Vogelflügel, nur für den Arm des Menschen oder für beide?",
+      cats:[["v","🐦 nur Vogelflügel"],["m","🧍 nur Menschenarm"],["b","🤝 beide"]],
+      items:[["Oberarmknochen","b"],["Elle und Speiche","b"],["Handwurzelknochen","b"],["Mittelhand- und Fingerknochen","b"],["Knochen hohl und mit Luft gefüllt","v"],["Federn bilden die Tragfläche","v"],["Knochen mit Knochenmark gefüllt","m"],["fünf bewegliche Finger","m"]] },
+    { type:"quiz", id:"f5", title:"Fragen zu den Flügeln", questions:[
+      { t:"open", q:"Welche Gliedmaßen sind beim Vogel zu Flügeln umgebildet?", keys:[["vorder","arm"]], muster:"Die Vordergliedmaßen." },
+      { t:"mc", q:"Was sind die Flügel?", opts:["Zu Flugorganen umgewandelte Gliedmaßen","Große Federn ohne Knochen","Teile des Schnabels","Hinterbeine"], a:0 },
+      { t:"open", q:"Welche zwei Knochen bilden den Unterarm?", keys:[["=elle","ellen"],["speiche"]], muster:"Elle und Speiche." },
+      { t:"mc", q:"Welcher Knochen sitzt direkt an der Schulter?", opts:["Fingerknochen","Oberarmknochen","Mittelhandknochen","Speiche"], a:1 },
+      { t:"open", q:"Was bilden die Flugfedern?", keys:[["tragflae","tragfla","flaeche"]], muster:"Die Tragflächen für das Fliegen." },
+      { t:"mc", q:"Wo stecken die Flugfedern?", opts:["Im Knochen","In der Haut der Flügel","Im Schnabel","In der Lunge"], a:1 },
+      { t:"open", q:"Womit ist der Oberarmknochen beim Menschen gefüllt?", keys:[["mark"]], muster:"Mit Knochenmark." },
+      { t:"mc", q:"Was ist im Oberarmknochen des Vogels?", opts:["Knochenmark","Ein Luftsack – der Knochen ist mit Luft gefüllt","Wasser","Federn"], a:1 },
+      { t:"open", q:"Nenne eine Gemeinsamkeit von Vogelflügel und Menschenarm.", keys:[["knochen","oberarm","elle","speiche","hand","finger","gleich","gliedmass"]], muster:"Beide haben dieselben Knochen in derselben Reihenfolge: Oberarm, Elle und Speiche, Hand- und Fingerknochen." },
+      { t:"mc", q:"Woraus bestehen die Federn?", opts:["Aus Knochen","Aus Horn","Aus Haaren","Aus Muskeln"], a:1 }
     ]},
-    { type:"order", id:"b4", title:"Atmungsvorgänge in die richtige Reihenfolge", prompt:"Der Text ist durcheinandergeraten. Tippe die Sätze in der richtigen Reihenfolge an.", items:[
-      "Beim Atmen öffnet und schließt der Fisch ständig sein Maul.",
-      "Wenn der Fisch sein Maul öffnet, strömt Wasser durch die Mundhöhle zu den Kiemenblättchen.",
-      "Dort wird Sauerstoff, der im Wasser gelöst ist, vom Blut aufgenommen.",
-      "Im Blut gelöstes Kohlenstoffdioxid wird an das Wasser abgegeben. Diesen Vorgang nennt man Gasaustausch.",
-      "Schließt der Fisch sein Maul anschließend wieder, wird das Wasser mit dem Kohlenstoffdioxid an den Kiemenblättchen vorbei nach außen gedrückt."
+    { type:"pick", id:"f6", title:"Tippe das richtige Wort an", prompt:"Nur ein Wort passt.", lines:[
+      "Die Flügel sind zu {*Flugorganen|Laufbeinen} umgewandelte Gliedmaßen.",
+      "Jeder Flügel besteht aus Oberarm-, {*Unterarm-|Oberschenkel-}, Hand- und Fingerknochen.",
+      "Die Flugfedern stecken in der {*Haut|Lunge} der Flügel und bilden die {Luftsäcke|*Tragflächen}.",
+      "Die Knochen des Menschen sind mit {Luft|*Knochenmark} gefüllt, die Knochen des Vogels mit {*Luft|Knochenmark}."
     ]},
-    { type:"sort", id:"b5", extra:true, title:"Einströmen oder Ausstoßen?", prompt:"Gehört der Satz zum Einströmen (Einatmen) oder zum Ausstoßen (Ausatmen)?",
-      cats:[["in","Einströmen (Einatmen)"],["out","Ausstoßen (Ausatmen)"]],
-      items:[["Das Maul ist geöffnet.","in"],["Die Kiemendeckel sind geschlossen.","in"],["Sauerstoffreiches Wasser strömt in die Kiemen.","in"],["Wasser strömt durch die Mundhöhle zu den Kiemenblättchen.","in"],["Das Maul ist geschlossen.","out"],["Die Kiemendeckel sind geöffnet.","out"],["Sauerstoffarmes Wasser strömt aus den Kiemen.","out"],["Wasser mit Kohlenstoffdioxid wird nach außen gedrückt.","out"]] },
-    { type:"quiz", id:"b6", title:"Fragen zur Atmung", questions:[
-      { t:"open", q:"Womit atmen Fische?", keys:[["kieme"]], muster:"Mit Kiemen." },
-      { t:"mc", q:"Woher nehmen Fische ihren Sauerstoff?", opts:["Aus der Luft über dem Wasser","Aus dem Wasser – es ist darin gelöst","Aus ihrer Nahrung","Aus der Schwimmblase"], a:1 },
-      { t:"open", q:"Wo befinden sich die Kiemen?", keys:[["kopf"]], muster:"An beiden Seiten hinter dem Kopf." },
-      { t:"mc", q:"Was passiert, wenn der Fisch sein Maul öffnet?", opts:["Die Kiemendeckel öffnen sich","Sauerstoffreiches Wasser strömt in die Kiemen","Wasser strömt aus den Kiemen","Der Fisch hört auf zu atmen"], a:1 },
-      { t:"open", q:"Sind die Kiemendeckel beim Einströmen geöffnet oder geschlossen?", keys:[["geschlossen","zu"]], muster:"Geschlossen." },
-      { t:"mc", q:"Welches Gas gibt der Fisch über die Kiemen an das Wasser ab?", opts:["Sauerstoff","Kohlenstoffdioxid","Stickstoff","Wasserdampf"], a:1 },
-      { t:"open", q:"Wie nennt man den Vorgang, bei dem Sauerstoff ins Blut gelangt und Kohlenstoffdioxid an das Wasser abgegeben wird?", keys:[["gasaustausch"]], muster:"Gasaustausch." },
-      { t:"mc", q:"Wie ist das Wasser, das beim Ausstoßen aus den Kiemen strömt?", opts:["Sauerstoffreich","Sauerstoffarm","Salzig","Warm"], a:1 },
-      { t:"open", q:"Was ist beim Atmen anders als bei uns Menschen? Nenne einen Unterschied.", keys:[["kieme","wasser","gleichzeitig","lunge"]], muster:"Fische atmen mit Kiemen statt mit einer Lunge und nehmen den Sauerstoff aus dem Wasser. Sie können gleichzeitig ein- und ausatmen." },
-      { t:"mc", q:"Was nimmt das Blut in den Kiemenblättchen auf?", opts:["Sauerstoff","Kohlenstoffdioxid","Wasser","Nahrung"], a:0 }
-    ]},
-    { type:"quiz", id:"b7", title:"Bau der Kiemen", questions:[
-      { t:"open", q:"Woraus bestehen die Kiemen? Nenne die zwei Teile.", keys:[["bogen","boegen"],["blaettchen","blattchen"]], muster:"Aus knöchernen Kiemenbögen und vielen Kiemenblättchen." },
-      { t:"mc", q:"Wie viele Kiemenblättchen sitzen an den Kiemenbögen?", opts:["Eins","Zwei","Hunderte","Gar keine"], a:2 },
-      { t:"open", q:"Was verläuft in den Kiemenblättchen?", keys:[["blut"]], muster:"Blutgefäße – die Kiemenblättchen sind stark durchblutet." },
-      { t:"mc", q:"Warum sind die Kiemenblättchen hauchdünn?", opts:["Damit sie leicht sind","Damit der Sauerstoff leicht ins Blut gelangt","Damit sie schön aussehen","Damit sie nicht schmutzig werden"], a:1 },
-      { t:"open", q:"Was schützt die empfindlichen Kiemen?", keys:[["kiemendeck","deckel"]], muster:"Die harten Kiemendeckel." },
-      { t:"mc", q:"Warum sind viele Kiemenblättchen übereinandergestapelt?", opts:["Damit die Fläche groß wird und viel Sauerstoff aufgenommen werden kann","Damit der Fisch schwerer wird","Damit Wasser nicht hindurchfließt","Damit der Fisch besser sieht"], a:0 },
-      { t:"open", q:"Wie heißt das Prinzip, wenn viele dünne Blättchen zusammen eine große Fläche bilden?", keys:[["oberflaechenvergroesser","oberflaech","oberflach"]], muster:"Oberflächenvergrößerung." },
-      { t:"mc", q:"Aus welchem Material sind die Kiemenbögen?", opts:["Aus Knochen (knöchern)","Aus Schuppen","Aus Schleim","Aus Gas"], a:0 }
-    ]},
-    { type:"label", id:"b8", extra:true, title:"Beschrifte den Fischkopf – ohne Hilfe", diagram:"gills", state:"in", mode:"write" },
-    { type:"write", id:"b9", extra:true, title:"Beschreibe das Ein- und Ausatmen", prompt:"Beschreibe das Ein- und Ausatmen des Fisches. Beachte dabei das Maul und die Kiemendeckel.", keywords:["Maul geöffnet","Kiemendeckel geschlossen","sauerstoffreiches Wasser","Kiemenblättchen","Maul geschlossen","Kiemendeckel geöffnet","sauerstoffarmes Wasser"],
-      muster:"Beim Einatmen öffnet der Fisch sein Maul. Die Kiemendeckel sind dabei geschlossen. Sauerstoffreiches Wasser strömt durch die Mundhöhle an den Kiemenblättchen vorbei und der Sauerstoff gelangt ins Blut. Beim Ausatmen schließt der Fisch sein Maul und die Kiemendeckel öffnen sich. Das sauerstoffarme Wasser mit dem Kohlenstoffdioxid wird an der Seite des Kopfes nach außen gedrückt." }
+    { type:"label", id:"f7", extra:true, title:"Vogelflügel beschriften – ohne Hilfe", diagram:"wing", mode:"write" },
+    { type:"write", id:"f8", extra:true, title:"Gemeinsamkeiten und Unterschiede", prompt:"Beschreibe Gemeinsamkeiten und Unterschiede von Vogelflügel und Arm des Menschen.", keywords:["gleiche Knochen","Oberarm","Elle und Speiche","Hand- und Fingerknochen","Luft","Knochenmark","Federn"],
+      muster:"Gemeinsam: Vogelflügel und Menschenarm haben dieselben Knochen in derselben Reihenfolge – Oberarmknochen, Elle und Speiche, Handwurzel-, Mittelhand- und Fingerknochen. Unterschiede: Die Knochen des Vogels sind hohl und mit Luft gefüllt, die des Menschen mit Knochenmark. Der Vogel hat nur wenige, kurze Finger. Am Flügel stecken Federn, die die Tragfläche bilden – der Arm des Menschen dient zum Greifen." }
   ],
   cards: [
-    ["Kiemen", "Atmungsorgane der Fische, an beiden Seiten hinter dem Kopf."],
-    ["Kiemendeckel", "Harte Deckel, die die Kiemen schützen. Sie lassen sich öffnen und schließen."],
-    ["Kiemenbogen", "Knöcherner Bogen, an dem die Kiemenblättchen befestigt sind."],
-    ["Kiemenblättchen", "Hunderte hauchdünne, stark durchblutete Blättchen – hier gelangt der Sauerstoff ins Blut."],
-    ["Mundhöhle", "Durch sie strömt das Wasser zu den Kiemen, wenn der Fisch das Maul öffnet."],
-    ["Kiemenhöhle", "Der Raum bei den Kiemen unter dem Kiemendeckel."],
-    ["Einströmen", "Maul offen, Kiemendeckel geschlossen – sauerstoffreiches Wasser strömt in die Kiemen."],
-    ["Ausstoßen", "Maul geschlossen, Kiemendeckel geöffnet – sauerstoffarmes Wasser strömt hinaus."],
-    ["Gasaustausch", "Sauerstoff geht vom Wasser ins Blut, Kohlenstoffdioxid vom Blut ins Wasser."],
-    ["Kohlenstoffdioxid", "Gas, das der Fisch über die Kiemen an das Wasser abgibt."],
-    ["Oberflächenvergrößerung", "Viele dünne Kiemenblättchen ergeben eine riesige Fläche – so kann viel Sauerstoff aufgenommen werden."]
+    ["Flügel", "Zu Flugorganen umgewandelte Vordergliedmaßen."],
+    ["Knochen im Flügel", "Oberarmknochen, Elle und Speiche, Handwurzel-, Mittelhand- und Fingerknochen."],
+    ["Unterarm", "Besteht aus Elle und Speiche."],
+    ["Flugfedern", "Stecken in der Haut der Flügel und bilden die Tragflächen."],
+    ["Horn", "Sehr leichtes, festes Material – daraus bestehen Federn und Schnabelüberzug."],
+    ["Flügel und Arm: gleich", "Dieselben Knochen in derselben Reihenfolge."],
+    ["Flügel und Arm: verschieden", "Vogelknochen: hohl, mit Luft. Menschenknochen: mit Knochenmark."]
   ],
   test: [
-    { t:"open", q:"Womit atmen Fische?", keys:[["kieme"]], muster:"Mit Kiemen." },
-    { t:"open", q:"Woraus nehmen Fische den Sauerstoff auf?", keys:[["wasser"]], muster:"Aus dem Wasser (gelöster Sauerstoff)." },
-    { t:"open", q:"Was ist beim Ausstoßen geöffnet: das Maul oder die Kiemendeckel?", keys:[["kiemendeck","deckel"]], muster:"Die Kiemendeckel (das Maul ist geschlossen)." },
-    { t:"open", q:"Wie heißt der Vorgang, bei dem Sauerstoff und Kohlenstoffdioxid ausgetauscht werden?", keys:[["gasaustausch"]], muster:"Gasaustausch." },
-    { t:"open", q:"Woran sind die Kiemenblättchen befestigt?", keys:[["kiemenbog","bogen","boegen"]], muster:"An den knöchernen Kiemenbögen." },
-    { t:"mc", q:"Was gilt beim Einströmen?", opts:["Maul offen, Kiemendeckel geschlossen","Maul geschlossen, Kiemendeckel offen","Maul und Kiemendeckel offen","Maul und Kiemendeckel geschlossen"], a:0 },
-    { t:"mc", q:"Welches Wasser strömt in die Kiemen?", opts:["Sauerstoffarmes","Sauerstoffreiches","Wasser ohne Sauerstoff","Salzwasser"], a:1 },
-    { t:"mc", q:"Was wird vom Blut an das Wasser abgegeben?", opts:["Sauerstoff","Kohlenstoffdioxid","Nährstoffe","Schleim"], a:1 },
-    { t:"mc", q:"Warum sind die Kiemenblättchen stark durchblutet?", opts:["Damit viel Sauerstoff ins Blut aufgenommen werden kann","Damit der Fisch rot aussieht","Damit sie warm bleiben","Damit sie nicht brechen"], a:0 },
-    { t:"mc", q:"Was stimmt?", opts:["Fische haben eine Lunge","Fische atmen nur an der Wasseroberfläche","Fische können gleichzeitig ein- und ausatmen","Fische atmen durch die Schuppen"], a:2 }
+    { t:"open", q:"Welche Gliedmaßen sind zu Flügeln umgebildet?", keys:[["vorder","arm"]], muster:"Die Vordergliedmaßen." },
+    { t:"open", q:"Nenne die zwei Unterarmknochen.", keys:[["=elle","ellen"],["speiche"]], muster:"Elle und Speiche." },
+    { t:"open", q:"Was bilden die Flugfedern?", keys:[["tragflae","tragfla","flaeche"]], muster:"Die Tragflächen." },
+    { t:"open", q:"Womit sind die Knochen des Menschen gefüllt?", keys:[["mark"]], muster:"Mit Knochenmark." },
+    { t:"open", q:"Wo stecken die Flugfedern?", keys:[["haut"]], muster:"In der Haut der Flügel." },
+    { t:"mc", q:"Welche Reihenfolge stimmt – von der Schulter nach außen?", opts:["Oberarm – Elle/Speiche – Hand – Finger","Finger – Hand – Oberarm – Elle/Speiche","Elle/Speiche – Oberarm – Finger – Hand","Hand – Finger – Oberarm – Elle/Speiche"], a:0 },
+    { t:"mc", q:"Was haben Vogelflügel und Menschenarm gemeinsam?", opts:["Beide haben Federn","Beide haben dieselben Knochen","Beide sind mit Luft gefüllt","Beide haben fünf Finger"], a:1 },
+    { t:"mc", q:"Was ist anders beim Vogelknochen?", opts:["Er ist mit Knochenmark gefüllt","Er ist hohl und mit Luft gefüllt","Er ist aus Horn","Er ist besonders schwer"], a:1 },
+    { t:"mc", q:"Was sind die Flügel?", opts:["Umgewandelte Gliedmaßen (Flugorgane)","Ausstülpungen der Lunge","Teile der Wirbelsäule","Große Schuppen"], a:0 },
+    { t:"mc", q:"Woraus bestehen die Federn?", opts:["Aus Horn","Aus Knochen","Aus Knorpel","Aus Haut"], a:0 }
   ]
 },
 // ================================================================ 3
 {
-  id: "schwimmblase", emoji: "🎈", color: "#7a5cc4", title: "Die Schwimmblase",
-  short: "Steigen, schweben und sinken",
+  id: "leichtbau", emoji: "🪶", color: "#7a5cc4", title: "Leichtbauweise",
+  short: "Hohle Knochen, Luftsäcke, Schnabel, Verdauung",
   learn: `
-  <div class="box def">Wie schaffen es Fische, sich im Wasser nach oben oder unten zu bewegen? Die meisten Fische haben dafür eine <b>Schwimmblase</b>. Sie befindet sich im Körper und ist <b>mit Gas gefüllt</b>.</div>
-  <p>Bei der Forelle liegt die Schwimmblase <b>direkt unter der Wirbelsäule</b>. Es ist ein mit Gas gefüllter Sack.</p>
-  <div class="dg" data-d="fishBladder"></div>
+  <div class="box def">Damit ein Vogel fliegen kann, muss er <b>leicht gebaut</b> sein. Man spricht von der <b>Leichtbauweise</b> der Vögel.</div>
 
-  <h3>So funktioniert die Schwimmblase</h3>
-  <p>Je nach Bedarf können die Fische ihre Schwimmblase mit Gas <b>füllen</b> oder <b>entleeren</b>. Die Gase gelangen <b>über das Blut</b> in die Schwimmblase und so auch wieder hinaus. Mit der Schwimmblase können Fische also entscheiden, in welcher Wassertiefe sie schwimmen wollen.</p>
-  <div data-w="bladder"></div>
+  <h3>Hohle Knochen</h3>
+  <p>Die Kohlmeise besitzt <b>dünnwandige, hohle Knochen</b>. Sie sind nicht wie Säugetierknochen mit <b>Knochenmark</b> gefüllt, sondern mit <b>Luft</b>. Die leichten Knochen werden durch <b>knöcherne Verstrebungen</b> verstärkt und sind daher <b>stabil</b>.</p>
+  <div class="dg" data-d="bones"></div>
+  <div class="box tip">💡 <b>Leicht, aber stabil:</b> leicht, weil hohl und mit Luft gefüllt – stabil, weil innen knöcherne Verstrebungen sind.</div>
+
+  <h3>Schnabel und Federn aus Horn</h3>
+  <p>Der Schnabel ist <b>zahnlos</b> und mit <b>Horn</b> überzogen (<b>Hornschnabel</b>). Auch die <b>Federn</b> bestehen aus diesem sehr leichten, festen Material.</p>
+
+  <h3>Atmung mit Luftsäcken</h3>
+  <p>Die Lunge von Vögeln unterscheidet sich von den Lungen anderer Wirbeltiere durch ihre <b>Luftsäcke</b>. Das sind <b>Ausstülpungen der Lunge</b>, die zwischen den inneren Organen liegen. Sie erstrecken sich sogar <b>bis in die Knochen</b> (Luftsack im Oberarmknochen).</p>
+  <p>Beim Atmen werden neben den Lungen auch die Luftsäcke mit Luft gefüllt. Deshalb kann ein Vogel <b>mehr Luft einatmen, als in seine Lungen passt</b>.</p>
+  <div data-w="lungs"></div>
+
+  <h3>Ernährung</h3>
+  <p>Vögel <b>verdauen ihre Nahrung schnell</b>. Kot und Urin werden häufig ausgeschieden. Eine <b>Harnblase</b>, in der sich Urin sammeln könnte, <b>fehlt</b> ihnen.</p>
+
+  <h3>Fortpflanzung</h3>
+  <p>Die Eier werden im Körper des Weibchens gebildet und <b>nacheinander gelegt</b>. Die Jungtiere entwickeln sich im Ei <b>außerhalb des Körpers</b> des Weibchens (im Nest). So bleibt das Körpergewicht auch während der Fortpflanzungszeit <b>niedrig</b>.</p>
+
+  <h3>Merkmale, die das Fliegen ermöglichen</h3>
   <table class="tbl fintbl">
-    <tr><th>Der Fisch will …</th><th>Was passiert mit der Schwimmblase?</th></tr>
-    <tr><td>⬆ steigen</td><td>Sie füllt sich mit Gas und wird <b>größer</b>. Der Fisch bekommt <b>Auftrieb</b>.</td></tr>
-    <tr><td>↔ schweben</td><td>Die Gasmenge bleibt <b>gleich</b>.</td></tr>
-    <tr><td>⬇ sinken</td><td>Gas wird aus der Schwimmblase entlassen (an das Blut abgegeben). Sie wird <b>kleiner</b>.</td></tr>
-  </table>
-  <p>Außerdem dient die Schwimmblase der <b>Lagestabilisierung</b>: Der Fisch liegt so immer aufrecht im Wasser.</p>
-  <p class="small">Im Buch steht außerdem: Je tiefer der Fisch schwimmt, desto höher ist der Schweredruck des Wassers. In manchen Texten steht „Luft“ statt „Gas“ – gemeint ist dasselbe.</p>
-
-  <h3>Der Modellversuch</h3>
-  <p>Im Buch gibt es einen Modellversuch zur Schwimmblase:</p>
-  <ul>
-    <li><b>Material:</b> eine mit Wasser gefüllte Plastikflasche, ein Luftballon, ein Gummischlauch und ein Gefäß mit Wasser.</li>
-    <li><b>A:</b> Die Flasche ist mit Wasser gefüllt und liegt unten im Gefäß.</li>
-    <li><b>B:</b> Man pustet durch den Schlauch Luft hinein. Die Luft verdrängt das Wasser – die Flasche <b>steigt nach oben</b>.</li>
-    <li>Damit die Flasche in halber Höhe <b>schwebt</b>, muss man genau so viel Luft hineinpusten (oder wieder herauslassen), bis sie weder steigt noch sinkt.</li>
-  </ul>
-  <details class="check"><summary>Was im Modell wofür steht (mögliche Lösung)</summary>
-    <p>Plastikflasche = Körper des Fisches · Luft im Luftballon bzw. in der Flasche = Gas in der Schwimmblase · Gummischlauch = Weg, auf dem das Gas hinein- und hinausgelangt (beim Fisch: über das Blut) · Gefäß mit Wasser = Gewässer, in dem der Fisch lebt.</p>
-    <p>Das Modell zeigt nicht alles: Beim Fisch kommt das Gas aus dem Blut und nicht von außen. Und die Lagestabilisierung zeigt das Modell auch nicht.</p>
-  </details>
-  <h3>⭐ Das Wichtigste für Montag</h3>
-  <div class="box sum"><ul><li>Die <b>Schwimmblase</b> ist mit <b>Gas</b> gefüllt und liegt bei der Forelle unter der Wirbelsäule. Das Gas kommt <b>über das Blut</b> hinein und hinaus.</li><li>Gas hinein → Blase <b>größer</b> → Fisch <b>steigt</b> (Auftrieb).</li><li>Gasmenge <b>gleich</b> → Fisch <b>schwebt</b>.</li><li>Gas hinaus → Blase <b>kleiner</b> → Fisch <b>sinkt</b>.</li><li>Außerdem hält sie den Fisch <b>aufrecht</b> (Lagestabilisierung).</li></ul></div>`,
-  practice: [
-    { type:"sort", id:"c1", title:"Steigen, schweben oder sinken?", prompt:"Ordne jeden Satz zu: Steigt, schwebt oder sinkt der Fisch?",
-      cats:[["up","⬆ steigen"],["keep","↔ schweben"],["down","⬇ sinken"]],
-      items:[["Die Schwimmblase füllt sich mit Gas.","up"],["Die Schwimmblase wird größer.","up"],["Gas gelangt aus dem Blut in die Schwimmblase.","up"],["Die Gasmenge bleibt gleich.","keep"],["Der Fisch bleibt in seiner Wassertiefe.","keep"],["Gas wird aus der Schwimmblase entlassen.","down"],["Die Schwimmblase wird kleiner.","down"],["Die Schwimmblase gibt Gas an das Blut ab.","down"]] },
-    { type:"pick", id:"c2", title:"Lückentext: sinken, steigen, schweben", prompt:"Wie auf dem Arbeitsblatt: Tippe das passende Wort an.", lines:[
-      "Um zu {sinken|*steigen|schweben}, füllt sich die Schwimmblase mit Gas.",
-      "Um zu {sinken|steigen|*schweben}, bleibt die Gasmenge gleich.",
-      "Um zu {*sinken|steigen|schweben}, wird Gas aus der Schwimmblase entlassen."
-    ]},
-    { type:"pick", id:"c3", title:"Wie groß ist die Schwimmblase?", prompt:"Wie auf dem Arbeitsblatt: Welche Größe hat die Schwimmblase bei den drei Fischen?", lines:[
-      "Der Fisch, der steigt, hat eine {*große|mittlere|kleine} Schwimmblase.",
-      "Der Fisch, der schwebt, hat eine {große|*mittlere|kleine} Schwimmblase.",
-      "Der Fisch, der sinkt, hat eine {große|mittlere|*kleine} Schwimmblase."
-    ]},
-    { type:"quiz", id:"c4", title:"Fragen zur Schwimmblase", questions:[
-      { t:"open", q:"Womit ist die Schwimmblase gefüllt?", keys:[["=gas","gas","luft"]], muster:"Mit Gas." },
-      { t:"mc", q:"Wo liegt die Schwimmblase bei der Forelle?", opts:["Im Kopf","Direkt unter der Wirbelsäule","In der Schwanzflosse","Außen auf der Haut"], a:1 },
-      { t:"open", q:"Was passiert mit dem Fisch, wenn sich die Schwimmblase mit Gas füllt?", keys:[["steig","oben","auftrieb","hoch"]], muster:"Er bekommt Auftrieb und steigt nach oben." },
-      { t:"mc", q:"Was passiert, wenn der Fisch Gas aus der Schwimmblase hinauslässt?", opts:["Er steigt","Er sinkt","Er schwebt","Er dreht sich um"], a:1 },
-      { t:"open", q:"Auf welchem Weg gelangt das Gas in die Schwimmblase und wieder hinaus?", keys:[["blut"]], muster:"Über das Blut." },
-      { t:"mc", q:"Was passiert mit der Schwimmblase, wenn der Fisch sinkt?", opts:["Sie wird größer","Sie wird kleiner","Sie platzt","Sie bleibt genau gleich"], a:1 },
-      { t:"open", q:"Was muss mit der Gasmenge passieren, damit der Fisch schwebt?", keys:[["gleich"]], muster:"Die Gasmenge bleibt gleich." },
-      { t:"mc", q:"Welche zweite Aufgabe hat die Schwimmblase?", opts:["Sie hilft beim Atmen","Lagestabilisierung – der Fisch liegt immer aufrecht","Sie speichert Nahrung","Sie wärmt den Fisch"], a:1 },
-      { t:"open", q:"Erkläre, warum ein Fisch in unterschiedlichen Wassertiefen schweben kann.", keys:[["gas","luft"]], muster:"Er kann die Gasmenge in seiner Schwimmblase verändern. Hat er die passende Menge Gas, bleibt die Menge gleich und er schwebt in dieser Tiefe." },
-      { t:"mc", q:"Wie viele Fische haben eine Schwimmblase?", opts:["Kein Fisch","Die meisten Fische","Nur Haie","Nur Fische im Meer"], a:1 }
-    ]},
-    { type:"sort", id:"c5", extra:true, title:"Modellversuch: Was steht wofür?", prompt:"Ordne die Teile des Modellversuchs den Teilen beim Fisch zu.",
-      cats:[["koerper","Körper des Fisches"],["blase","Gas in der Schwimmblase"],["blut","Weg des Gases (beim Fisch: das Blut)"],["lebensraum","Gewässer (Lebensraum)"]],
-      items:[["Plastikflasche","koerper"],["Luft im Luftballon","blase"],["Gummischlauch","blut"],["Gefäß mit Wasser","lebensraum"]] },
-    { type:"quiz", id:"c6", extra:true, title:"Fragen zum Modellversuch", questions:[
-      { t:"open", q:"Welches Material braucht man für den Modellversuch? Nenne zwei Dinge.", keys:[["flasche","ballon","schlauch","gefaess","gefass","wasser"]], min:2, muster:"Plastikflasche mit Wasser, Luftballon, Gummischlauch, Gefäß mit Wasser." },
-      { t:"mc", q:"Wo liegt die mit Wasser gefüllte Flasche am Anfang (Bild A)?", opts:["Sie schwimmt oben","Sie liegt unten im Gefäß","Sie schwebt in der Mitte","Sie liegt neben dem Gefäß"], a:1 },
-      { t:"open", q:"Was passiert mit der Flasche, wenn man durch den Schlauch Luft hineinpustet?", keys:[["steig","oben","hoch","auftrieb"]], muster:"Sie steigt nach oben." },
-      { t:"mc", q:"Wofür steht der Luftballon mit der Luft?", opts:["Für die Kiemen","Für die Schwimmblase","Für das Maul","Für die Schuppen"], a:1 },
-      { t:"open", q:"Was musst du tun, damit die Flasche in halber Höhe schwebt?", keys:[["luft","gas","puste"]], muster:"Genau so viel Luft hineinpusten (oder herauslassen), bis die Flasche weder steigt noch sinkt." },
-      { t:"mc", q:"Was zeigt der Modellversuch NICHT?", opts:["Dass Gas Auftrieb gibt","Dass mehr Gas zum Steigen führt","Dass das Gas beim Fisch aus dem Blut kommt","Dass die Flasche mit wenig Luft unten liegt"], a:2 }
-    ]},
-    { type:"write", id:"c7", extra:true, title:"Beschreibe die Aufgabe der Schwimmblase", prompt:"Beschreibe mit eigenen Worten, wie der Fisch mit seiner Schwimmblase steigt, schwebt und sinkt.", keywords:["Gas","steigen","schweben","sinken","Blut","größer","kleiner"],
-      muster:"Die Schwimmblase ist mit Gas gefüllt. Will der Fisch steigen, gelangt mehr Gas über das Blut in die Schwimmblase. Sie wird größer und der Fisch bekommt Auftrieb. Will er schweben, bleibt die Gasmenge gleich. Will er sinken, gibt die Schwimmblase Gas an das Blut ab und wird kleiner. Außerdem sorgt die Schwimmblase dafür, dass der Fisch immer aufrecht im Wasser liegt." }
-  ],
-  cards: [
-    ["Schwimmblase", "Mit Gas gefüllter Sack im Körper der meisten Fische (bei der Forelle direkt unter der Wirbelsäule)."],
-    ["steigen", "Die Schwimmblase füllt sich mit Gas und wird größer – Auftrieb."],
-    ["schweben", "Die Gasmenge in der Schwimmblase bleibt gleich."],
-    ["sinken", "Gas wird aus der Schwimmblase entlassen – sie wird kleiner."],
-    ["Auftrieb", "Kraft, die den Fisch nach oben bringt, wenn die Schwimmblase mehr Gas enthält."],
-    ["Blut und Schwimmblase", "Die Gase gelangen über das Blut in die Schwimmblase und wieder hinaus."],
-    ["Lagestabilisierung", "Die Schwimmblase sorgt dafür, dass der Fisch immer aufrecht im Wasser liegt."],
-    ["Modellversuch", "Flasche mit Wasser, Luftballon, Schlauch, Gefäß: Pustet man Luft hinein, steigt die Flasche."]
-  ],
-  test: [
-    { t:"open", q:"Womit ist die Schwimmblase gefüllt?", keys:[["=gas","gas","luft"]], muster:"Mit Gas." },
-    { t:"open", q:"Was passiert mit dem Fisch, wenn mehr Gas in die Schwimmblase gelangt?", keys:[["steig","oben","auftrieb","hoch"]], muster:"Er steigt nach oben (Auftrieb)." },
-    { t:"open", q:"Wie bleibt der Fisch in einer bestimmten Wassertiefe (schwebt)?", keys:[["gleich"]], muster:"Die Gasmenge in der Schwimmblase bleibt gleich." },
-    { t:"open", q:"Worüber gelangt das Gas in die Schwimmblase?", keys:[["blut"]], muster:"Über das Blut." },
-    { t:"open", q:"Was passiert im Modellversuch mit der Flasche, wenn Luft hineingepustet wird?", keys:[["steig","oben","hoch"]], muster:"Sie steigt nach oben." },
-    { t:"mc", q:"Der Fisch will sinken. Was passiert?", opts:["Die Schwimmblase füllt sich mit Gas","Gas wird aus der Schwimmblase entlassen","Die Gasmenge bleibt gleich","Die Kiemendeckel öffnen sich"], a:1 },
-    { t:"mc", q:"Die Schwimmblase wird größer. Was macht der Fisch?", opts:["Er sinkt","Er steigt","Er schwebt","Er atmet aus"], a:1 },
-    { t:"mc", q:"Wo liegt die Schwimmblase der Forelle?", opts:["Direkt unter der Wirbelsäule","Im Kopf","In der Rückenflosse","Hinter dem Auge"], a:0 },
-    { t:"mc", q:"Wofür sorgt die Schwimmblase außerdem?", opts:["Dass der Fisch immer aufrecht im Wasser liegt","Dass der Fisch schneller schwimmt","Dass der Fisch besser sieht","Dass der Fisch Eier legt"], a:0 },
-    { t:"mc", q:"Welcher Fisch hat die kleinste Schwimmblase?", opts:["Der Fisch, der steigt","Der Fisch, der schwebt","Der Fisch, der sinkt","Alle gleich"], a:2 }
-  ]
-},
-// ================================================================ 4
-{
-  id: "fortpflanzung", emoji: "🥚", color: "#e0793a", title: "Fortpflanzung",
-  short: "Laichen, Befruchtung und Entwicklung",
-  learn: `
-  <div class="box def">Bei der Fortpflanzung der Fische reifen im <b>Weibchen</b> sehr viele <b>Fischeier</b> heran. Das Weibchen legt die Eier auf Wasserpflanzen oder auf den Wassergrund ab. Diesen Vorgang nennt man <b>Laichen</b>. Die unbefruchteten Fischeier heißen <b>Laich</b>.</div>
-  <p>Wie viele Eier es sind, hängt von der Fischart ab: Im Arbeitsheft steht „bis zu einer Million“. Das Forellenweibchen legt bis zu 1500 Eier ab.</p>
-
-  <h3>Die Befruchtung</h3>
-  <p>Im Anschluss <b>besamt das Männchen die Eier</b>: Es gibt sein Sperma, eine milchige Flüssigkeit, über den Eiern ab. Die Spermienzellen darin „schwimmen“ zu den Eiern und befruchten sie. Weil das <b>außerhalb des Körpers</b> des Weibchens passiert, spricht man von <b>äußerer Befruchtung</b>. Die Fische müssen sich dabei nicht berühren.</p>
-  <div class="box tip">🐟 <b>Die Forelle:</b> Mit der Schwanzflosse schlägt das Forellenweibchen mehrmals ins Bachbett. In diese Grube legt es seine Eier. Bei der Paarung schwimmen Weibchen und Männchen ganz dicht zusammen – so treffen die Spermienzellen die Eier. Nach der Befruchtung bedeckt das Weibchen die Eier mit Kies und überlässt sie sich selbst.</div>
-
-  <h3>Die Entwicklung der Forelle</h3>
-  <div class="dg" data-d="cycle"></div>
-  <ol>
-    <li><b>Paarung und Laichen:</b> Das Weibchen legt den Laich ab, das Männchen gibt die Spermienflüssigkeit dazu.</li>
-    <li><b>Befruchtete Eizelle:</b> Eizelle und Spermienzelle verschmelzen. Das nennt man Befruchtung.</li>
-    <li><b>Embryo:</b> Im befruchteten Ei entwickelt sich ein Embryo.</li>
-    <li><b>Larve:</b> Nach einigen Wochen (bei der Forelle nach etwa zwei Monaten) schlüpfen die <b>Larven</b>. Sie sind fast durchsichtig und nur wenige Millimeter groß. Sie ernähren sich zuerst von den Nährstoffen im <b>Dottersack</b> an ihrer Bauchseite. Der Dottersack wird dadurch nach und nach aufgebraucht und kleiner. Die Larven verstecken sich zwischen den Kieselsteinen, damit sie nicht von Fressfeinden gefressen werden.</li>
-    <li><b>Jungforelle:</b> Wenn der Dottersack fast aufgebraucht ist, verlässt sie das Bachbett und sucht im offenen Wasser nach Nahrung, zum Beispiel kleinen Wassertieren. Am Ende des ersten Jahres ist sie etwa 10 bis 12 cm groß.</li>
-    <li><b>Erwachsene Forelle:</b> Nach ungefähr drei Jahren (im Buch: zwei bis vier Jahre) ist sie etwa 30 cm groß und <b>geschlechtsreif</b>. Jetzt kann sie sich selbst fortpflanzen.</li>
-  </ol>
-  <p class="small">Die Zeitangaben sind im Heft und im Buch etwas unterschiedlich. Merk dir: Die Larven schlüpfen nach einigen Wochen; geschlechtsreif sind Fische nach ungefähr drei Jahren.</p>
-
-  <h3>Wichtige Begriffe</h3>
-  <table class="tbl fintbl">
-    <tr><td>Laich</td><td>unbefruchtete Fischeier</td></tr>
-    <tr><td>Eizelle</td><td>weibliche Geschlechtszelle</td></tr>
-    <tr><td>Spermienzelle</td><td>männliche Geschlechtszelle</td></tr>
-    <tr><td>Zygote</td><td>befruchtete Eizelle</td></tr>
-    <tr><td>Paarung</td><td>Weibchen und Männchen treffen sich zur Abgabe der Geschlechtszellen</td></tr>
-    <tr><td>äußere Befruchtung</td><td>Befruchtung außerhalb des Körpers</td></tr>
-    <tr><td>geschlechtliche Fortpflanzung</td><td>Fortpflanzung durch Geschlechtszellen</td></tr>
-    <tr><td>Larve</td><td>Entwicklungsstadium eines Fisches</td></tr>
+    <tr><td>Vordergliedmaßen</td><td>Sie sind zu Flügeln umgebildet. Die Federn sind die Tragflächen.</td></tr>
+    <tr><td>Knochen</td><td>Sie sind dünnwandig, hohl und mit Luft gefüllt. Sie sind stabil durch die knöchernen Verstrebungen.</td></tr>
+    <tr><td>Brustbein</td><td>Am großen Brustbein setzen die kräftigen Flugmuskeln an.</td></tr>
   </table>
 
-  <div class="box tip">💡 <b>Warum so viele Eier?</b> Die Eier und Larven werden allein gelassen und viele davon werden gefressen. Wenn das Weibchen sehr viele Eier legt, überleben trotzdem genug, damit neue Fische heranwachsen.</div>
-  <div class="box def">🦈 Es gibt auch Fische, die ihre Nachkommen <b>lebend gebären</b>, zum Beispiel der <b>Weiße Hai</b>. Wenn die Haijungen geboren werden, sind sie sofort selbstständig überlebensfähig.</div>
-  <h3>⭐ Das Wichtigste für Montag</h3>
-  <div class="box sum"><ul><li>Das <b>Weibchen</b> legt viele Eier (<b>Laich</b>) auf Wasserpflanzen oder den Grund – das heißt <b>Laichen</b>.</li><li>Das <b>Männchen</b> gibt sein Sperma über die Eier: <b>äußere Befruchtung</b> (außerhalb des Körpers, ohne Berührung).</li><li>Entwicklung: befruchtetes Ei → <b>Embryo</b> → <b>Larve</b> mit <b>Dottersack</b> → Jungfisch → erwachsener Fisch.</li><li>Nach ungefähr <b>drei Jahren</b> sind Fische geschlechtsreif.</li><li>Der <b>Weiße Hai</b> bringt lebende Junge zur Welt.</li></ul></div>`,
+  <h3>⭐ Das Wichtigste</h3>
+  <div class="box sum"><ul>
+    <li><b>Knochen:</b> dünnwandig, hohl, mit Luft gefüllt – stabil durch knöcherne Verstrebungen.</li>
+    <li><b>Hornschnabel</b> ohne Zähne; auch die Federn sind aus leichtem Horn.</li>
+    <li><b>Luftsäcke:</b> Ausstülpungen der Lunge, bis in die Knochen. Der Vogel kann mehr Luft einatmen, als in seine Lunge passt.</li>
+    <li><b>Schnelle Verdauung</b>, keine Harnblase – Kot und Urin werden häufig ausgeschieden.</li>
+    <li><b>Eier</b> werden nacheinander gelegt; die Jungen entwickeln sich außerhalb des Körpers.</li>
+    <li>Deshalb ist ein Vogel <b>leichter als ein etwa gleich großes Säugetier</b>.</li>
+  </ul></div>`,
   practice: [
-    { type:"sort", id:"d1", title:"Richtig oder falsch?", prompt:"Wie auf dem Arbeitsblatt: Ist die Aussage richtig oder falsch?",
-      cats:[["r","✅ Richtig"],["f","❌ Falsch"]],
-      items:[["Bei den Fischen findet eine äußere Befruchtung statt.","r"],["Fische müssen sich zur Fortpflanzung berühren.","f"],["Das Ablegen der Eier durch das Weibchen nennt man Laichen.","r"],["Das Männchen verteilt sein Sperma über die Eier, nachdem das Weibchen sie abgelegt hat.","r"],["Das Männchen legt die Eier ab.","f"],["Die Larven ernähren sich zuerst vom Dottersack.","r"],["Fische sind schon nach wenigen Wochen geschlechtsreif.","f"],["Der Weiße Hai bringt lebende Junge zur Welt.","r"]] },
-    { type:"order", id:"d2", title:"Bringe die Sätze in die richtige Reihenfolge", prompt:"Wie auf dem Arbeitsblatt: Tippe die Sätze zur Fortpflanzung in der richtigen Reihenfolge an.", items:[
-      "Das Weibchen legt viele tausende, manchmal auch bis zu einer Million Eier ab.",
-      "Das Männchen besamt die Eier, indem es sein Sperma über den Eiern verteilt. Weil dies außerhalb des Weibchens erfolgt, spricht man von äußerer Befruchtung.",
-      "Die Fischlarven schlüpfen innerhalb von einigen Wochen aus den Eiern. Sie ernähren sich von den Nährstoffen im Dottersack.",
-      "Die Nachkommen sind nach etwa drei Jahren geschlechtsreif und können sich selbst fortpflanzen."
+    { type:"label", id:"l1", title:"Lunge mit Luftsäcken beschriften", diagram:"lungs" },
+    { type:"label", id:"l2", title:"Knochen im Längsschnitt", diagram:"bones" },
+    { type:"sort", id:"l3", title:"Merkmale erläutern", prompt:"Wie auf dem Arbeitsblatt: Welche Erklärung passt zu welchem Merkmal?",
+      cats:[["vg","Vordergliedmaßen"],["kn","Knochen"],["bb","Brustbein"],["sch","Schnabel"],["ver","Verdauung"],["ei","Fortpflanzung"]],
+      items:[["Sie sind zu Flügeln umgebildet.","vg"],["Die Federn bilden die Tragflächen.","vg"],["Sie sind dünnwandig, hohl und mit Luft gefüllt.","kn"],["Knöcherne Verstrebungen machen sie stabil.","kn"],["Hier setzen die kräftigen Flugmuskeln an.","bb"],["Er ist zahnlos und mit Horn überzogen.","sch"],["Die Nahrung wird schnell verdaut.","ver"],["Es gibt keine Harnblase.","ver"],["Die Eier werden nacheinander gelegt.","ei"],["Die Jungen entwickeln sich im Ei außerhalb des Körpers.","ei"]] },
+    { type:"sort", id:"l4", title:"Macht es den Vogel leichter?", prompt:"Hilft das Merkmal dem Vogel, leicht zu sein?",
+      cats:[["ja","✅ Ja – macht leichter"],["nein","❌ Nein – das hat ein Vogel nicht"]],
+      items:[["Hohle, luftgefüllte Knochen","ja"],["Hornschnabel ohne Zähne","ja"],["Keine Harnblase","ja"],["Luftsäcke","ja"],["Eier werden nacheinander gelegt","ja"],["Knochen voller Knochenmark","nein"],["Schwere Zähne im Maul","nein"],["Junge wachsen lange im Bauch heran","nein"]] },
+    { type:"quiz", id:"l5", title:"Fragen zur Leichtbauweise", questions:[
+      { t:"open", q:"Wie sind die Knochen der Vögel gebaut? Nenne zwei Merkmale.", keys:[["hohl","duennwand","duenn","luft","leicht"]], min:2, muster:"Sie sind dünnwandig, hohl und mit Luft gefüllt." },
+      { t:"mc", q:"Womit sind die Knochen von Säugetieren gefüllt?", opts:["Mit Luft","Mit Knochenmark","Mit Wasser","Mit Horn"], a:1 },
+      { t:"open", q:"Was macht die hohlen Vogelknochen trotzdem stabil?", keys:[["verstreb","strebe"]], muster:"Die knöchernen Verstrebungen." },
+      { t:"mc", q:"Wie ist der Schnabel der Vögel?", opts:["Mit vielen Zähnen","Zahnlos und mit Horn überzogen","Aus Knochenmark","Aus Federn"], a:1 },
+      { t:"open", q:"Aus welchem leichten, festen Material bestehen die Federn?", keys:[["horn"]], muster:"Aus Horn." },
+      { t:"mc", q:"Welches Organ fehlt den Vögeln?", opts:["Die Lunge","Das Herz","Die Harnblase","Der Magen"], a:2 },
+      { t:"open", q:"Wie schnell verdauen Vögel ihre Nahrung?", keys:[["schnell"]], muster:"Schnell – Kot und Urin werden häufig ausgeschieden." },
+      { t:"mc", q:"Wo entwickeln sich die Jungtiere der Vögel?", opts:["Im Bauch des Weibchens","Im Ei außerhalb des Körpers","Im Wasser","In der Luft"], a:1 },
+      { t:"open", q:"Warum bleibt das Gewicht des Weibchens auch in der Fortpflanzungszeit niedrig?", keys:[["=ei","=eier","=eiern","nacheinander","ausserhalb","nest"]], muster:"Die Eier werden nacheinander gelegt und die Jungen entwickeln sich im Ei außerhalb des Körpers." },
+      { t:"mc", q:"Warum ist ein Vogel leichter als ein etwa gleich großes Säugetier?", opts:["Wegen hohler Knochen, Hornschnabel, fehlender Harnblase und Eiern","Weil er kleiner ist","Weil er weniger frisst","Weil er Federn statt Haut hat"], a:0 }
     ]},
-    { type:"label", id:"d3", extra:true, title:"Entwicklung der Forelle beschriften", diagram:"cycle", prompt:"Tippe ein Stadium an und dann die passende Nummer im Bild." },
-    { type:"order", id:"d4", extra:true, title:"Vom Ei zur Forelle", prompt:"Tippe die Stadien der Forelle in der richtigen Reihenfolge an.", items:["Paarung und Laichen","befruchtete Eizelle","Embryo im Ei","Larve mit Dottersack","Jungforelle","erwachsene Forelle"] },
-    { type:"sort", id:"d5", title:"Begriffe verbinden", prompt:"Tippe einen Begriff an und dann die passende Erklärung.",
-      cats:[["laich","unbefruchtete Fischeier"],["zyg","befruchtete Eizelle"],["aeuss","Befruchtung außerhalb des Körpers"],["geschl","Fortpflanzung durch Geschlechtszellen"],["larve","Entwicklungsstadium eines Fisches"],["paar","Weibchen und Männchen treffen sich zur Abgabe der Geschlechtszellen"],["sperm","männliche Geschlechtszelle"],["ei","weibliche Geschlechtszelle"]],
-      items:[["Laich","laich"],["Zygote","zyg"],["äußere Befruchtung","aeuss"],["geschlechtliche Fortpflanzung","geschl"],["Larve","larve"],["Paarung","paar"],["Spermienzelle","sperm"],["Eizelle","ei"]] },
-    { type:"quiz", id:"d6", title:"Fragen zur Fortpflanzung", questions:[
-      { t:"open", q:"Wie nennt man das Ablegen der Eier durch das Weibchen?", keys:[["laich"]], muster:"Laichen." },
-      { t:"mc", q:"Wo legt das Weibchen die Eier ab?", opts:["In einem Nest an Land","Auf Wasserpflanzen oder auf den Wassergrund","Im Maul des Männchens","An der Wasseroberfläche in der Luft"], a:1 },
-      { t:"open", q:"Was macht das Männchen nach dem Laichen?", keys:[["sperma","samen","besamt","spermi","milch"]], muster:"Es gibt sein Sperma über den Eiern ab und besamt sie so." },
-      { t:"mc", q:"Warum spricht man bei Fischen von äußerer Befruchtung?", opts:["Weil die Befruchtung außerhalb des Körpers des Weibchens stattfindet","Weil die Fische draußen an Land sind","Weil das Männchen außen Schuppen hat","Weil die Eier eine harte Schale haben"], a:0 },
-      { t:"open", q:"Wie nennt man die unbefruchteten Fischeier?", keys:[["laich"]], muster:"Laich." },
-      { t:"mc", q:"Wie viele Eier kann ein Fischweibchen laut Arbeitsheft ablegen?", opts:["Genau eins","Etwa zehn","Bis zu einer Million","Höchstens hundert"], a:2 },
-      { t:"open", q:"Wie heißt die weibliche Geschlechtszelle?", keys:[["eizelle"]], muster:"Eizelle." },
-      { t:"mc", q:"Wie heißt die männliche Geschlechtszelle?", opts:["Eizelle","Spermienzelle","Dottersack","Larve"], a:1 },
-      { t:"open", q:"Welcher Fisch bringt seine Jungen lebend zur Welt? Nenne ein Beispiel aus dem Heft.", keys:[["hai"]], muster:"Der Weiße Hai." },
-      { t:"mc", q:"Was ist eine Zygote?", opts:["Eine unbefruchtete Eizelle","Eine befruchtete Eizelle","Eine junge Forelle","Ein Teil der Kieme"], a:1 }
+    { type:"quiz", id:"l6", title:"Fragen zu den Luftsäcken", questions:[
+      { t:"open", q:"Wodurch unterscheidet sich die Lunge der Vögel von der anderer Wirbeltiere?", keys:[["luftsa"]], muster:"Durch die Luftsäcke." },
+      { t:"mc", q:"Was sind Luftsäcke?", opts:["Ausstülpungen der Lunge","Teile des Magens","Große Federn","Hohle Zähne"], a:0 },
+      { t:"open", q:"Bis wohin erstrecken sich die Luftsäcke sogar?", keys:[["knochen"]], muster:"Bis in die Knochen (z. B. in den Oberarmknochen)." },
+      { t:"mc", q:"Was passiert beim Einatmen?", opts:["Nur die Lunge füllt sich mit Luft","Lunge und Luftsäcke füllen sich mit Luft","Die Knochen füllen sich mit Knochenmark","Die Harnblase füllt sich"], a:1 },
+      { t:"open", q:"Was kann ein Vogel dank der Luftsäcke?", keys:[["mehr luft","mehr"]], muster:"Er kann mehr Luft einatmen, als in seine Lungen passt." },
+      { t:"mc", q:"Wo liegen die Luftsäcke?", opts:["Zwischen den inneren Organen","Außen auf den Federn","Im Schnabel","In den Füßen"], a:0 }
     ]},
-    { type:"quiz", id:"d7", title:"Fragen zur Entwicklung der Forelle", questions:[
-      { t:"open", q:"Was entwickelt sich im befruchteten Ei?", keys:[["embryo"]], muster:"Ein Embryo." },
-      { t:"mc", q:"Wie macht das Forellenweibchen die Grube für die Eier?", opts:["Mit dem Maul","Es schlägt mit der Schwanzflosse ins Bachbett","Mit den Brustflossen","Es sucht ein Loch im Stein"], a:1 },
-      { t:"open", q:"Wie heißen die Jungtiere, die aus den Eiern schlüpfen?", keys:[["larve"]], muster:"Larven." },
-      { t:"mc", q:"Wovon ernähren sich die Larven zuerst?", opts:["Von kleinen Wassertieren","Von Wasserpflanzen","Von den Nährstoffen im Dottersack","Von anderen Larven"], a:2 },
-      { t:"open", q:"Warum wird der Dottersack während der Entwicklung immer kleiner?", keys:[["naehrstoff","nahrung","aufgebraucht","verbraucht","ernaehr","isst","frisst"]], muster:"Die Larve ernährt sich von seinen Nährstoffen – er wird nach und nach aufgebraucht." },
-      { t:"mc", q:"Warum schwimmt die Larve zwischen den Kieselsteinen?", opts:["Damit sie nicht von Fressfeinden entdeckt wird","Weil es dort wärmer ist","Weil sie dort atmen kann","Weil sie Steine frisst"], a:0 },
-      { t:"open", q:"Nach wie vielen Jahren sind Fische ungefähr geschlechtsreif?", keys:[["drei","zwei","vier","3","2","4"]], muster:"Nach ungefähr drei Jahren (Forelle: zwei bis vier Jahre)." },
-      { t:"mc", q:"Was macht die Jungforelle, wenn der Dottersack fast aufgebraucht ist?", opts:["Sie bleibt im Ei","Sie verlässt das Bachbett und sucht im offenen Wasser nach Nahrung","Sie legt sofort Eier","Sie verfällt in Kältestarre"], a:1 }
+    { type:"pick", id:"l7", title:"Lückentext Leichtbauweise", prompt:"Tippe das passende Wort an.", lines:[
+      "Die Knochen der Vögel sind {dick|*dünnwandig} und {*hohl|voll}.",
+      "Sie sind mit {Knochenmark|*Luft} gefüllt.",
+      "{*Knöcherne Verstrebungen|Federn} machen die Knochen stabil.",
+      "Der Schnabel ist {*zahnlos|voller Zähne} und mit Horn überzogen.",
+      "Vögel haben keine {Lunge|*Harnblase}."
     ]},
-    { type:"label", id:"d8", extra:true, title:"Entwicklung der Forelle – ohne Hilfe", diagram:"cycle", mode:"write" },
-    { type:"write", id:"d9", extra:true, title:"Von der Larve zur erwachsenen Forelle", prompt:"Beschreibe die Entwicklung der Forelle von der Larve zur erwachsenen Forelle.", keywords:["Larve","Dottersack","Kieselsteine","Jungforelle","Nahrung","geschlechtsreif"],
-      muster:"Aus den befruchteten Eiern schlüpfen die Larven. Sie sind fast durchsichtig und nur wenige Millimeter groß. Zuerst ernähren sie sich von ihrem Dottersack und verstecken sich zwischen den Kieselsteinen vor Fressfeinden. Wenn der Dottersack fast aufgebraucht ist, verlässt die Jungforelle das Bachbett und sucht im offenen Wasser nach Nahrung. Nach ungefähr drei Jahren ist die Forelle erwachsen und geschlechtsreif. Dann kann sie sich selbst fortpflanzen." }
+    { type:"write", id:"l8", extra:true, title:"Leicht, aber stabil", prompt:"Erkläre, warum Vogelknochen leicht, aber stabil sind.", keywords:["dünnwandig","hohl","Luft","kein Knochenmark","Verstrebungen","stabil"],
+      muster:"Vogelknochen sind dünnwandig und hohl. Sie sind nicht mit Knochenmark gefüllt, sondern mit Luft – deshalb sind sie leicht. Innen sind sie durch knöcherne Verstrebungen verstärkt – deshalb sind sie trotzdem stabil." },
+    { type:"write", id:"l9", extra:true, title:"Leichter als ein Säugetier", prompt:"Erkläre, weshalb ein Vogel leichter ist als ein etwa gleich großes Säugetier.", keywords:["hohle Knochen","Luft","Hornschnabel","keine Zähne","keine Harnblase","Eier","Luftsäcke"],
+      muster:"Ein Vogel hat hohle, luftgefüllte Knochen statt Knochen mit Knochenmark. Sein Schnabel ist aus leichtem Horn und hat keine Zähne. Er verdaut schnell und hat keine Harnblase. Die Jungen wachsen nicht im Bauch heran, sondern im Ei außerhalb des Körpers. Außerdem hat er Luftsäcke, die bis in die Knochen reichen." }
   ],
   cards: [
-    ["Laichen", "Das Weibchen legt die Eier auf Wasserpflanzen oder auf den Wassergrund ab."],
-    ["Laich", "Die unbefruchteten Fischeier."],
-    ["äußere Befruchtung", "Das Männchen gibt sein Sperma über die Eier – die Befruchtung passiert außerhalb des Körpers des Weibchens."],
-    ["Eizelle", "Weibliche Geschlechtszelle."],
-    ["Spermienzelle", "Männliche Geschlechtszelle."],
-    ["Zygote", "Befruchtete Eizelle."],
-    ["Embryo", "Entwickelt sich im befruchteten Ei."],
-    ["Larve", "Jungtier, das aus dem Ei schlüpft. Fast durchsichtig, wenige Millimeter groß."],
-    ["Dottersack", "Nährstoffvorrat an der Bauchseite der Larve – wird nach und nach aufgebraucht."],
-    ["Jungforelle", "Verlässt das Bachbett, wenn der Dottersack fast aufgebraucht ist, und sucht selbst Nahrung."],
-    ["geschlechtsreif", "Nach ungefähr drei Jahren kann der Fisch sich selbst fortpflanzen."],
-    ["lebend gebären", "Manche Fische, z. B. der Weiße Hai, bringen lebende Junge zur Welt."]
+    ["Leichtbauweise", "Damit ein Vogel fliegen kann, muss er leicht gebaut sein."],
+    ["Vogelknochen", "Dünnwandig, hohl, mit Luft gefüllt – stabil durch knöcherne Verstrebungen."],
+    ["Säugetierknochen", "Mit Knochenmark gefüllt."],
+    ["Hornschnabel", "Zahnlos und mit Horn überzogen – leicht."],
+    ["Luftsäcke", "Ausstülpungen der Lunge zwischen den Organen, bis in die Knochen."],
+    ["Atmen mit Luftsäcken", "Lunge und Luftsäcke füllen sich – der Vogel atmet mehr Luft ein, als in die Lunge passt."],
+    ["Verdauung", "Schnell; Kot und Urin werden häufig ausgeschieden."],
+    ["Harnblase", "Fehlt den Vögeln – so wird kein Urin gesammelt."],
+    ["Eier", "Werden nacheinander gelegt; die Jungen entwickeln sich außerhalb des Körpers."]
   ],
   test: [
-    { t:"open", q:"Wie nennt man das Ablegen der Eier?", keys:[["laich"]], muster:"Laichen." },
-    { t:"open", q:"Was entwickelt sich im befruchteten Ei?", keys:[["embryo"]], muster:"Ein Embryo." },
-    { t:"open", q:"Wie heißt das Jungtier, das aus dem Ei schlüpft?", keys:[["larve"]], muster:"Larve." },
-    { t:"open", q:"Wovon ernähren sich die Larven zuerst?", keys:[["dotter"]], muster:"Von den Nährstoffen im Dottersack." },
-    { t:"open", q:"Erkläre, was „äußere Befruchtung“ bedeutet.", keys:[["ausserhalb","aussen","draussen","im wasser","nicht im"]], muster:"Die Eier werden außerhalb des Körpers des Weibchens befruchtet – im Wasser." },
-    { t:"mc", q:"Wer legt die Eier ab?", opts:["Das Männchen","Das Weibchen","Beide zusammen","Die Larve"], a:1 },
-    { t:"mc", q:"Müssen sich Fische zur Fortpflanzung berühren?", opts:["Ja, immer","Nein","Nur im Winter","Nur Forellen"], a:1 },
-    { t:"mc", q:"Was ist Laich?", opts:["Befruchtete Eier","Unbefruchtete Fischeier","Junge Fische","Das Sperma des Männchens"], a:1 },
-    { t:"mc", q:"Nach etwa wie vielen Jahren sind Fische geschlechtsreif?", opts:["Nach einer Woche","Nach etwa drei Jahren","Nach zehn Jahren","Nach einem Monat"], a:1 },
-    { t:"mc", q:"Welcher Fisch bringt lebende Junge zur Welt?", opts:["Die Forelle","Der Weiße Hai","Der Karpfen","Kein Fisch"], a:1 }
+    { t:"open", q:"Womit sind die Knochen der Vögel gefüllt?", keys:[["luft"]], muster:"Mit Luft." },
+    { t:"open", q:"Was macht die hohlen Knochen stabil?", keys:[["verstreb","strebe"]], muster:"Knöcherne Verstrebungen." },
+    { t:"open", q:"Wie heißen die Ausstülpungen der Vogellunge?", keys:[["luftsa"]], muster:"Luftsäcke." },
+    { t:"open", q:"Welches Organ fehlt den Vögeln?", keys:[["harnblase","blase"]], muster:"Die Harnblase." },
+    { t:"open", q:"Womit ist der Schnabel überzogen?", keys:[["horn"]], muster:"Mit Horn." },
+    { t:"mc", q:"Womit sind Säugetierknochen gefüllt?", opts:["Mit Luft","Mit Knochenmark","Mit Horn","Mit Federn"], a:1 },
+    { t:"mc", q:"Warum kann ein Vogel mehr Luft einatmen, als in seine Lunge passt?", opts:["Weil sich auch die Luftsäcke füllen","Weil er einen großen Schnabel hat","Weil er schnell verdaut","Weil er Federn hat"], a:0 },
+    { t:"mc", q:"Wie verdauen Vögel ihre Nahrung?", opts:["Sehr langsam","Schnell","Gar nicht","Nur nachts"], a:1 },
+    { t:"mc", q:"Wo entwickeln sich die jungen Vögel?", opts:["Im Bauch der Mutter","Im Ei außerhalb des Körpers","In der Harnblase","Im Wasser"], a:1 },
+    { t:"mc", q:"Welches Merkmal macht den Vogel NICHT leichter?", opts:["Hohle Knochen","Hornschnabel ohne Zähne","Fehlende Harnblase","Das starre Skelett"], a:3 }
   ]
 }
 ];
@@ -452,85 +295,61 @@ const FINAL_EXAM = {
   minutes: 35,
   grades: [[96,1,"sehr gut"],[80,2,"gut"],[60,3,"befriedigend"],[45,4,"ausreichend"],[16,5,"mangelhaft"],[0,6,"ungenügend"]],
   sections: [
-  { title:"Aufbau und Flossen", emoji:"🐟", tasks:[
-    { t:"label", pts:5, q:"Schreibe zu jeder Nummer den Namen der Flosse.", diagram:"fish", items:["ruecken","schwanz","after","bauch","brust"] },
-    { t:"open", pts:3, q:"Nenne die drei Körperabschnitte des Fisches.", keys:[["kopf"],["rumpf","koerper"],["schwanz"]], muster:"Kopf, Rumpf und Schwanz." },
-    { t:"mc", pts:1, q:"Welche Flosse ist der Hauptantrieb?", opts:["Rückenflosse","Brustflosse","Schwanzflosse","Afterflosse"], a:2 },
-    { t:"open", pts:2, q:"Welche zwei Flossenarten dienen zum Lenken (Steuern)?", keys:[["brust"],["bauch"]], muster:"Brustflossen und Bauchflossen." },
-    { t:"mc", pts:1, q:"Wofür sind Rückenflosse und Afterflosse zuständig?", opts:["Antrieb","Gleichgewicht","Atmung","Steuerung"], a:1 },
-    { t:"open", pts:1, q:"Wie heißt das Sinnesorgan, mit dem Fische kleinste Bewegungen im Wasser wahrnehmen?", keys:[["seitenlini"]], muster:"Das Seitenlinienorgan." },
-    { t:"mc", pts:1, q:"Wozu führen die Poren des Seitenlinienorgans?", opts:["Zu den Kiemen","Zu Sinneszellen unter der Haut","Zur Schwimmblase","Zu den Augen"], a:1 },
-    { t:"open", pts:1, q:"Wegen welcher Körperform gleiten Fische ohne viel Widerstand durchs Wasser?", keys:[["stromlini","spindel"]], muster:"Wegen ihrer stromlinienförmigen (spindelförmigen) Gestalt." },
-    { t:"mc", pts:1, q:"Wie sind die Schuppen angeordnet?", opts:["Dachziegelartig, entgegen der Schwimmrichtung","Nebeneinander wie Fliesen","In Schwimmrichtung nach vorn","Nur am Bauch"], a:0 },
-    { t:"open", pts:1, q:"Welchen Vorteil hat die Schleimschicht auf den Schuppen?", keys:[["reibung","widerstand","gleit","rutsch"]], muster:"Weniger Reibung – weniger Wasserwiderstand." },
-    { t:"mc", pts:1, q:"Warum kann die Forelle gut nach vorn und hinten sehen?", opts:["Sie hat vier Augen","Ihre Augen sitzen seitlich am Kopf","Sie dreht den Kopf","Mit dem Seitenlinienorgan"], a:1 },
-    { t:"open", pts:1, q:"Was passiert mit Fischen im Winter am Grund des Gewässers?", keys:[["kaeltestarr","starre","starr"]], muster:"Sie verfallen in eine Kältestarre." },
-    { t:"mc", pts:1, q:"Fische sind wechselwarm. Das heißt:", opts:["Ihre Körpertemperatur hängt von der Wassertemperatur ab","Sie sind immer warm","Sie wechseln das Gewässer","Sie sind tagsüber warm und nachts kalt"], a:0 },
-    { t:"sort", pts:3, q:"Ordne jedem Körperteil seine Aufgabe zu.", cats:[["a","Antrieb"],["s","Steuerung"],["g","Gleichgewicht"],["sch","Schutz"]],
-      items:[["Schwanzflosse","a"],["Brustflossen","s"],["Rückenflosse","g"],["Afterflosse","g"],["Schuppen","sch"],["Kiemendeckel","sch"]] }
+  { title:"Körperbau und Skelett", emoji:"🐦", ch:"koerperbau", tasks:[
+    { t:"label", pts:6, q:"Schreibe zu jeder Nummer den Namen des Knochens.", diagram:"skeleton", items:["schnabel","schaedel","wirbel","gabel","brust","becken"] },
+    { t:"open", pts:1, q:"Welche Körperform haben Vögel?", keys:[["stromlini","spindel"]], muster:"Stromlinienförmig." },
+    { t:"mc", pts:1, q:"Was bewirkt die Stromlinienform?", opts:["Sie bietet der Luft wenig Widerstand","Sie macht den Vogel schwerer","Sie wärmt den Vogel","Sie hilft beim Verdauen"], a:0 },
+    { t:"open", pts:1, q:"Warum gehören Vögel zu den Wirbeltieren?", keys:[["wirbelsaeul","wirbelsaul","wirbel"]], muster:"Weil sie eine Wirbelsäule haben." },
+    { t:"mc", pts:1, q:"Welche Wirbel sind beim Vogel nicht verwachsen?", opts:["Die Halswirbel","Die Brustwirbel","Die Beckenwirbel","Alle sind verwachsen"], a:0 },
+    { t:"open", pts:1, q:"Wozu ist das starre Skelett gut?", keys:[["stabil","fest","starr"]], muster:"Der Körper bleibt beim Fliegen stabil." },
+    { t:"mc", pts:1, q:"Womit sind die Rippen fest verbunden?", opts:["Mit dem Brustbein","Mit dem Schädel","Mit den Flügeln","Mit dem Schnabel"], a:0 },
+    { t:"open", pts:1, q:"Was setzt am großen Brustbein an?", keys:[["muskel"]], muster:"Die kräftigen Flugmuskeln." },
+    { t:"mc", pts:1, q:"Welche Körperteile haben keine Federn?", opts:["Füße und Schnabel","Flügel und Schwanz","Brust und Rücken","Kopf und Hals"], a:0 },
+    { t:"sort", pts:3, q:"Ordne die Knochen dem richtigen Körperteil zu.", cats:[["k","Kopf"],["r","Rumpf"],["f","Flügel"],["b","Bein"]], items:[["Schädel","k"],["Brustbein","r"],["Becken","r"],["Speiche","f"],["Fingerknochen","f"],["Zehenknochen","b"]] },
+    { t:"open", pts:1, q:"Wie heißt der Knochen zwischen Unterschenkelknochen und Zehenknochen?", keys:[["mittelfuss","mittelfus"]], muster:"Mittelfußknochen." },
+    { t:"mc", pts:1, q:"Welcher Knochen gehört zum Rumpf?", opts:["Gabelbein","Elle","Zehenknochen","Speiche"], a:0 },
+    { t:"open", pts:1, q:"Was haben alle Vögel auf ihrer Haut?", keys:[["feder"]], muster:"Ein Federkleid." },
+    { t:"mc", pts:1, q:"Welcher Satz stimmt?", opts:["Das Skelett der Vögel ist starr","Vögel haben keine Wirbelsäule","Die Flugmuskeln setzen am Becken an","Vögel haben Zähne"], a:0 },
+    { t:"pick", pts:2, q:"Wirbelsäule: Tippe jeweils das richtige Wort an.", lines:["Bis auf die {*Halswirbel|Schwanzwirbel} sind alle Wirbel verwachsen. Die Wirbelsäule bildet eine {weiche|*starre} Achse."] },
+    { t:"open", pts:1, q:"Welcher Knochen bildet den vorderen Teil des Kopfes und hat keine Zähne?", keys:[["schnabel"]], muster:"Der Hornschnabel." },
+    { t:"mc", pts:1, q:"Welcher Knochen gehört zum Flügel?", opts:["Elle","Becken","Schädel","Zehenknochen"], a:0 }
   ]},
-  { title:"Atmung", emoji:"🫧", tasks:[
-    { t:"open", pts:1, q:"Womit atmen Fische?", keys:[["kieme"]], muster:"Mit Kiemen." },
-    { t:"mc", pts:1, q:"Woher nehmen Fische den Sauerstoff?", opts:["Aus der Luft","Aus dem Wasser","Aus der Schwimmblase","Aus der Nahrung"], a:1 },
-    { t:"label", pts:4, q:"Beschrifte den Fischkopf. Schreibe zu jeder Nummer den richtigen Begriff.", diagram:"gills", state:"in", items:["mund","kh","kb","kbl"] },
-    { t:"mc", pts:1, q:"Was gilt beim Einströmen?", opts:["Maul offen, Kiemendeckel geschlossen","Maul zu, Kiemendeckel offen","Beides offen","Beides geschlossen"], a:0 },
-    { t:"pick", pts:3, q:"Ausstoßen: Tippe jeweils das richtige Wort an.", lines:["{Sauerstoffreiches|*Sauerstoffarmes} Wasser strömt {in die|*aus den} Kiemen. Die Kiemendeckel sind {geschlossen|*geöffnet}."] },
-    { t:"open", pts:1, q:"Wie heißt der Vorgang, bei dem Sauerstoff ins Blut und Kohlenstoffdioxid ins Wasser gelangt?", keys:[["gasaustausch"]], muster:"Gasaustausch." },
-    { t:"mc", pts:1, q:"Welches Gas gibt der Fisch an das Wasser ab?", opts:["Sauerstoff","Kohlenstoffdioxid","Stickstoff","Helium"], a:1 },
-    { t:"order", pts:2, q:"Bringe die Atmungsvorgänge in die richtige Reihenfolge.", items:["Der Fisch öffnet sein Maul.","Wasser strömt durch die Mundhöhle zu den Kiemenblättchen.","Sauerstoff wird vom Blut aufgenommen.","Kohlenstoffdioxid wird an das Wasser abgegeben.","Der Fisch schließt sein Maul und das Wasser wird nach außen gedrückt."] },
-    { t:"open", pts:2, q:"Woraus bestehen die Kiemen? Nenne die zwei Teile.", keys:[["bogen","boegen"],["blaettchen","blattchen"]], muster:"Aus Kiemenbögen und Kiemenblättchen." },
-    { t:"mc", pts:1, q:"Warum sind die Kiemenblättchen hauchdünn und stark durchblutet?", opts:["Damit der Sauerstoff leicht ins Blut gelangt","Damit der Fisch leichter ist","Damit sie bunt aussehen","Damit kein Wasser hindurchkommt"], a:0 },
-    { t:"open", pts:1, q:"Was schützt die empfindlichen Kiemen?", keys:[["kiemendeck","deckel"]], muster:"Die Kiemendeckel." },
-    { t:"mc", pts:1, q:"Was ist beim Fisch anders als beim Menschen?", opts:["Er kann gleichzeitig ein- und ausatmen","Er atmet mit einer Lunge","Er atmet nur nachts","Er braucht keinen Sauerstoff"], a:0 }
+  { title:"Die Flügel", emoji:"🕊️", ch:"fluegel", tasks:[
+    { t:"label", pts:6, q:"Beschrifte den Vogelflügel.", diagram:"wing", items:["oberarm","speiche","elle","handwurzel","mittelhand","finger"] },
+    { t:"open", pts:1, q:"Welche Gliedmaßen sind beim Vogel zu Flügeln umgebildet?", keys:[["vorder","arm"]], muster:"Die Vordergliedmaßen." },
+    { t:"mc", pts:1, q:"Was sind die Flügel?", opts:["Zu Flugorganen umgewandelte Gliedmaßen","Ausstülpungen der Lunge","Teile des Schnabels","Große Federn ohne Knochen"], a:0 },
+    { t:"open", pts:2, q:"Nenne die beiden Unterarmknochen.", keys:[["=elle","ellen"],["speiche"]], muster:"Elle und Speiche." },
+    { t:"order", pts:2, q:"Bringe die Knochen in die richtige Reihenfolge – von der Schulter nach außen.", items:["Oberarmknochen","Elle und Speiche","Handwurzelknochen","Mittelhandknochen","Fingerknochen"] },
+    { t:"mc", pts:1, q:"Was bilden die Flugfedern?", opts:["Die Tragflächen","Die Luftsäcke","Den Schnabel","Das Brustbein"], a:0 },
+    { t:"open", pts:1, q:"Wo stecken die Flugfedern?", keys:[["haut"]], muster:"In der Haut der Flügel." },
+    { t:"mc", pts:1, q:"Woraus bestehen Federn?", opts:["Aus Horn","Aus Knochen","Aus Knochenmark","Aus Muskeln"], a:0 },
+    { t:"open", pts:1, q:"Womit ist der Oberarmknochen des Menschen gefüllt?", keys:[["mark"]], muster:"Mit Knochenmark." },
+    { t:"mc", pts:1, q:"Was befindet sich im Oberarmknochen des Vogels?", opts:["Ein Luftsack","Knochenmark","Eine Harnblase","Muskeln"], a:0 },
+    { t:"sort", pts:3, q:"Gilt das nur für den Vogel, nur für den Menschen oder für beide?", cats:[["v","nur Vogel"],["m","nur Mensch"],["b","beide"]], items:[["Oberarmknochen","b"],["Elle und Speiche","b"],["Knochen mit Luft gefüllt","v"],["Federn als Tragfläche","v"],["Knochen mit Knochenmark","m"],["fünf bewegliche Finger","m"]] },
+    { t:"open", pts:1, q:"Nenne eine Gemeinsamkeit von Vogelflügel und Menschenarm.", keys:[["knochen","oberarm","elle","speiche","hand","finger","gleich","gliedmass"]], muster:"Beide haben dieselben Knochen: Oberarm, Elle und Speiche, Hand- und Fingerknochen." },
+    { t:"mc", pts:1, q:"Welcher Knochen liegt zwischen Handwurzel- und Fingerknochen?", opts:["Mittelhandknochen","Oberarmknochen","Elle","Speiche"], a:0 },
+    { t:"open", pts:1, q:"Wie heißt der Knochen, der direkt an der Schulter sitzt?", keys:[["oberarm"]], muster:"Der Oberarmknochen." },
+    { t:"mc", pts:1, q:"Welcher Unterschied stimmt?", opts:["Vogelknochen sind hohl und mit Luft gefüllt, Menschenknochen mit Knochenmark","Menschenknochen sind hohl, Vogelknochen voll","Der Vogel hat keinen Oberarmknochen","Der Mensch hat keine Elle"], a:0 },
+    { t:"pick", pts:2, q:"Flügel: Tippe jeweils das richtige Wort an.", lines:["Die Flügel sind zu {*Flugorganen|Laufbeinen} umgewandelte Gliedmaßen. Die Federn bilden die {Luftsäcke|*Tragflächen}."] }
   ]},
-  { title:"Schwimmblase", emoji:"🎈", tasks:[
-    { t:"open", pts:1, q:"Womit ist die Schwimmblase gefüllt?", keys:[["=gas","gas","luft"]], muster:"Mit Gas." },
-    { t:"mc", pts:1, q:"Wo liegt die Schwimmblase bei der Forelle?", opts:["Direkt unter der Wirbelsäule","Im Kopf","In der Schwanzflosse","Am Maul"], a:0 },
-    { t:"pick", pts:3, q:"Lückentext: Tippe das passende Wort an.", lines:["Um zu {sinken|*steigen|schweben}, füllt sich die Schwimmblase mit Gas.","Um zu {sinken|steigen|*schweben}, bleibt die Gasmenge gleich.","Um zu {*sinken|steigen|schweben}, wird Gas aus der Schwimmblase entlassen."] },
-    { t:"open", pts:1, q:"Die Schwimmblase füllt sich mit Gas. Was passiert mit dem Fisch?", keys:[["steig","oben","auftrieb","hoch"]], muster:"Er bekommt Auftrieb und steigt." },
-    { t:"mc", pts:1, q:"Die Schwimmblase wird kleiner. Was passiert?", opts:["Der Fisch steigt","Der Fisch sinkt","Der Fisch schwebt","Nichts"], a:1 },
-    { t:"mc", pts:1, q:"Wie gelangen die Gase in die Schwimmblase?", opts:["Über das Maul","Über das Blut","Über die Schuppen","Über die Flossen"], a:1 },
-    { t:"open", pts:1, q:"Welche zweite Aufgabe hat die Schwimmblase?", keys:[["aufrecht","lage","stabil","gleichgewicht"]], muster:"Lagestabilisierung – der Fisch liegt immer aufrecht im Wasser." },
-    { t:"mc", pts:1, q:"Der Fisch schwebt. Was gilt für die Gasmenge?", opts:["Sie wird größer","Sie wird kleiner","Sie bleibt gleich","Sie ist null"], a:2 },
-    { t:"sort", pts:2, q:"Modellversuch: Ordne die Teile zu.", cats:[["k","Körper des Fisches"],["b","Gas in der Schwimmblase"],["l","Gewässer"]], items:[["Plastikflasche","k"],["Luft im Luftballon","b"],["Gefäß mit Wasser","l"]] },
-    { t:"open", pts:1, q:"Im Modellversuch pustet man Luft in die Flasche. Was passiert?", keys:[["steig","oben","hoch","auftrieb"]], muster:"Die Flasche steigt nach oben." },
-    { t:"mc", pts:1, q:"Was stimmt laut Buch?", opts:["Je tiefer, desto höher ist der Schweredruck des Wassers","Je tiefer, desto weniger Druck","Der Druck ist überall gleich","Im Wasser gibt es keinen Druck"], a:0 }
-  ]},
-  { title:"Fortpflanzung", emoji:"🥚", tasks:[
-    { t:"open", pts:1, q:"Wie nennt man das Ablegen der Eier durch das Weibchen?", keys:[["laich"]], muster:"Laichen." },
-    { t:"mc", pts:1, q:"Wie viele Eier kann ein Fischweibchen laut Arbeitsheft ablegen?", opts:["Ein paar","Etwa zehn","Bis zu einer Million","Genau hundert"], a:2 },
-    { t:"open", pts:1, q:"Erkläre: Was bedeutet äußere Befruchtung?", keys:[["ausserhalb","aussen","draussen","im wasser","nicht im"]], muster:"Die Befruchtung findet außerhalb des Körpers des Weibchens statt." },
-    { t:"sort", pts:2, q:"Richtig oder falsch?", cats:[["r","Richtig"],["f","Falsch"]], items:[["Bei Fischen findet eine äußere Befruchtung statt.","r"],["Fische müssen sich zur Fortpflanzung berühren.","f"],["Das Ablegen der Eier nennt man Laichen.","r"],["Das Männchen legt die Eier ab.","f"]] },
-    { t:"order", pts:2, q:"Bringe die Entwicklung der Forelle in die richtige Reihenfolge.", items:["befruchtete Eizelle","Embryo im Ei","Larve mit Dottersack","Jungforelle","erwachsene Forelle"] },
-    { t:"mc", pts:1, q:"Wovon ernähren sich die Larven zuerst?", opts:["Von Wasserpflanzen","Vom Dottersack","Von Insekten","Von Laich"], a:1 },
-    { t:"open", pts:1, q:"Wie heißt das Jungtier, das aus dem Ei schlüpft?", keys:[["larve"]], muster:"Larve." },
-    { t:"mc", pts:1, q:"Was entwickelt sich im befruchteten Ei?", opts:["Ein Embryo","Ein Dottersack","Eine Schwimmblase","Laich"], a:0 },
-    { t:"label", pts:3, q:"Schreibe zu jeder Nummer das Entwicklungsstadium der Forelle.", diagram:"cycle", items:["ei","embryo","larve","jung","adult"] },
-    { t:"open", pts:1, q:"Wie heißt die weibliche Geschlechtszelle?", keys:[["eizelle"]], muster:"Eizelle." },
-    { t:"mc", pts:1, q:"Welcher Fisch bringt lebende Junge zur Welt?", opts:["Forelle","Weißer Hai","Karpfen","Hering"], a:1 },
-    { t:"open", pts:1, q:"Nach ungefähr wie vielen Jahren sind Fische geschlechtsreif?", keys:[["drei","zwei","vier","3","2","4"]], muster:"Nach ungefähr drei Jahren (Forelle: zwei bis vier)." },
-    { t:"mc", pts:1, q:"Was macht das Forellenweibchen vor dem Ablegen der Eier?", opts:["Es baut ein Nest aus Pflanzen","Es schlägt mit der Schwanzflosse eine Grube ins Bachbett","Es sucht ein Schneckenhaus","Es schwimmt ins Meer"], a:1 }
+  { title:"Leichtbauweise", emoji:"🪶", ch:"leichtbau", tasks:[
+    { t:"label", pts:4, q:"Beschrifte die Lunge mit den Luftsäcken.", diagram:"lungs" },
+    { t:"open", pts:1, q:"Womit sind Vogelknochen gefüllt?", keys:[["luft"]], muster:"Mit Luft." },
+    { t:"mc", pts:1, q:"Wie sind Vogelknochen gebaut?", opts:["Dünnwandig und hohl","Dick und voller Knochenmark","Weich wie Knorpel","Aus Horn"], a:0 },
+    { t:"open", pts:1, q:"Was macht die leichten Knochen stabil?", keys:[["verstreb","strebe"]], muster:"Knöcherne Verstrebungen." },
+    { t:"mc", pts:1, q:"Womit sind Säugetierknochen gefüllt?", opts:["Mit Knochenmark","Mit Luft","Mit Wasser","Mit Horn"], a:0 },
+    { t:"open", pts:1, q:"Wie heißen die Ausstülpungen der Vogellunge?", keys:[["luftsa"]], muster:"Luftsäcke." },
+    { t:"mc", pts:1, q:"Wo liegen die Luftsäcke?", opts:["Zwischen den inneren Organen und bis in die Knochen","Nur im Schnabel","Außen am Flügel","Im Magen"], a:0 },
+    { t:"open", pts:1, q:"Was kann ein Vogel dank der Luftsäcke beim Einatmen?", keys:[["mehr"]], muster:"Mehr Luft einatmen, als in seine Lungen passt." },
+    { t:"mc", pts:1, q:"Wie ist der Schnabel gebaut?", opts:["Zahnlos und mit Horn überzogen","Mit vielen Zähnen","Aus hohlen Knochen ohne Überzug","Aus Federn"], a:0 },
+    { t:"open", pts:1, q:"Welches Organ fehlt den Vögeln?", keys:[["harnblase","blase"]], muster:"Die Harnblase." },
+    { t:"mc", pts:1, q:"Wie verdauen Vögel ihre Nahrung?", opts:["Schnell","Sehr langsam","Gar nicht","Nur im Winter"], a:0 },
+    { t:"open", pts:1, q:"Wo entwickeln sich die Jungtiere?", keys:[["=ei","=eiern","=eier","ausserhalb","nest"]], muster:"Im Ei außerhalb des Körpers des Weibchens." },
+    { t:"mc", pts:1, q:"Wie werden die Eier gelegt?", opts:["Nacheinander","Alle auf einmal","Gar nicht – die Jungen werden lebend geboren","Nur ein einziges Ei im Leben"], a:0 },
+    { t:"sort", pts:3, q:"Ordne jedes Merkmal zu.", cats:[["kn","Knochen"],["sch","Schnabel"],["ver","Verdauung"]], items:[["hohl und mit Luft gefüllt","kn"],["knöcherne Verstrebungen","kn"],["zahnlos, mit Horn überzogen","sch"],["keine Harnblase","ver"],["Nahrung wird schnell verdaut","ver"]] },
+    { t:"pick", pts:3, q:"Knochen: Tippe jeweils das richtige Wort an.", lines:["Die Knochen der Vögel sind {dick|*dünnwandig}, hohl und mit {Knochenmark|*Luft} gefüllt. Sie sind stabil durch {Federn|*Verstrebungen}."] },
+    { t:"mc", pts:1, q:"Warum ist ein Vogel leichter als ein gleich großes Säugetier?", opts:["Hohle Knochen, Hornschnabel, keine Harnblase, Eier","Er frisst weniger","Er hat weniger Federn","Er hat keine Wirbelsäule"], a:0 },
+    { t:"open", pts:1, q:"Aus welchem leichten, festen Material sind Schnabelüberzug und Federn?", keys:[["horn"]], muster:"Aus Horn." }
   ]}
-  ]
-};
-
-// ================= LERNPLAN bis zur Klassenarbeit =================
-// Schritte: learn (Lernseite), pflicht (Pflichtübungen), test (Kapiteltest), training, fehler (Fehlerheft leeren), exam (Generalprobe)
-const PLAN = {
-  examDate: "2026-11-30", title: "Klassenarbeit am Montag",
-  days: [
-    { date:"2026-11-28", label:"Samstag", goal:"Aufbau & Flossen und Atmung", steps:[
-      { k:"learn", ch:"aufbau", min:8 }, { k:"pflicht", ch:"aufbau", min:20 }, { k:"test", ch:"aufbau", min:5 },
-      { k:"pause" },
-      { k:"learn", ch:"atmung", min:8 }, { k:"pflicht", ch:"atmung", min:17 }, { k:"test", ch:"atmung", min:5 },
-      { k:"fehler", min:5 } ]},
-    { date:"2026-11-29", label:"Sonntag", goal:"Schwimmblase, Fortpflanzung und Generalprobe", steps:[
-      { k:"training", min:5 },
-      { k:"learn", ch:"schwimmblase", min:6 }, { k:"pflicht", ch:"schwimmblase", min:11 }, { k:"test", ch:"schwimmblase", min:5 },
-      { k:"learn", ch:"fortpflanzung", min:8 }, { k:"pflicht", ch:"fortpflanzung", min:19 }, { k:"test", ch:"fortpflanzung", min:5 },
-      { k:"pause" },
-      { k:"exam", min:35 }, { k:"fehler", min:10 } ]},
-    { date:"2026-11-30", label:"Montag früh", goal:"Kurz auffrischen vor der Schule", steps:[
-      { k:"training", min:5 } ]}
   ]
 };

@@ -48,7 +48,7 @@ function checkOpen(q, answer){
 }
 
 // ================= Speicher (pro Kind ein Profil) =================
-const KEY = "nawi-fische-v1";
+const KEY = "nawi-" + TOPIC.key + "-v1";
 const PKEY = "nawi-profile-v1";
 let PROF = { list:[], cur:null };
 try { PROF = JSON.parse(localStorage.getItem(PKEY) || "null") || PROF; } catch(e) {}
@@ -267,7 +267,7 @@ function drawVoiceBox(host){
       <p class="small">★ = besonders natürlich klingende Stimme. Welche Stimmen es gibt, hängt vom Gerät und Browser ab.</p>`;
     $("#vsel", host).onchange = e => { VSET.voice = e.target.value; try { localStorage.setItem(VKEY, JSON.stringify(VSET)); } catch(x) {} pickVoice(); };
     $("#vrate", host).oninput = e => { TTS.rate = +e.target.value; VSET.rate = TTS.rate; $("#vrv", host).textContent = Math.round(TTS.rate*100) + " %"; try { localStorage.setItem(VKEY, JSON.stringify(VSET)); } catch(x) {} };
-    const tb = $("#vtest", host); tb.onclick = () => speak("Hallo! Fische atmen mit Kiemen. Wenn der Fisch sein Maul öffnet, strömt sauerstoffreiches Wasser in die Kiemen.", tb);
+    const tb = $("#vtest", host); tb.onclick = () => speak("Hallo! Die Kohlmeise ist ein kleiner Flugkünstler. Ihre Knochen sind hohl und mit Luft gefüllt. Deshalb ist sie sehr leicht.", tb);
   };
   draw();
   try { speechSynthesis.addEventListener("voiceschanged", () => { if(document.body.contains(host)) draw(); }); } catch(e) {}
@@ -303,17 +303,15 @@ function renderParents(){
     const hist = D.examHist || [];
     box.innerHTML = `
       <div class="pcards">
-        <div><b>${streak(D)}</b><span>🔥 Tage Training am Stück</span></div>
         <div><b>${sumR+sumW ? Math.round(sumR/(sumR+sumW)*100) + " %" : "–"}</b><span>richtig (alle Antworten)</span></div>
-        <div><b>${Object.keys(mist).filter(id=>QMAP[id]).length}</b><span>Fragen im Fehlerheft</span></div>
-        <div><b>${QBANK.filter(x => qs[x.id] && qs[x.id].due <= t).length}</b><span>heute zur Wiederholung fällig</span></div>
+        <div><b>${Object.values(qs).reduce((s,x)=>s+x.r+x.w,0)}</b><span>Antworten insgesamt</span></div>
       </div>
       <p><b>Zuletzt geübt:</b> ${lastTxt}</p>
       <h3>Beantwortete Fragen – letzte 14 Tage</h3>
       <div class="days">${d14.map(([d,n]) => `<div title="${n}"><i style="height:${Math.round(n/mx*100)}%"></i><b>${n||""}</b><span>${dayLabel(d).split(",")[0]}</span></div>`).join("")}</div>
       <h3>Kapitel</h3>
       <table class="tbl ptbl"><tr><th>Kapitel</th><th>Test & Übungen</th><th>Trefferquote</th><th>Gefestigt</th></tr>${rows}</table>
-      <p class="small">„Sicher“ heißt: Die Frage wurde mindestens dreimal in Folge richtig beantwortet, mit Abständen von Tagen.</p>
+      <p class="small">„Sicher“ heißt: Die Frage wurde mindestens dreimal in Folge richtig beantwortet.</p>
       <h3>Häufigste Fehler</h3>
       ${worst.length ? `<div class="worst">${worst.map(([id,x]) => `<div class="revitem bad"><div class="revh"><span>${esc(CHAPTERS.find(c=>c.id===QMAP[id].ch).title)}</span><b>${x.w}× falsch · ${x.r}× richtig</b></div><div class="revq">${esc(QMAP[id].q.q)}</div><div class="revs"><small>Richtig ist:</small>${esc(QMAP[id].q.t==="mc" ? QMAP[id].q.opts[QMAP[id].q.a] : QMAP[id].q.muster)}</div></div>`).join("")}</div>` : `<p class="small">Noch keine Fehler gespeichert.</p>`}
       <h3>Großer Abschlusstest</h3>
@@ -380,8 +378,6 @@ function route(){
   if(examTimer){ clearInterval(examTimer); examTimer = null; }
   if(h === "eltern" && PROF.list.length) return renderParents();
   if(!PROF.cur || h === "profil") return renderProfiles();
-  if(h === "training") return renderTraining();
-  if(h === "fehlerheft") return renderMistakes();
   if(h === "abschlusstest") renderExam();
   else if(ch) renderChapter(ch, tabWanted); else renderHome();
 }
@@ -397,7 +393,7 @@ function renderHome(){
   <header class="hero">
     <div class="hero-in">
       <div class="toprow"><div class="pill">Klasse 5 · Naturwissenschaften</div><a class="who" href="#profil">👤 ${esc(curName())} · wechseln</a></div>
-      <h1>NaWi-Lernwelt</h1><div class="topic">🐟 Thema: Die Fische</div>
+      <h1>NaWi-Lernwelt</h1><div class="topic">${TOPIC.emoji} Thema: ${esc(TOPIC.title)}</div>
       <p>Lerne, übe und teste dich in ${CHAPTERS.length} Kapiteln. Für jeden Test bekommst du bis zu drei Sterne.</p>
       <div class="total"><span>${got} von ${total} Sternen</span><div class="bar"><i style="width:${Math.round(got/total*100)}%"></i></div></div>
     </div>
@@ -406,9 +402,6 @@ function renderHome(){
   <footer class="foot"><a class="parentlink" href="#eltern">👪 Elternansicht</a><br>Der Fortschritt wird nur in diesem Browser gespeichert. <button class="link" id="reset">Fortschritt von ${esc(curName())} löschen</button></footer>`;
   const g = $("#chapters");
   const planNode = planCard(); if(planNode) g.appendChild(planNode);
-  const doneT = !!(P.train || {})[today()], due = dueCount(), ml = mistList().length, stk = streak();
-  g.appendChild(el("a", { class:"daycard" + (doneT ? " done" : ""), href:"#training" }, `<div class="chemoji">🗓️</div><div class="chtxt"><b>Tagestraining</b><span>${doneT ? "Heute geschafft ✅ – morgen geht's weiter" : "10 Fragen · ca. 5 Minuten"}</span><div class="chmeta"><span class="exc">🔥 ${stk} ${stk===1?"Tag":"Tage"} am Stück</span>${due?`<span class="exc">· ${due} fällig</span>`:""}</div></div>`));
-  g.appendChild(el("a", { class:"daycard red", href:"#fehlerheft" }, `<div class="chemoji">📕</div><div class="chtxt"><b>Mein Fehlerheft</b><span>${ml ? `${ml} ${ml===1?"Frage wartet":"Fragen warten"} auf dich` : "Leer – super! 🌟"}</span></div>`));
   CHAPTERS.forEach((c, i) => {
     const p = chP(c.id); const pf = pflicht(c); const exDone = pf.filter(e => p.ex[e.id]).length; const exAll = pf.length;
     const a = el("a", { class:"chcard", href:"#"+c.id, style:`--c:${c.color}` }, `
@@ -609,43 +602,18 @@ function exOrder(ch, ex, body){
 // ---------- Zeichnungen in Lerntexten ----------
 function mountDiagrams(root){
   root.querySelectorAll("[data-d]").forEach(e => { e.innerHTML = diagramSvg(e.dataset.d, e.dataset.mode || "names", { state:e.dataset.state, items: e.dataset.items ? e.dataset.items.split(",") : null }); });
-  root.querySelectorAll("[data-w]").forEach(e => ({ bladder:wBladder, breath:wBreath })[e.dataset.w](e));
+  root.querySelectorAll("[data-w]").forEach(e => { const f = ({ lungs:wLungs })[e.dataset.w]; if(f) f(e); });
 }
-function wBreath(host){
-  host.innerHTML = `<div class="dg" id="brSvg"></div><div class="row center"><button class="btn" data-s="in">1 · Einströmen</button><button class="btn ghost" data-s="out">2 · Ausstoßen</button></div><div class="fb brcap"></div>`;
-  const caps = { in:"<b>Einströmen:</b> Das Maul ist <b>offen</b>, die Kiemendeckel sind <b>geschlossen</b>. Sauerstoffreiches Wasser (rot) strömt durch die Mundhöhle <b>in die Kiemen</b>.",
-                 out:"<b>Ausstoßen:</b> Das Maul ist <b>geschlossen</b>, die Kiemendeckel sind <b>geöffnet</b>. Sauerstoffarmes Wasser (blau) strömt <b>aus den Kiemen</b> wieder hinaus." };
-  const set = st => { $("#brSvg", host).innerHTML = diagramSvg("gills", "plain", { state:st }); const cap = $(".brcap", host); cap.innerHTML = caps[st]; cap.className = "fb brcap " + (st==="in"?"red":"blue");
-    host.querySelectorAll("[data-s]").forEach(b => b.className = "btn" + (b.dataset.s===st ? "" : " ghost")); };
+function wLungs(host){
+  host.innerHTML = `<div class="dg lungw">${diagramSvg("lungs", "plain")}</div><div class="row center"><button class="btn" data-s="in">⬇ Einatmen</button><button class="btn ghost" data-s="out">⬆ Ausatmen</button></div><div class="fb lcap"></div>`;
+  const caps = { in:"<b>Einatmen:</b> Die Luft strömt durch die Luftröhre in die <b>Lunge</b> und in die <b>Luftsäcke</b> – sie füllen sich mit Luft. So kann der Vogel mehr Luft einatmen, als in seine Lunge passt.",
+                 out:"<b>Ausatmen:</b> Die Luft strömt wieder hinaus – Lunge und Luftsäcke werden kleiner." };
+  const w = $(".lungw", host), cap = $(".lcap", host);
+  const set = st => { w.classList.toggle("in", st === "in"); cap.innerHTML = caps[st]; cap.className = "fb lcap " + (st === "in" ? "blue" : "ok");
+    host.querySelectorAll("[data-s]").forEach(b => b.className = "btn" + (b.dataset.s === st ? "" : " ghost")); };
   host.querySelectorAll("[data-s]").forEach(b => b.onclick = () => set(b.dataset.s));
-  set("in");
+  cap.className = "fb maybe lcap"; cap.innerHTML = "Tippe auf „Einatmen“ und „Ausatmen“ und schau, was mit den Luftsäcken passiert.";
 }
-function wBladder(host){
-  const Y = [300, 190, 80], S = [0.45, 0.85, 1.3];
-  let lvl = 1;
-  host.innerHTML = `<div class="dg tank"><svg class="diag" viewBox="0 0 600 420"><defs><linearGradient id="wgr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cdeaf3"/><stop offset="1" stop-color="#5d9ec0"/></linearGradient></defs>
-    <rect width="600" height="420" rx="18" fill="url(#wgr)"/>
-    <path d="M0,390 Q80,366 160,388 T320,386 T480,388 T600,382 L600,420 L0,420 Z" fill="#d9c79f"/>
-    <path d="M70,390 C60,350 80,330 70,300 M80,390 C95,355 85,335 100,310 M520,388 C510,345 530,330 520,296 M532,388 C545,350 538,330 552,312" stroke="#4f8a5a" stroke-width="6" fill="none" stroke-linecap="round"/>
-    <text x="300" y="24" text-anchor="middle" class="d-small">Wasseroberfläche</text><text x="300" y="410" text-anchor="middle" class="d-small">Grund des Gewässers</text>
-    <g class="bfish">${miniFish(300, 0, 0.62, false, { bladder:1, spots:true })}</g></svg></div>
-    <div class="row center"><button class="btn" data-a="1">⬆ Gas hinein</button><button class="btn ghost" data-a="0">= Gasmenge gleich</button><button class="btn" data-a="-1">⬇ Gas hinaus</button></div>
-    <div class="fb maybe bstat">Probiere es aus: Tippe auf einen Knopf.</div>`;
-  const g = $(".bfish", host), bl = $(".bladder", host), st = $(".bstat", host);
-  const draw = () => { g.style.transform = `translate(0px, ${Y[lvl]}px)`; bl.style.transform = `scale(${S[lvl]})`; };
-  draw();
-  host.querySelectorAll("[data-a]").forEach(b => b.onclick = () => {
-    const a = +b.dataset.a;
-    if(a === 0){ st.className = "fb ok bstat"; st.innerHTML = "Die Gasmenge bleibt <b>gleich</b>. Der Fisch <b>schwebt</b> in seiner Wassertiefe."; return; }
-    if(lvl + a > 2){ st.className = "fb maybe bstat"; st.innerHTML = "Der Fisch ist schon ganz oben. Lass erst wieder Gas hinaus."; return; }
-    if(lvl + a < 0){ st.className = "fb maybe bstat"; st.innerHTML = "Der Fisch ist schon unten am Grund. Fülle die Schwimmblase wieder mit Gas."; return; }
-    lvl += a; draw();
-    st.className = "fb ok bstat";
-    st.innerHTML = a > 0 ? "Gas gelangt über das Blut in die Schwimmblase. Sie wird <b>größer</b> – der Fisch bekommt Auftrieb und <b>steigt</b>."
-                         : "Die Schwimmblase gibt Gas an das Blut ab. Sie wird <b>kleiner</b> – der Fisch <b>sinkt</b>.";
-  });
-}
-
 // ---------- Bild beschriften ----------
 function labelItems(t){ const d = DIAGRAMS[t.diagram]; return t.items ? t.items.map(id => d.items.find(x => x.id === id)) : d.items; }
 function labelSvg(t){ const d = DIAGRAMS[t.diagram]; return `<svg class="diag" viewBox="${d.vb}" xmlns="http://www.w3.org/2000/svg">${d.draw(t.state)}${markerSvg(labelItems(t), "numbers")}</svg>`; }
@@ -798,7 +766,7 @@ function renderTest(ch, c){
 }
 
 // ================= GROSSER ABSCHLUSSTEST =================
-const EXAM_KEY = "nawi-fische-abschlusstest-v1";
+const EXAM_KEY = "nawi-" + TOPIC.key + "-abschlusstest-v1";
 var examTimer = null;
 const EXAM_TASKS = [];
 FINAL_EXAM.sections.forEach((sec, si) => sec.tasks.forEach((t, ti) => EXAM_TASKS.push(Object.assign({ sec: si, id: "s"+si+"t"+ti }, t))));
